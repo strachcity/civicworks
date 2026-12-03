@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Great surges, after Carlota Perez</title>
-<meta name="description" content="Carlota Perez's table of great surges, redrawn like for like. A companion to How public institutions learn to change on CIVICWORKS.">
-<meta property="og:title" content="Great surges, after Carlota Perez">
-<meta property="og:description" content="Five technological revolutions, from installation through the turning point to deployment.">
+<title>Great surges, adapted from Carlota Perez</title>
+<meta name="description" content="Carlota Perez's table of great surges, adapted with intelligence as the sixth. A companion to How public institutions learn to change on CIVICWORKS.">
+<meta property="og:title" content="Great surges, adapted from Carlota Perez">
+<meta property="og:description" content="Five technological revolutions, from installation through the turning point to deployment, and a sixth.">
 <meta property="og:image" content="https://experiments.civicworks.co/eras/eras.png">
 <meta property="og:url" content="https://experiments.civicworks.co/eras/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,17 +18,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
 <style>
   /*
-    Carlota Perez's table of great surges, as plain HTML.
+    Great surges, adapted from Carlota Perez's table. Plain HTML and CSS.
 
-    Editing:
-    - Every label is text in the markup below. Change the words there.
-    - The sheet is 1200 x 675 (16:9). Each row is 1176 wide; everything in a row is placed with
-      left and top in px from the row's top left corner.
-    - Column edges, in px from the left of a row:
-        surge 0, revolution 62, irruption 322, frenzy 524, turning point 752 (centre),
-        synergy 780, maturity 976, end 1176.
-    - .c centres an item on its left value, .r right-aligns it to its left value.
-    - An arrow is <i class="arr" style="left; top; --h: length"></i>. It points down; add .up to point up.
+    The sheet is 1200 x 675 (16:9). Rows are 1176 wide and 86 tall.
+    Column edges, in px from the left of a row:
+      surge 0 · revolution 62 · big-bang year ends 312
+      irruption 322 · frenzy 524 · turning point 752 (centre)
+      synergy 780 · maturity 976 · end 1176
+
+    Inside a row, every event is placed with one left value and one slot:
+      .s1 top line · .s2 middle line · .s3 bottom line
+
+    Events:
+      <div class="ev s1" style="left:…"><span>Label</span><b>1797</b></div>
+        a label and/or year, left-aligned on left. Add .c to centre on left, .r to end on left.
+        The order of span and b in the markup is the order on the page.
+        Add .dn for a down arrow beside it; --h sets its length.
+      <div class="edge s1" style="left:…"><b>1857</b></div>
+        a year sitting on a divider, centred on it, with the arrow running down the divider.
+        Add .end to right-align the year and run the arrow down its right edge.
   */
   :root {
     --paper: #ffffff;
@@ -37,6 +45,8 @@
     --muted: #93402f;
     --tint: #f6c6b8;
     --font: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
+    --label: 13.5px;
+    --year: 19px;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink-text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
@@ -48,189 +58,192 @@
   .capture .page { padding: 0; }
   .capture .page > header { display: none; }
 
-  /* the sheet */
-  .sheet { position: relative; width: 1200px; height: 675px; background: var(--paper); transform-origin: 0 0; overflow: hidden; }
-  .sheet * { position: absolute; margin: 0; white-space: nowrap; line-height: 1.15; }
-  .sheet br, .sheet sup, .sheet span { position: static; }
-  .c { transform: translateX(-50%); text-align: center; }
-  .r { transform: translateX(-100%); text-align: right; }
+  /* ---- the sheet: only its direct children and a row's direct children are placed */
+  .sheet { position: relative; width: 1200px; height: 675px; background: var(--paper); transform-origin: 0 0; overflow: hidden; line-height: 1.15; }
+  .sheet > *, .row > * { position: absolute; margin: 0; white-space: nowrap; }
 
-  /* type */
-  .head { font-size: 21px; letter-spacing: .04em; }
-  .sub { font-size: 16px; letter-spacing: .03em; }
-  .b { font-weight: 700; }
-  .t { font-size: 13.5px; }
-  .y { font-size: 19px; font-weight: 700; }
-  .name { font-size: 14.5px; }
-  .name b { position: static; font-weight: 700; }
-  .ord { font-size: 32px; font-weight: 400; }
-  .ord sup { font-size: 15px; vertical-align: 14px; margin-left: 2px; }
-  .credit { font-size: 13px; color: var(--muted); }
+  /* ---- header */
+  .phase { top: 12px; transform: translateX(-50%); font-size: 21px; letter-spacing: .04em; }
+  .subphase { top: 56px; transform: translateX(-50%); font-size: 16px; letter-spacing: .03em; }
+  .colhead { top: 44px; font-size: 14.5px; font-weight: 700; }
+  .tphead { top: 6px; transform: translateX(-50%); text-align: center; font-size: var(--label); font-weight: 700; }
 
-  /* rows */
+  /* ---- table structure */
   .row { left: 12px; width: 1176px; height: 86px; border-top: .75px solid var(--ink); }
   .row .inst { left: 322px; width: 430px; top: 3px; bottom: 3px;
     background-color: rgba(246, 198, 184, .45);
     background-image: radial-gradient(rgba(214, 60, 35, .45) .5px, transparent .6px);
     background-size: 6px 6px; }
   .row .dep { left: 752px; right: 0; top: 3px; bottom: 3px; background: rgba(246, 198, 184, .22); }
+  .divider { top: 82px; height: 486px; width: 0; border-left: .75px dashed var(--ink); }
   .rule-now { left: 12px; width: 1176px; height: 7px; background: var(--ink); }
-  .end { left: 12px; width: 1176px; border-top: .75px solid var(--ink); }
-  .div { width: 0; border-left: .75px dashed var(--ink); }
+  .end-rule { left: 12px; width: 1176px; border-top: .75px solid var(--ink); }
 
-  /* turning points */
-  .tp { border-radius: 50%; transform: translate(-50%, -50%); border: .75px solid var(--ink);
-    background: repeating-linear-gradient(-45deg, var(--ink) 0 .6px, transparent .6px 4px), var(--tint); }
-  .tp.solid { background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 15.5px; }
-  .tp.open { background: var(--paper); border: 1.1px dashed var(--ink); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
+  /* ---- the fixed columns of each row, centred vertically */
+  .ord, .name, .bigbang { top: 0; height: 86px; display: flex; flex-direction: column; justify-content: center; }
+  .ord { left: 0; font-size: 32px; }
+  .ord sup { font-size: 15px; line-height: 0; vertical-align: 14px; margin-left: 2px; }
+  .name { left: 62px; font-size: 14.5px; }
+  .name b { font-weight: 700; }
+  .bigbang { left: 312px; transform: translateX(-100%); font-size: var(--year); font-weight: 700; }
 
-  /* arrows */
+  /* ---- slots */
+  .s1 { top: 6px; }
+  .s2 { top: 28px; }
+  .s3 { top: 50px; }
+
+  /* ---- events */
+  .ev, .edge { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+  .ev span, .edge span { font-size: var(--label); }
+  .ev b, .edge b { font-size: var(--year); font-weight: 700; line-height: 1.05; }
+  .ev.c { align-items: center; text-align: center; transform: translateX(-50%); }
+  .ev.r { align-items: flex-end; text-align: right; transform: translateX(-100%); }
+
+  /* a down arrow 10px to the right of an event */
+  .ev.dn::before { content: ""; position: absolute; right: -10px; top: 4px; height: var(--h, 30px); border-left: 1px solid var(--ink); }
+  .ev.dn::after  { content: ""; position: absolute; right: calc(-10px - 4px); top: calc(4px + var(--h, 30px) - 7px);
+    border: 4.5px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
+
+  /* a year on a divider, with the arrow running down the divider */
+  .edge { align-items: center; transform: translateX(-50%); }
+  .edge::before { content: ""; position: absolute; left: 50%; top: calc(100% + 3px); height: var(--h, 44px); border-left: 1px solid var(--ink); }
+  .edge::after  { content: ""; position: absolute; left: calc(50% - 4px); top: calc(100% + 3px + var(--h, 44px) - 7px);
+    border: 4.5px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
+  .edge.end { align-items: flex-end; transform: translateX(-100%); }
+  .edge.end::before { left: auto; right: 0; }
+  .edge.end::after { left: auto; right: -4px; }
+
+  /* plain arrows, used only under the table */
   .arr { width: 0; height: var(--h, 30px); border-left: 1px solid var(--ink); }
   .arr::after { content: ""; position: absolute; left: -5px; bottom: -1px; border: 4.5px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
   .arr.up::after { bottom: auto; top: -1px; border-top: 0; border-bottom: 8px solid var(--ink); }
+  .note { font-size: var(--label); }
 
-  /* the burst */
-  .burst { width: 250px; height: 96px; transform: translate(-50%, -50%); }
-  .burst svg { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
-  .burst svg * { position: static; }
-  .burst b { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 21px; }
+  /* ---- turning points, centred in the row on the turning point column */
+  .tp { left: 752px; top: 43px; width: 80px; height: 80px; transform: translate(-50%, -50%); border-radius: 50%;
+    border: .75px solid var(--ink); display: flex; align-items: center; justify-content: center; text-align: center;
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 .6px, transparent .6px 4px), var(--tint); }
+  .tp.solid { width: 106px; height: 106px; top: 46px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 15.5px; }
+  .tp.open { width: 70px; height: 70px; background: var(--paper); border: 1.1px dashed var(--ink); font-size: 30px; font-weight: 700; }
 
-  .sixth { border: .75px solid var(--ink); background: var(--tint); display: flex; align-items: baseline; gap: 14px; padding: 4px 12px 0; }
+  /* ---- the burst */
+  .burst { left: 900px; top: 43px; width: 250px; height: 96px; transform: translate(-50%, -50%); }
+  .burst svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .burst b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 21px; }
+
+  /* ---- the sixth */
+  .sixth { left: 12px; top: 612px; height: 46px; padding: 0 16px; display: flex; align-items: center; gap: 12px;
+    border: .75px solid var(--ink); background: var(--tint); font-weight: 700; }
+  .sixth .n { font-size: 26px; }
+  .sixth .n sup { font-size: 13px; line-height: 0; vertical-align: 11px; }
+  .sixth .what { font-size: 24px; }
+  .credit { right: 12px; top: 646px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <h1>Great surges, after Carlota Perez</h1>
-    <p>Redrawn like for like from her table of technological revolutions, for How public institutions learn to change.</p>
+    <h1>Great surges, adapted from Carlota Perez</h1>
+    <p>Her table of technological revolutions, with intelligence as the sixth, for How public institutions learn to change.</p>
   </header>
 
   <div class="fit" id="fit">
-  <div class="sheet" id="sheet" role="img" aria-label="Carlota Perez's table of great surges. Five technological revolutions, from the Industrial Revolution in 1771 to the Age of Information and Telecommunications in 1971, each moving through installation (irruption, frenzy), a turning point, and deployment (synergy, maturity), with the manias, panics and crises that mark them. The fifth sits at its turning point, asking 'Are we here?'. A sixth is asked as bio-nano.">
+  <div class="sheet" id="sheet" role="img" aria-label="A table of great surges, adapted from Carlota Perez. Five technological revolutions, from the Industrial Revolution in 1771 to the Age of Information and Telecommunications in 1971, each moving through installation (irruption, frenzy), a turning point, and deployment (synergy, maturity), with the manias, panics and crises that mark them. The fifth sits at its turning point, asking 'Are we here?'. The sixth is intelligence.">
 
-    <!-- header -->
-    <div class="head c" style="left:549px; top:12px">INSTALLATION</div>
-    <div class="head c" style="left:976px; top:12px">DEPLOYMENT</div>
-    <div class="t b c" style="left:764px; top:6px">Turning<br>Point</div>
+    <!-- ===== header ===== -->
+    <div class="phase" style="left:549px">INSTALLATION</div>
+    <div class="phase" style="left:976px">DEPLOYMENT</div>
+    <div class="tphead" style="left:764px">Turning<br>Point</div>
     <i class="arr" style="left:764px; top:42px; --h:18px"></i>
-    <div class="t b" style="left:12px; top:44px">GREAT<br>SURGE</div>
-    <div class="name b" style="left:74px; top:42px">Technological revolution<br>Core Country</div>
-    <div class="sub c" style="left:435px; top:56px">IRRUPTION</div>
-    <div class="sub c" style="left:636px; top:56px">FRENZY</div>
-    <div class="sub c" style="left:890px; top:56px">SYNERGY</div>
-    <div class="sub c" style="left:1088px; top:56px">MATURITY</div>
+    <div class="colhead" style="left:12px; font-size:var(--label)">GREAT<br>SURGE</div>
+    <div class="colhead" style="left:74px">Technological revolution<br>Core Country</div>
+    <div class="subphase" style="left:435px">IRRUPTION</div>
+    <div class="subphase" style="left:636px">FRENZY</div>
+    <div class="subphase" style="left:890px">SYNERGY</div>
+    <div class="subphase" style="left:1088px">MATURITY</div>
 
-    <!-- phase dividers, the full height of the table -->
-    <div class="div" style="left:334px; top:82px; height:486px"></div>
-    <div class="div" style="left:536px; top:82px; height:486px"></div>
-    <div class="div" style="left:988px; top:82px; height:486px"></div>
-    <div class="div" style="left:1188px; top:82px; height:486px"></div>
+    <!-- dividers, at the irruption, frenzy, maturity and end edges (row edge + 12) -->
+    <div class="divider" style="left:334px"></div>
+    <div class="divider" style="left:536px"></div>
+    <div class="divider" style="left:988px"></div>
+    <div class="divider" style="left:1188px"></div>
 
-    <!-- 1st -->
+    <!-- ===== 1st ===== -->
     <div class="row" style="top:88px">
       <div class="inst"></div><div class="dep"></div>
-      <div class="ord" style="left:0; top:22px">1<sup>st</sup></div>
-      <div class="name" style="left:62px; top:12px"><b>The Industrial<br>Revolution</b><br>Britain</div>
-      <div class="y r" style="left:312px; top:32px">1771</div>
-      <div class="t c" style="left:573px; top:18px">Canal<br>Mania</div>
-      <div class="y c" style="left:573px; top:58px">1793</div>
-      <div class="t c" style="left:648px; top:4px">Panic</div>
-      <div class="y c" style="left:648px; top:20px">1797</div>
-      <i class="arr" style="left:676px; top:24px; --h:30px"></i>
-      <div class="tp" style="left:752px; top:43px; width:80px; height:80px"></div>
-      <div class="y r" style="left:962px; top:58px">1810</div>
-      <i class="arr" style="left:945px; top:22px; --h:30px"></i>
-      <div class="y" style="left:982px; top:22px">1819</div>
-      <i class="arr" style="left:1031px; top:46px; --h:28px"></i>
-      <div class="y" style="left:1098px; top:12px">1825</div>
-      <i class="arr" style="left:1123px; top:38px; --h:32px"></i>
+      <div class="ord">1<sup>st</sup></div>
+      <div class="name"><b>The Industrial<br>Revolution</b>Britain</div>
+      <div class="bigbang">1771</div>
+      <div class="ev c s1" style="left:574px"><span>Canal<br>Mania</span><b>1793</b></div>
+      <div class="ev c dn s1" style="left:650px"><span>Panic</span><b>1797</b></div>
+      <div class="tp"></div>
+      <div class="ev r dn s2" style="left:950px; --h:40px"><b>1810</b></div>
+      <div class="ev dn s1" style="left:996px"><b>1819</b></div>
+      <div class="ev dn s1" style="left:1096px"><b>1825</b></div>
     </div>
 
-    <!-- 2nd -->
+    <!-- ===== 2nd ===== -->
     <div class="row" style="top:184px">
       <div class="inst"></div><div class="dep"></div>
-      <div class="ord" style="left:0; top:22px">2<sup>nd</sup></div>
-      <div class="name" style="left:62px; top:6px"><b>Age of Steam</b><br>and railways<br>Britain (spreading<br>to continent and USA)</div>
-      <div class="y r" style="left:312px; top:32px">1829</div>
-      <div class="y r" style="left:512px; top:10px">1836</div>
-      <i class="arr" style="left:521px; top:34px; --h:44px"></i>
-      <div class="t" style="left:556px; top:4px">Railway<br>mania</div>
-      <div class="t c" style="left:648px; top:6px">Panic</div>
-      <div class="y c" style="left:648px; top:22px">1847</div>
-      <i class="arr" style="left:681px; top:24px; --h:38px"></i>
-      <div class="t" style="left:573px; top:64px">Revolutions 1848</div>
-      <div class="tp" style="left:752px; top:43px; width:80px; height:80px"></div>
-      <div class="y c" style="left:976px; top:6px">1857</div>
-      <i class="arr" style="left:976px; top:30px; --h:48px"></i>
-      <div class="y" style="left:1031px; top:10px">1866</div>
-      <i class="arr" style="left:1067px; top:36px; --h:28px"></i>
-      <div class="y" style="left:1112px; top:10px">1873</div>
-      <i class="arr" style="left:1173px; top:32px; --h:48px"></i>
+      <div class="ord">2<sup>nd</sup></div>
+      <div class="name"><b>Age of Steam</b>and railways<br>Britain (spreading<br>to continent and USA)</div>
+      <div class="bigbang">1829</div>
+      <div class="edge s1" style="left:524px"><b>1836</b></div>
+      <div class="ev s1" style="left:562px"><span>Railway<br>mania</span></div>
+      <div class="ev c dn s1" style="left:650px"><span>Panic</span><b>1847</b></div>
+      <div class="ev s3" style="left:562px; top:62px"><span>Revolutions 1848</span></div>
+      <div class="tp"></div>
+      <div class="edge s1" style="left:976px"><b>1857</b></div>
+      <div class="ev dn s1" style="left:1032px"><b>1866</b></div>
+      <div class="edge end s1" style="left:1176px"><b>1873</b></div>
     </div>
 
-    <!-- 3rd -->
+    <!-- ===== 3rd ===== -->
     <div class="row" style="top:280px">
       <div class="inst"></div><div class="dep"></div>
-      <div class="ord" style="left:0; top:22px">3<sup>rd</sup></div>
-      <div class="name" style="left:62px; top:6px"><b>Age of Steel, Electricity<br>and Heavy Engineering</b><br>USA and Germany<br>overtaking Britain</div>
-      <div class="y r" style="left:312px; top:32px">1875</div>
-      <div class="t c" style="left:445px; top:24px">The “Great<br>Depression”</div>
-      <div class="y c" style="left:606px; top:2px">1890</div>
-      <div class="t c" style="left:606px; top:26px">Argentina<br>(Baring)</div>
-      <div class="t" style="left:650px; top:42px">USA</div>
-      <div class="y" style="left:650px; top:58px">1893</div>
-      <i class="arr" style="left:702px; top:44px; --h:26px"></i>
-      <div class="tp" style="left:752px; top:43px; width:80px; height:80px"></div>
-      <div class="y c" style="left:878px; top:2px">1903</div>
-      <div class="t c" style="left:878px; top:26px">US<br>‘Rich man’s panic’</div>
-      <div class="y c" style="left:976px; top:6px">1907</div>
-      <i class="arr" style="left:976px; top:30px; --h:48px"></i>
-      <div class="y r" style="left:1170px; top:12px">1920*</div>
-      <i class="arr" style="left:1173px; top:36px; --h:44px"></i>
+      <div class="ord">3<sup>rd</sup></div>
+      <div class="name"><b>Age of Steel, Electricity<br>and Heavy Engineering</b>USA and Germany<br>overtaking Britain</div>
+      <div class="bigbang">1875</div>
+      <div class="ev c s2" style="left:423px"><span>The “Great<br>Depression”</span></div>
+      <div class="ev c s1" style="left:588px"><b>1890</b><span>Argentina<br>(Baring)</span></div>
+      <div class="ev dn s2" style="left:638px"><span>USA</span><b>1893</b></div>
+      <div class="tp"></div>
+      <div class="ev c s1" style="left:878px"><b>1903</b><span>US<br>‘Rich man’s panic’</span></div>
+      <div class="edge s1" style="left:976px"><b>1907</b></div>
+      <div class="edge end s1" style="left:1176px"><b>1920*</b></div>
     </div>
 
-    <!-- 4th -->
+    <!-- ===== 4th ===== -->
     <div class="row" style="top:376px">
       <div class="inst"></div><div class="dep"></div>
-      <div class="ord" style="left:0; top:22px">4<sup>th</sup></div>
-      <div class="name" style="left:62px; top:12px"><b>Age of Oil, Automobiles<br>and Mass Production</b><br>USA (spreading to Europe)</div>
-      <div class="y r" style="left:312px; top:32px">1908</div>
-      <div class="y c" style="left:505px; top:6px">1920*</div>
-      <i class="arr" style="left:505px; top:32px; --h:36px"></i>
-      <div class="y c" style="left:653px; top:6px">1929</div>
-      <i class="arr" style="left:684px; top:30px; --h:36px"></i>
-      <div class="t c" style="left:600px; top:44px">US stock<br>mania</div>
-      <div class="tp solid" style="left:752px; top:46px; width:106px; height:106px"><span>1930s<br>And WWII</span></div>
-      <div class="y c" style="left:976px; top:6px">1960</div>
-      <i class="arr" style="left:976px; top:30px; --h:48px"></i>
-      <div class="y r" style="left:1170px; top:12px">1974*</div>
-      <i class="arr" style="left:1173px; top:36px; --h:44px"></i>
-      <div class="t r" style="left:1166px; top:62px">“Oil Crises”</div>
+      <div class="ord">4<sup>th</sup></div>
+      <div class="name"><b>Age of Oil, Automobiles<br>and Mass Production</b>USA (spreading to Europe)</div>
+      <div class="bigbang">1908</div>
+      <div class="edge s1" style="left:524px"><b>1920*</b></div>
+      <div class="ev c dn s1" style="left:650px"><b>1929</b></div>
+      <div class="ev c s3" style="left:600px; top:46px"><span>US stock<br>mania</span></div>
+      <div class="tp solid">1930s<br>And WWII</div>
+      <div class="edge s1" style="left:976px"><b>1960</b></div>
+      <div class="edge end s1" style="left:1176px; --h:20px"><b>1974*</b></div>
+      <div class="ev r s3" style="left:1164px; top:62px"><span>“Oil Crises”</span></div>
     </div>
 
     <!-- the bold rule that sets the present surge apart -->
     <div class="rule-now" style="top:470px"></div>
 
-    <!-- 5th -->
+    <!-- ===== 5th ===== -->
     <div class="row" style="top:482px">
       <div class="inst"></div><div class="dep"></div>
-      <div class="ord" style="left:0; top:22px">5<sup>th</sup></div>
-      <div class="name" style="left:62px; top:6px"><b>Age of Information<br>and Telecommunications</b><br>USA (spreading<br>to Europe and Asia)</div>
-      <div class="y r" style="left:312px; top:32px">1971</div>
-      <div class="y c" style="left:420px; top:6px">1974*</div>
-      <i class="arr" style="left:356px; top:16px; --h:42px"></i>
-      <div class="t c" style="left:420px; top:62px">“Oil Crises”</div>
-      <div class="y c" style="left:524px; top:2px">1987</div>
-      <i class="arr" style="left:524px; top:26px; --h:54px"></i>
-      <div class="y c" style="left:583px; top:16px">1989</div>
-      <div class="t c" style="left:583px; top:40px">Collapse<br>2nd World</div>
-      <div class="y" style="left:628px; top:0">1997</div>
-      <i class="arr" style="left:691px; top:6px; --h:22px"></i>
-      <div class="t" style="left:650px; top:24px">Asia</div>
-      <div class="y c" style="left:678px; top:42px">2000</div>
-      <div class="t c" style="left:678px; top:64px">NASDAQ</div>
-      <div class="tp open" style="left:752px; top:43px; width:70px; height:70px"><span>?</span></div>
-      <div class="burst" style="left:900px; top:43px">
+      <div class="ord">5<sup>th</sup></div>
+      <div class="name"><b>Age of Information<br>and Telecommunications</b>USA (spreading<br>to Europe and Asia)</div>
+      <div class="bigbang">1971</div>
+      <div class="ev c dn s1" style="left:423px"><b>1974*</b><span>“Oil Crises”</span></div>
+      <div class="edge s1" style="left:524px"><b>1987</b></div>
+      <div class="ev c s2" style="left:584px"><b>1989</b><span>Collapse<br>2nd World</span></div>
+      <div class="ev dn s1" style="left:632px; --h:18px"><b>1997</b><span>Asia</span></div>
+      <div class="ev c s3" style="left:680px; top:44px"><b>2000</b><span>NASDAQ</span></div>
+      <div class="tp open">?</div>
+      <div class="burst">
         <svg viewBox="0 0 250 96" preserveAspectRatio="none" aria-hidden="true">
           <polygon fill="#f6c6b8" stroke="#d63c23" stroke-width=".75"
             points="125,0 140,24 170,4 168,30 214,14 190,38 250,44 194,56 226,82 172,66 166,96 136,72 112,96 104,70 62,90 74,62 0,58 58,46 18,22 76,30 70,4 104,26"/>
@@ -238,22 +251,20 @@
         <b>Are we here?</b>
       </div>
     </div>
-    <div class="end" style="top:568px"></div>
+    <div class="end-rule" style="top:568px"></div>
 
-    <!-- under the table -->
+    <!-- ===== under the table ===== -->
     <i class="arr up" style="left:334px; top:570px; --h:24px"></i>
-    <div class="t" style="left:342px; top:578px">Big-bang</div>
-    <i class="arr" style="left:757px; top:570px; --h:68px"></i>
-    <div class="t c" style="left:757px; top:642px">Crash</div>
-    <i class="arr up" style="left:778px; top:570px; --h:36px"></i>
-    <div class="t" style="left:786px; top:592px">Institutional recomposition</div>
+    <div class="note" style="left:342px; top:578px">Big-bang</div>
+    <i class="arr" style="left:757px; top:570px; --h:66px"></i>
+    <div class="note" style="left:757px; top:640px; transform:translateX(-50%)">Crash</div>
+    <i class="arr up" style="left:778px; top:570px; --h:34px"></i>
+    <div class="note" style="left:786px; top:590px">Institutional recomposition</div>
 
-    <div class="sixth" style="left:12px; top:614px; width:272px; height:44px">
-      <span class="ord b" style="font-size:26px">6<sup style="font-size:13px; vertical-align:11px">th</sup></span>
-      <span class="b" style="font-size:24px">Bio – nano?</span>
-    </div>
+    <!-- ===== the sixth ===== -->
+    <div class="sixth"><span class="n">6<sup>th</sup></span><span class="what">Intelligence</span></div>
 
-    <div class="credit r" style="left:1188px; top:646px">After Carlota Perez (2002).</div>
+    <div class="credit">Adapted from Carlota Perez (2002).</div>
   </div>
   </div>
 </div>
