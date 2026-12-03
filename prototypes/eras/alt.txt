@@ -1,5 +1,5 @@
 eras.png, eras-wide.png
-Four overlapping eras (literacy, industrial, digital, intelligence), each making something abundant. A band underneath carries organising principles forward from one era to the next. In each era, institutions adjust decades after the technology arrives, and in the intelligence era they haven't started yet.
+Four eras (literacy, industrial, digital, intelligence) as rows, each making something abundant. In each, a bar shows the technology spreading first, then a turning point, then institutions catching up. Literacy and industrial have run their course, digital's institutions are part way, and in the intelligence era the technology has barely started spreading and the institutions haven't started at all. Under each bar, a strip of threads carries organising principles forward to the next era and grows thicker each time.
 
 eras-mobile.png
-The same drawing laid out for a phone, with each era's label running the full width above its line.
+The same drawing laid out for a phone, with each era's label running the full width above its bar.

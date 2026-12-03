@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Each era makes something abundant</title>
+<meta name="description" content="Four overlapping eras, each making something scarce abundant, each inheriting the arrangements of the one before, and each with institutions adjusting decades after the technology. A companion to How public institutions learn to change on CIVICWORKS.">
+<meta property="og:title" content="Each era makes something abundant">
+<meta property="og:description" content="The technology arrives first. The institutions follow decades later.">
+<meta property="og:image" content="https://experiments.civicworks.co/eras/eras-wide.png">
+<meta property="og:url" content="https://experiments.civicworks.co/eras/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+  /* The place and navigation family. One ink on white, a pale tint, hatching for the lag.
+     Line weights: 0.5 structure, 0.75 form, 1.1 emphasis. The drawing is laid out in code at the
+     width it is shown at, so the type stays the same size from a phone to a wide screen. */
+  :root {
+    --paper: #ffffff;
+    --ink: #d63c23;
+    --ink-text: #a92c17;
+    --muted: #93402f;
+    --tint: #f6c6b8;
+    --tint-faint: rgba(246, 198, 184, 0.2);
+    --focus: #1f3fd6;
+    --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+      --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.3); --focus: #9db4ff;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+    --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.3); --focus: #9db4ff;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink-text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1080px; margin: 0 auto;
+    padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+  }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 32px; }
+  h1 { font-size: 20px; font-weight: 400; letter-spacing: -.005em; line-height: 1.2; margin: 0; }
+  header p { font-size: 13px; color: var(--muted); margin: 6px 0 0; max-width: 46ch; }
+  .meta { display: flex; gap: 12px; align-items: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  button.t {
+    font: inherit; font-size: 12.5px; font-weight: 400; letter-spacing: normal; text-transform: none;
+    color: var(--ink-text); background: transparent; border: 0; border-radius: 999px;
+    padding: 6px 12px; min-height: 36px; cursor: pointer;
+  }
+  button.t:hover { background: var(--tint-faint); }
+  button.t:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  #stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .about { margin-top: 40px; max-width: 62ch; font-size: 12.5px; color: var(--muted); }
+  .about p { margin: 0 0 8px; }
+  .about a { color: var(--ink-text); }
+  @media (max-width: 599px) {
+    .page { padding-left: 16px; padding-right: 16px; }
+    h1 { font-size: 17px; }
+    .meta .v { display: none; }
+  }
+
+  /* drawing */
+  .tech { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; }
+  .tech-after { fill: none; stroke: var(--ink); stroke-width: .5; stroke-linecap: round; }
+  .tech-future { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 1 3.5; stroke-linecap: round; }
+  .start { fill: var(--ink); }
+  .inst { fill: var(--tint); fill-opacity: .55; stroke: var(--ink); stroke-width: .75; }
+  .inst-after { fill: var(--tint-faint); stroke: var(--ink); stroke-width: .5; }
+  .inst-none { fill: none; stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .lag-edge { fill: none; stroke: var(--ink); stroke-width: .5; }
+  .thread { fill: none; stroke: var(--ink); stroke-width: .75; stroke-linecap: round; stroke-linejoin: round; }
+  .thread-ground { fill: var(--tint); fill-opacity: .35; stroke: none; }
+  .leader { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; fill: none; }
+  .pin { fill: var(--paper); stroke: var(--ink); stroke-width: .75; }
+  .arrow { fill: var(--ink); }
+  .cap { font-family: var(--font); font-weight: 500; letter-spacing: .14em; fill: var(--ink-text); }
+  .when { font-family: var(--font); font-weight: 400; fill: var(--muted); }
+  .abundant { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
+  .desc { font-family: var(--font); font-weight: 400; fill: var(--muted); }
+  .credit { font-family: var(--font); font-weight: 400; fill: var(--muted); }
+  .caption { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
+  /* text sits on a knock-out of paper where a thread or leader passes behind it */
+  .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+
+  .capture header, .capture .about { display: none; }
+  .capture .page { padding: 0; max-width: none; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Each era makes something abundant</h1>
+      <p>The technology arrives first. The institutions built around the old scarcity follow decades later, carrying the arrangements of the era before.</p>
+    </div>
+    <div class="meta">
+      <span class="v">v0.1.0</span>
+      <button type="button" class="t" id="theme">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="stage" role="img" aria-labelledby="fig-title" aria-describedby="desc">
+      <span class="sr-only" id="fig-title">Each era makes something abundant</span>
+      <p class="sr-only" id="desc">Four overlapping eras (literacy, industrial, digital, intelligence), each making something abundant. A band underneath carries organising principles forward from one era to the next. In each era, institutions adjust decades after the technology arrives, and in the intelligence era they haven't started yet.</p>
+      <svg id="scene" aria-hidden="true"></svg>
+    </div>
+  </main>
+
+  <div class="about">
+    <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, to sit under the Perez paragraph in How public institutions learn to change.</p>
+    <p>The four eras are ours. The lag between technology and institutions is after Carlota Perez, Technological Revolutions and Financial Capital (2002), who counts five revolutions since the 1770s, not these four. Dates are loose and the spacing is not to scale.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- copy. Swap labels here. Sentence case, British spelling, no colons or em dashes.
+  var ERAS = [
+    { name: "Literacy", when: "15th century", abundant: "Knowledge becomes abundant",
+      reorganised: "Reproducing and distributing knowledge at scale, and who held authority over it", lag: .13 },
+    { name: "Industrial", when: "18th–19th centuries", abundant: "Physical power becomes abundant",
+      reorganised: "People organised around machines and processes, with specialisation and management hierarchies", lag: .2 },
+    { name: "Digital", when: "late 20th century", abundant: "Information becomes abundant",
+      reorganised: "Storing, processing and moving information, much of it on top of industrial-era structures", lag: .13 },
+    { name: "Intelligence", when: "now", abundant: "Certain forms of cognitive labour become abundant",
+      reorganised: "Interpreting evidence, reasoning through problems and supporting decisions", lag: null }
+  ];
+  // What each era's institutions hand on. Threads join the band where that era's institutions settle.
+  var THREADS = [
+    { era: 0, n: 1, label: "Authority over knowledge" },
+    { era: 1, n: 3, label: "Division of labour, specialisation, management hierarchy, intellectuals and mechanicals" },
+    { era: 2, n: 2, label: "The digital filing cabinet" }
+  ];
+  var BAND = "Arrangements carried forward";
+  var LAG_NOTE = "Protections for workers took the best part of a century";
+  var NOT_YET = "Institutions not yet started";
+  var LEGEND = ["Technology arrives", "Institutions adjust", "The lag between them"];
+  var CAPTION = "The eras overlap. What changes is what becomes abundant, and what remains scarce.";
+  var CREDIT = "The lag after Carlota Perez (2002). Dates are loose and not to scale.";
+
+  // ---- svg helpers
+  var NS = "http://www.w3.org/2000/svg";
+  var scene = document.getElementById("scene");
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || scene).appendChild(n);
+    return n;
+  }
+  function text(str, x, y, cls, size, anchor) {
+    var t = el("text", { x: x.toFixed(1), y: y.toFixed(1), "class": cls, "font-size": size, "text-anchor": anchor || "start" });
+    t.textContent = str;
+    return t;
+  }
+  var measure = document.createElement("canvas").getContext("2d");
+  function width(str, size, weight, spacing) {
+    measure.font = (weight || 400) + " " + size + "px " + getComputedStyle(document.body).fontFamily;
+    return measure.measureText(str).width + (spacing ? spacing * size * str.length : 0);
+  }
+  function wrap(str, size, max) {
+    var words = str.split(" "), lines = [], line = "";
+    words.forEach(function (w) {
+      var next = line ? line + " " + w : w;
+      if (line && width(next, size) > max) { lines.push(line); line = w; } else line = next;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function lines(arr, x, y, lh, cls, size, anchor) {
+    arr.forEach(function (s, i) { text(s, x, y + i * lh, cls, size, anchor); });
+    return y + (arr.length - 1) * lh;
+  }
+
+  function draw() {
+    var stage = document.getElementById("stage");
+    var W = Math.round(Math.max(340, Math.min(1032, stage.clientWidth)));
+    var narrow = W < 560, wide = W >= 900;
+    var L = narrow ? 4 : 20, R = W - (narrow ? 4 : 20), P = R - L;
+    var fs = { cap: narrow ? 11 : 11.5, body: narrow ? 12.5 : 13, small: narrow ? 11.5 : 12 };
+    var LH = Math.round(fs.body * 1.35);
+    scene.innerHTML = "";
+
+    var defs = el("defs", {});
+    var hatch = el("pattern", { id: "hatch", width: 3.5, height: 3.5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, defs);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 3.5, stroke: "var(--ink)", "stroke-width": .5, opacity: .75 }, hatch);
+    var fade = el("linearGradient", { id: "fade", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 1 }, fade);
+    el("stop", { offset: .55, "stop-color": "#fff", "stop-opacity": 1 }, fade);
+    el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, fade);
+    var mask = el("mask", { id: "fade-mask", maskContentUnits: "objectBoundingBox" }, defs);
+    el("rect", { x: 0, y: 0, width: 1, height: 1, fill: "url(#fade)" }, mask);
+
+    // where each era starts across the page. A cascade, not a timeline: the spacing is not to scale.
+    var xs = narrow ? [.0, .22, .46, .7] : [.0, .24, .5, .76];
+    var X = xs.map(function (f) { return L + f * P; });
+    var lagPx = ERAS.map(function (e) { return e.lag == null ? null : e.lag * P; });
+    var BH = 8; // height of the institutions band
+
+    var y = 22;
+
+    // ---- legend, a row of swatches
+    var lx = L, ly = y, sw = 22;
+    LEGEND.forEach(function (label, i) {
+      var w = sw + 8 + width(label, fs.small);
+      if (lx + w > R) { lx = L; ly += 22; }
+      if (i === 0) {
+        el("line", { x1: lx, y1: ly - 4, x2: lx + sw, y2: ly - 4, "class": "tech" });
+        el("circle", { cx: lx, cy: ly - 4, r: 2.5, "class": "start" });
+      } else if (i === 1) {
+        el("rect", { x: lx, y: ly - 8, width: sw, height: BH, "class": "inst" });
+      } else {
+        el("rect", { x: lx, y: ly - 9, width: sw, height: 10, fill: "url(#hatch)" });
+      }
+      text(label, lx + sw + 8, ly, "desc", fs.small);
+      lx += w + (narrow ? 16 : 28);
+    });
+    y = ly + (narrow ? 40 : 48);
+
+    // ---- the eras, cascading down and to the right
+    var lanes = [];
+    ERAS.forEach(function (e, k) {
+      var x = X[k];
+      var labelX = narrow ? L : x;
+      var maxW = R - labelX;
+      // name and loose date on one line
+      var name = e.name.toUpperCase();
+      text(name, labelX, y, "cap halo", fs.cap);
+      text(e.when, labelX + width(name, fs.cap, 500, .14) + 10, y, "when halo", fs.small);
+      var ab = wrap(e.abundant, fs.body, maxW);
+      var yy = lines(ab, labelX, y + LH + 2, LH, "abundant halo", fs.body);
+      if (wide) {
+        var re = wrap(e.reorganised, fs.small, Math.min(maxW, 300));
+        yy = lines(re, labelX, yy + LH, Math.round(fs.small * 1.35), "desc halo", fs.small);
+      }
+      var ty = yy + 18;
+      lanes.push({ x: x, ty: ty, by: ty + 6, lag: lagPx[k] });
+      // the lag note sits under the industrial lane, so it needs room
+      y = ty + 6 + BH + (k === 1 ? 56 : 36);
+      if (k === 1 && narrow) y += LH;
+    });
+
+    // draw lanes after labels are placed, so lines from earlier eras run under later labels' halos
+    var laneLayer = el("g", {});
+    scene.insertBefore(laneLayer, scene.firstChild.nextSibling);
+    lanes.forEach(function (ln, k) {
+      var next = k < 3 ? X[k + 1] : R;
+      if (ln.lag != null) {
+        var ix = ln.x + ln.lag;
+        // the lag, hatched between the technology and the institutions catching up
+        el("rect", { x: ln.x, y: ln.ty, width: ln.lag, height: ln.by + BH - ln.ty, fill: "url(#hatch)" }, laneLayer);
+        el("line", { x1: ix, y1: ln.ty, x2: ix, y2: ln.by + BH, "class": "lag-edge" }, laneLayer);
+        // institutions, full tint while this era is the newest, a faint trace once the next arrives
+        var full = Math.min(R, Math.max(ix + 40, next + 30));
+        el("rect", { x: ix, y: ln.by, width: full - ix, height: BH, "class": "inst" }, laneLayer);
+        el("rect", { x: full, y: ln.by, width: R - full, height: BH, "class": "inst-after" }, laneLayer);
+        // technology, strong while new, a hairline once overtaken; the eras overlap, nothing stops
+        var strong = Math.min(R, next + 30);
+        el("line", { x1: ln.x, y1: ln.ty, x2: strong, y2: ln.ty, "class": "tech" }, laneLayer);
+        el("line", { x1: strong, y1: ln.ty, x2: R, y2: ln.ty, "class": "tech-after" }, laneLayer);
+      } else {
+        // the intelligence era: the technology is already moving, the institutions haven't started
+        var g = el("g", { mask: "url(#fade-mask)" }, laneLayer);
+        el("rect", { x: ln.x, y: ln.ty, width: R - ln.x, height: ln.by + BH - ln.ty, fill: "url(#hatch)" }, g);
+        el("rect", { x: ln.x, y: ln.by, width: R - ln.x, height: BH, "class": "inst-none" }, laneLayer);
+        el("line", { x1: ln.x, y1: ln.ty, x2: R - 8, y2: ln.ty, "class": "tech" }, laneLayer);
+        el("path", { d: "M" + R + " " + ln.ty + " l-8 -3.5 v7 Z", "class": "arrow" }, laneLayer);
+      }
+      el("circle", { cx: ln.x, cy: ln.ty, r: 3, "class": "start" }, laneLayer);
+    });
+
+    // notes on the lanes
+    var ind = lanes[1];
+    var nx = ind.x + ind.lag / 2;
+    var noteLines = wrap(LAG_NOTE, fs.small, R - nx);
+    el("line", { x1: nx, y1: ind.by + BH + 3, x2: nx, y2: ind.by + BH + 9, "class": "leader" }, laneLayer);
+    lines(noteLines, nx, ind.by + BH + 10 + fs.small, Math.round(fs.small * 1.35), "desc halo", fs.small);
+    var ai = lanes[3];
+    var notYetEnd = lines(wrap(NOT_YET, fs.small, R - ai.x), ai.x, ai.by + BH + 18, Math.round(fs.small * 1.35), "desc halo", fs.small);
+
+    // ---- the band underneath, carrying arrangements forward and thickening as it goes
+    var gap = 3;
+    var total = THREADS.reduce(function (s, t) { return s + t.n; }, 0);
+    var bandBase = notYetEnd + 54;
+    var bandTop = bandBase - (total - 1) * gap;
+    text(BAND.toUpperCase(), R, bandTop - 14, "cap halo", fs.cap, "end");
+
+    var threadLayer = el("g", {});
+    scene.insertBefore(threadLayer, laneLayer.nextSibling);
+    var ground = [];
+    var idx = 0, joins = [];
+    THREADS.forEach(function (t) {
+      var ln = lanes[t.era];
+      var x0 = ln.x + ln.lag + 6;
+      for (var j = 0; j < t.n; j++) {
+        // leftmost thread turns lowest, so the drops nest without crossing
+        var ty = bandBase - (idx + (t.n - 1 - j)) * gap;
+        var xd = x0 + j * gap;
+        var r = 10;
+        el("path", { d: "M" + xd + " " + (ln.by + BH) + " V" + (ty - r) + " Q" + xd + " " + ty + " " + (xd + r) + " " + ty + " H" + (R - 7), "class": "thread" }, threadLayer);
+      }
+      joins.push({ x: x0, top: bandBase - (idx + t.n - 1) * gap, label: t.label });
+      ground.push({ x: x0 + 8, top: bandBase - (idx + t.n - 1) * gap });
+      idx += t.n;
+    });
+    el("path", { d: "M" + R + " " + (bandBase - (total - 1) * gap / 2) + " l-7 -" + ((total - 1) * gap / 2 + 4) + " v" + ((total - 1) * gap + 8) + " Z", "class": "arrow" }, threadLayer);
+    // a pale ground under the threads that steps up as each era adds to it
+    var d = "M" + (ground[0].x) + " " + (bandBase + 3);
+    ground.forEach(function (gp) { d += " V" + (gp.top - 3) + " H" + (ground[ground.indexOf(gp) + 1] ? ground[ground.indexOf(gp) + 1].x : R); });
+    d += " V" + (bandBase + 3) + " Z";
+    var gpath = el("path", { d: d, "class": "thread-ground" });
+    threadLayer.insertBefore(gpath, threadLayer.firstChild);
+
+    // labels for what each era hands on, latest first so the leaders don't cross the text
+    var ry = bandBase + 28, leaderLayer = el("g", {});
+    joins.slice().reverse().forEach(function (j) {
+      var avail = R - j.x;
+      var anchorEnd = avail < 160;
+      var ls = wrap(j.label, fs.small, anchorEnd ? Math.min(220, j.x - L) : Math.min(avail - 4, wide ? 360 : 280));
+      el("line", { x1: j.x, y1: bandBase + 4, x2: j.x, y2: ry - fs.small + 2 + (anchorEnd ? 12 : 0), "class": "leader" }, leaderLayer);
+      el("circle", { cx: j.x, cy: bandBase + 4, r: 2, "class": "pin" }, leaderLayer);
+      var endY = lines(ls, anchorEnd ? j.x : j.x + 6, ry + (anchorEnd ? 12 : 0), Math.round(fs.small * 1.35), "desc halo", fs.small, anchorEnd ? "end" : "start");
+      ry = endY + Math.round(fs.small * 1.35) + 10;
+    });
+
+    // ---- caption and credit
+    var cy = ry + 22;
+    cy = lines(wrap(CAPTION, fs.body, P), L, cy, LH, "caption", fs.body);
+    cy = lines(wrap(CREDIT, fs.small, P), L, cy + LH + 4, Math.round(fs.small * 1.35), "credit", fs.small);
+    var H = Math.ceil(cy + 22);
+
+    scene.setAttribute("viewBox", "0 0 " + W + " " + H);
+    scene.setAttribute("width", W);
+    scene.setAttribute("height", H);
+  }
+
+  // ---- theme
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function syncTheme() { themeBtn.textContent = isDark() ? "Light" : "Dark"; }
+  themeBtn.addEventListener("click", function () { root.dataset.theme = isDark() ? "light" : "dark"; syncTheme(); });
+  syncTheme();
+
+  // ?capture drops the page furniture so the drawing can be exported as an essay image
+  if (/[?&]capture/.test(location.search)) root.classList.add("capture");
+  var raf;
+  window.addEventListener("resize", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); });
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

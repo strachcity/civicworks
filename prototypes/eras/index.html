@@ -80,18 +80,21 @@
   }
 
   /* drawing */
-  .tech { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; }
-  .tech-after { fill: none; stroke: var(--ink); stroke-width: .5; stroke-linecap: round; }
-  .tech-future { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 1 3.5; stroke-linecap: round; }
-  .start { fill: var(--ink); }
-  .inst { fill: var(--tint); fill-opacity: .55; stroke: var(--ink); stroke-width: .75; }
-  .inst-after { fill: var(--tint-faint); stroke: var(--ink); stroke-width: .5; }
-  .inst-none { fill: none; stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; }
-  .lag-edge { fill: none; stroke: var(--ink); stroke-width: .5; }
-  .thread { fill: none; stroke: var(--ink); stroke-width: .75; stroke-linecap: round; stroke-linejoin: round; }
-  .thread-ground { fill: var(--tint); fill-opacity: .35; stroke: none; }
-  .leader { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; fill: none; }
-  .pin { fill: var(--paper); stroke: var(--ink); stroke-width: .75; }
+  .axis { stroke: var(--ink); stroke-width: .75; fill: none; }
+  .guide { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 2 3; fill: none; opacity: .6; }
+  .seg { stroke: var(--ink); stroke-width: .75; }
+  .seg.stipple { fill: url(#stipple); }
+  .seg.tint { fill: var(--tint); fill-opacity: .75; }
+  .seg-none { fill: var(--paper); stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .turn { fill: url(#hatch); stroke: var(--ink); stroke-width: .75; }
+  .turn-none { fill: var(--paper); stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .joint { stroke: var(--ink); stroke-width: .75; }
+  .joint-none { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .thread { stroke: var(--ink); stroke-width: .75; }
+  .thread-old { stroke: var(--ink); stroke-width: .5; }
+  .thread-ground { fill: var(--tint); fill-opacity: .3; stroke: none; }
+  .carry { fill: none; stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .carry-in { stroke: var(--ink); stroke-width: .5; }
   .arrow { fill: var(--ink); }
   .cap { font-family: var(--font); font-weight: 500; letter-spacing: .14em; fill: var(--ink-text); }
   .when { font-family: var(--font); font-weight: 400; fill: var(--muted); }
@@ -118,7 +121,7 @@
       <p>The technology arrives first. The institutions built around the old scarcity follow decades later, carrying the arrangements of the era before.</p>
     </div>
     <div class="meta">
-      <span class="v">v0.1.0</span>
+      <span class="v">v0.2.0</span>
       <button type="button" class="t" id="theme">Dark</button>
     </div>
   </header>
@@ -133,7 +136,8 @@
 
   <div class="about">
     <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, to sit under the Perez paragraph in How public institutions learn to change.</p>
-    <p>The four eras are ours. The lag between technology and institutions is after Carlota Perez, Technological Revolutions and Financial Capital (2002), who counts five revolutions since the 1770s, not these four. Dates are loose and the spacing is not to scale.</p>
+    <p>The four eras are ours. The phases are after Carlota Perez, Technological Revolutions and Financial Capital (2002), who counts five revolutions since the 1770s, not these four. The columns follow her two periods, installation and deployment, with a turning point between them.</p>
+    <p>v0.2.0, laid out after Perez's own table and drawn as bars. The first version, with the eras cascading in time, is kept at <a href="v0.1.0/">v0.1.0</a>.</p>
   </div>
 </div>
 
@@ -142,28 +146,39 @@
   "use strict";
 
   // ---- copy. Swap labels here. Sentence case, British spelling, no colons or em dashes.
+  // install, deploy: how far each phase has got, 0 to 1. turn: whether the turning point has passed.
+  // leaves: how many threads this era's institutions add to what is carried forward, and what they are.
   var ERAS = [
     { name: "Literacy", when: "15th century", abundant: "Knowledge becomes abundant",
-      reorganised: "Reproducing and distributing knowledge at scale, and who held authority over it", lag: .13 },
+      reorganised: "Reproducing and distributing knowledge at scale, and who held authority over it",
+      install: 1, turn: true, deploy: 1, leaves: 1, carries: "Carries forward authority over knowledge" },
     { name: "Industrial", when: "18th–19th centuries", abundant: "Physical power becomes abundant",
-      reorganised: "People organised around machines and processes, with specialisation and management hierarchies", lag: .2 },
+      reorganised: "People organised around machines and processes, with specialisation and management hierarchies",
+      install: 1, turn: true, deploy: 1, leaves: 3,
+      carries: "Carries forward the division of labour, specialisation, management hierarchy, and the split between intellectuals and mechanicals",
+      lagNote: "Protections for workers took the best part of a century" },
     { name: "Digital", when: "late 20th century", abundant: "Information becomes abundant",
-      reorganised: "Storing, processing and moving information, much of it on top of industrial-era structures", lag: .13 },
+      reorganised: "Storing, processing and moving information, much of it on top of industrial-era structures",
+      install: 1, turn: true, deploy: .45, leaves: 2, carries: "Carries forward the digital filing cabinet" },
     { name: "Intelligence", when: "now", abundant: "Certain forms of cognitive labour become abundant",
-      reorganised: "Interpreting evidence, reasoning through problems and supporting decisions", lag: null }
+      reorganised: "Interpreting evidence, reasoning through problems and supporting decisions",
+      install: .3, turn: false, deploy: 0, leaves: 0, carries: "Institutions not yet started" }
   ];
-  // What each era's institutions hand on. Threads join the band where that era's institutions settle.
-  var THREADS = [
-    { era: 0, n: 1, label: "Authority over knowledge" },
-    { era: 1, n: 3, label: "Division of labour, specialisation, management hierarchy, intellectuals and mechanicals" },
-    { era: 2, n: 2, label: "The digital filing cabinet" }
+  var HEAD = {
+    era: ["Era", "what becomes abundant"],
+    install: ["Technology spreads", "installation"],
+    turn: "Turning point",
+    deploy: ["Institutions catch up", "deployment"]
+  };
+  var LEGEND = [
+    ["stipple", "Technology spreading"],
+    ["tint", "Institutions catching up"],
+    ["turn", "Turning point"],
+    ["none", "Not yet"],
+    ["threads", "Arrangements carried forward"]
   ];
-  var BAND = "Arrangements carried forward";
-  var LAG_NOTE = "Protections for workers took the best part of a century";
-  var NOT_YET = "Institutions not yet started";
-  var LEGEND = ["Technology arrives", "Institutions adjust", "The lag between them"];
   var CAPTION = "The eras overlap. What changes is what becomes abundant, and what remains scarce.";
-  var CREDIT = "The lag after Carlota Perez (2002). Dates are loose and not to scale.";
+  var CREDIT = "Phases after Carlota Perez (2002). The four eras are ours, and the dates are loose.";
 
   // ---- svg helpers
   var NS = "http://www.w3.org/2000/svg";
@@ -202,158 +217,130 @@
     var stage = document.getElementById("stage");
     var W = Math.round(Math.max(340, Math.min(1032, stage.clientWidth)));
     var narrow = W < 560, wide = W >= 900;
-    var L = narrow ? 4 : 20, R = W - (narrow ? 4 : 20), P = R - L;
+    var L = narrow ? 4 : 20, R = W - (narrow ? 4 : 20);
     var fs = { cap: narrow ? 11 : 11.5, body: narrow ? 12.5 : 13, small: narrow ? 11.5 : 12 };
-    var LH = Math.round(fs.body * 1.35);
+    var LH = Math.round(fs.body * 1.35), SLH = Math.round(fs.small * 1.35);
     scene.innerHTML = "";
 
     var defs = el("defs", {});
-    var hatch = el("pattern", { id: "hatch", width: 3.5, height: 3.5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, defs);
-    el("line", { x1: 0, y1: 0, x2: 0, y2: 3.5, stroke: "var(--ink)", "stroke-width": .5, opacity: .75 }, hatch);
-    var fade = el("linearGradient", { id: "fade", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
-    el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 1 }, fade);
-    el("stop", { offset: .55, "stop-color": "#fff", "stop-opacity": 1 }, fade);
-    el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, fade);
-    var mask = el("mask", { id: "fade-mask", maskContentUnits: "objectBoundingBox" }, defs);
-    el("rect", { x: 0, y: 0, width: 1, height: 1, fill: "url(#fade)" }, mask);
+    var hatch = el("pattern", { id: "hatch", width: 3, height: 3, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, defs);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 3, stroke: "var(--ink)", "stroke-width": .5, opacity: .8 }, hatch);
+    var stip = el("pattern", { id: "stipple", width: 3.5, height: 3.5, patternUnits: "userSpaceOnUse" }, defs);
+    el("circle", { cx: .9, cy: .9, r: .55, fill: "var(--ink)" }, stip);
+    el("circle", { cx: 2.65, cy: 2.65, r: .55, fill: "var(--ink)" }, stip);
 
-    // where each era starts across the page. A cascade, not a timeline: the spacing is not to scale.
-    var xs = narrow ? [.0, .22, .46, .7] : [.0, .24, .5, .76];
-    var X = xs.map(function (f) { return L + f * P; });
-    var lagPx = ERAS.map(function (e) { return e.lag == null ? null : e.lag * P; });
-    var BH = 8; // height of the institutions band
+    var guides = el("g", {}), bars = el("g", {}), ink = el("g", {});
 
-    var y = 22;
+    // ---- the grid. A label column, then three columns after Perez, then a gutter for carrying forward.
+    var TG = 2.6;                                       // spacing between threads
+    var total = ERAS.reduce(function (s, e) { return s + e.leaves; }, 0);
+    var labelW = narrow ? 0 : (wide ? 250 : 160);
+    var bx0 = narrow ? L : L + labelW + 16;
+    var bx1 = R - 16;                                    // bars end, the gutter arrows sit to the right
+    var bw = bx1 - bx0;
+    var c = { i0: bx0, i1: bx0 + .4 * bw, t1: bx0 + .52 * bw, d1: bx1 };
+    var tcx = (c.i1 + c.t1) / 2, BH = 16;
 
-    // ---- legend, a row of swatches
-    var lx = L, ly = y, sw = 22;
-    LEGEND.forEach(function (label, i) {
-      var w = sw + 8 + width(label, fs.small);
-      if (lx + w > R) { lx = L; ly += 22; }
-      if (i === 0) {
-        el("line", { x1: lx, y1: ly - 4, x2: lx + sw, y2: ly - 4, "class": "tech" });
-        el("circle", { cx: lx, cy: ly - 4, r: 2.5, "class": "start" });
-      } else if (i === 1) {
-        el("rect", { x: lx, y: ly - 8, width: sw, height: BH, "class": "inst" });
-      } else {
-        el("rect", { x: lx, y: ly - 9, width: sw, height: 10, fill: "url(#hatch)" });
-      }
-      text(label, lx + sw + 8, ly, "desc", fs.small);
-      lx += w + (narrow ? 16 : 28);
-    });
-    y = ly + (narrow ? 40 : 48);
+    // header, like the scale along the top of a chart
+    var y = 26;
+    function head(pair, x) {
+      text(pair[0], x, y, "abundant", fs.body);
+      text(pair[1], x, y + SLH, "desc", fs.small);
+    }
+    if (!narrow) head(HEAD.era, L);
+    head(HEAD.install, c.i0);
+    head(HEAD.deploy, c.t1);
+    var axisY = y + SLH + 12;
+    el("line", { x1: bx0, y1: axisY, x2: bx1, y2: axisY, "class": "axis" }, ink);
+    [c.i0, c.i1, c.t1, c.d1].forEach(function (x) { el("line", { x1: x, y1: axisY, x2: x, y2: axisY + 5, "class": "axis" }, ink); });
+    y = axisY + 34;
 
-    // ---- the eras, cascading down and to the right
-    var lanes = [];
+    // ---- one row per era
+    var carried = 0, rows = [];
     ERAS.forEach(function (e, k) {
-      var x = X[k];
-      var labelX = narrow ? L : x;
-      var maxW = R - labelX;
-      // name and loose date on one line
+      var top = y, labelBottom;
       var name = e.name.toUpperCase();
-      text(name, labelX, y, "cap halo", fs.cap);
-      text(e.when, labelX + width(name, fs.cap, 500, .14) + 10, y, "when halo", fs.small);
-      var ab = wrap(e.abundant, fs.body, maxW);
-      var yy = lines(ab, labelX, y + LH + 2, LH, "abundant halo", fs.body);
-      if (wide) {
-        var re = wrap(e.reorganised, fs.small, Math.min(maxW, 300));
-        yy = lines(re, labelX, yy + LH, Math.round(fs.small * 1.35), "desc halo", fs.small);
-      }
-      var ty = yy + 18;
-      lanes.push({ x: x, ty: ty, by: ty + 6, lag: lagPx[k] });
-      // the lag note sits under the industrial lane, so it needs room
-      y = ty + 6 + BH + (k === 1 ? 56 : 36);
-      if (k === 1 && narrow) y += LH;
-    });
-
-    // draw lanes after labels are placed, so lines from earlier eras run under later labels' halos
-    var laneLayer = el("g", {});
-    scene.insertBefore(laneLayer, scene.firstChild.nextSibling);
-    lanes.forEach(function (ln, k) {
-      var next = k < 3 ? X[k + 1] : R;
-      if (ln.lag != null) {
-        var ix = ln.x + ln.lag;
-        // the lag, hatched between the technology and the institutions catching up
-        el("rect", { x: ln.x, y: ln.ty, width: ln.lag, height: ln.by + BH - ln.ty, fill: "url(#hatch)" }, laneLayer);
-        el("line", { x1: ix, y1: ln.ty, x2: ix, y2: ln.by + BH, "class": "lag-edge" }, laneLayer);
-        // institutions, full tint while this era is the newest, a faint trace once the next arrives
-        var full = Math.min(R, Math.max(ix + 40, next + 30));
-        el("rect", { x: ix, y: ln.by, width: full - ix, height: BH, "class": "inst" }, laneLayer);
-        el("rect", { x: full, y: ln.by, width: R - full, height: BH, "class": "inst-after" }, laneLayer);
-        // technology, strong while new, a hairline once overtaken; the eras overlap, nothing stops
-        var strong = Math.min(R, next + 30);
-        el("line", { x1: ln.x, y1: ln.ty, x2: strong, y2: ln.ty, "class": "tech" }, laneLayer);
-        el("line", { x1: strong, y1: ln.ty, x2: R, y2: ln.ty, "class": "tech-after" }, laneLayer);
+      if (narrow) {
+        text(name, L, top + 10, "cap halo", fs.cap);
+        text(e.when, L + width(name, fs.cap, 500, .14) + 10, top + 10, "when halo", fs.small);
+        labelBottom = lines(wrap(e.abundant, fs.body, R - L), L, top + 10 + LH, LH, "abundant halo", fs.body);
+        top = labelBottom + 12;
       } else {
-        // the intelligence era: the technology is already moving, the institutions haven't started
-        var g = el("g", { mask: "url(#fade-mask)" }, laneLayer);
-        el("rect", { x: ln.x, y: ln.ty, width: R - ln.x, height: ln.by + BH - ln.ty, fill: "url(#hatch)" }, g);
-        el("rect", { x: ln.x, y: ln.by, width: R - ln.x, height: BH, "class": "inst-none" }, laneLayer);
-        el("line", { x1: ln.x, y1: ln.ty, x2: R - 8, y2: ln.ty, "class": "tech" }, laneLayer);
-        el("path", { d: "M" + R + " " + ln.ty + " l-8 -3.5 v7 Z", "class": "arrow" }, laneLayer);
+        text(name, L, top + 12, "cap", fs.cap);
+        text(e.when, L, top + 12 + SLH + 2, "when", fs.small);
+        labelBottom = lines(wrap(e.abundant, fs.body, labelW), L, top + 12 + SLH + 4 + LH, LH, "abundant", fs.body);
+        if (wide) labelBottom = lines(wrap(e.reorganised, fs.small, labelW), L, labelBottom + LH, SLH, "desc", fs.small);
       }
-      el("circle", { cx: ln.x, cy: ln.ty, r: 3, "class": "start" }, laneLayer);
-    });
+      var cy = top + BH / 2;
 
-    // notes on the lanes
-    var ind = lanes[1];
-    var nx = ind.x + ind.lag / 2;
-    var noteLines = wrap(LAG_NOTE, fs.small, R - nx);
-    el("line", { x1: nx, y1: ind.by + BH + 3, x2: nx, y2: ind.by + BH + 9, "class": "leader" }, laneLayer);
-    lines(noteLines, nx, ind.by + BH + 10 + fs.small, Math.round(fs.small * 1.35), "desc halo", fs.small);
-    var ai = lanes[3];
-    var notYetEnd = lines(wrap(NOT_YET, fs.small, R - ai.x), ai.x, ai.by + BH + 18, Math.round(fs.small * 1.35), "desc halo", fs.small);
-
-    // ---- the band underneath, carrying arrangements forward and thickening as it goes
-    var gap = 3;
-    var total = THREADS.reduce(function (s, t) { return s + t.n; }, 0);
-    var bandBase = notYetEnd + 54;
-    var bandTop = bandBase - (total - 1) * gap;
-    text(BAND.toUpperCase(), R, bandTop - 14, "cap halo", fs.cap, "end");
-
-    var threadLayer = el("g", {});
-    scene.insertBefore(threadLayer, laneLayer.nextSibling);
-    var ground = [];
-    var idx = 0, joins = [];
-    THREADS.forEach(function (t) {
-      var ln = lanes[t.era];
-      var x0 = ln.x + ln.lag + 6;
-      for (var j = 0; j < t.n; j++) {
-        // leftmost thread turns lowest, so the drops nest without crossing
-        var ty = bandBase - (idx + (t.n - 1 - j)) * gap;
-        var xd = x0 + j * gap;
-        var r = 10;
-        el("path", { d: "M" + xd + " " + (ln.by + BH) + " V" + (ty - r) + " Q" + xd + " " + ty + " " + (xd + r) + " " + ty + " H" + (R - 7), "class": "thread" }, threadLayer);
+      // a phase as a bar segment, filled as far as it has got and dotted beyond
+      function seg(x0, x1, f, fill) {
+        var xf = x0 + (x1 - x0) * f;
+        if (f > 0) el("rect", { x: x0, y: top, width: xf - x0, height: BH, "class": "seg " + fill }, bars);
+        if (f < 1) el("rect", { x: xf, y: top, width: x1 - xf, height: BH, "class": "seg-none" }, bars);
       }
-      joins.push({ x: x0, top: bandBase - (idx + t.n - 1) * gap, label: t.label });
-      ground.push({ x: x0 + 8, top: bandBase - (idx + t.n - 1) * gap });
-      idx += t.n;
-    });
-    el("path", { d: "M" + R + " " + (bandBase - (total - 1) * gap / 2) + " l-7 -" + ((total - 1) * gap / 2 + 4) + " v" + ((total - 1) * gap + 8) + " Z", "class": "arrow" }, threadLayer);
-    // a pale ground under the threads that steps up as each era adds to it
-    var d = "M" + (ground[0].x) + " " + (bandBase + 3);
-    ground.forEach(function (gp) { d += " V" + (gp.top - 3) + " H" + (ground[ground.indexOf(gp) + 1] ? ground[ground.indexOf(gp) + 1].x : R); });
-    d += " V" + (bandBase + 3) + " Z";
-    var gpath = el("path", { d: d, "class": "thread-ground" });
-    threadLayer.insertBefore(gpath, threadLayer.firstChild);
+      seg(c.i0, c.i1, e.install, "stipple");
+      seg(c.t1, c.d1, e.deploy, "tint");
+      // the turning point, a circle between the two
+      var r = Math.min(12, (c.t1 - c.i1) / 2 - 2);
+      el("line", { x1: c.i1, y1: cy, x2: c.t1, y2: cy, "class": e.turn ? "joint" : "joint-none" }, bars);
+      el("circle", { cx: tcx, cy: cy, r: r, "class": e.turn ? "turn" : "turn-none" }, bars);
 
-    // labels for what each era hands on, latest first so the leaders don't cross the text
-    var ry = bandBase + 28, leaderLayer = el("g", {});
-    joins.slice().reverse().forEach(function (j) {
-      var avail = R - j.x;
-      var anchorEnd = avail < 160;
-      var ls = wrap(j.label, fs.small, anchorEnd ? Math.min(220, j.x - L) : Math.min(avail - 4, wide ? 360 : 280));
-      el("line", { x1: j.x, y1: bandBase + 4, x2: j.x, y2: ry - fs.small + 2 + (anchorEnd ? 12 : 0), "class": "leader" }, leaderLayer);
-      el("circle", { cx: j.x, cy: bandBase + 4, r: 2, "class": "pin" }, leaderLayer);
-      var endY = lines(ls, anchorEnd ? j.x : j.x + 6, ry + (anchorEnd ? 12 : 0), Math.round(fs.small * 1.35), "desc halo", fs.small, anchorEnd ? "end" : "start");
-      ry = endY + Math.round(fs.small * 1.35) + 10;
+      // what this era stands on: the threads carried in, then the ones its own institutions add
+      var ty0 = top + BH + 7, n = carried + e.leaves;
+      if (n) el("rect", { x: carried ? bx0 : c.t1, y: ty0 - 3, width: bx1 - (carried ? bx0 : c.t1), height: (n - 1) * TG + 6, "class": "thread-ground" }, bars);
+      for (var t = 0; t < n; t++) {
+        var own = t >= carried;
+        el("line", { x1: own ? c.t1 : bx0, y1: ty0 + t * TG, x2: bx1, y2: ty0 + t * TG, "class": own ? "thread" : "thread-old" }, bars);
+      }
+      var stripBottom = n ? ty0 + (n - 1) * TG : top + BH;
+
+      // notes under the bar, in the column they belong to
+      var ny = stripBottom + 16 + fs.small, noteBottom = stripBottom;
+      if (e.lagNote) noteBottom = Math.max(noteBottom, lines(wrap(e.lagNote, fs.small, c.i1 - c.i0 - 8), c.i0, ny, SLH, "desc halo", fs.small));
+      if (e.carries) noteBottom = Math.max(noteBottom, lines(wrap(e.carries, fs.small, bx1 - c.t1 - 4), c.t1, ny, SLH, "desc halo", fs.small));
+
+      rows.push({ top: top, stripTop: ty0, stripBottom: stripBottom, n: n });
+      carried = n;
+      y = Math.max(labelBottom, noteBottom) + (narrow ? 34 : 30);
     });
+
+    // carried forward: from the bottom of each strip down to the next row's, in the gutter
+    var gx = bx1 + 8;
+    rows.forEach(function (rw, k) {
+      if (k === rows.length - 1 || !rw.n) return;
+      var nxt = rows[k + 1];
+      el("path", { d: "M" + bx1 + " " + rw.stripBottom + " H" + gx + " V" + (nxt.stripTop - 6), "class": "carry" }, ink);
+      el("path", { d: "M" + gx + " " + (nxt.stripTop - 1) + " l-3 -6 h6 Z", "class": "arrow" }, ink);
+      el("line", { x1: gx, y1: nxt.stripTop - 1, x2: bx1, y2: nxt.stripTop - 1, "class": "carry-in" }, ink);
+    });
+
+    // dotted guides down from the scale, through every row, as on the galaxy chart
+    var gEnd = y - 14;
+    [c.i0, c.i1, c.t1, c.d1].forEach(function (x) { el("line", { x1: x, y1: axisY + 5, x2: x, y2: gEnd, "class": "guide" }, guides); });
+    el("line", { x1: tcx, y1: axisY + 5, x2: tcx, y2: gEnd, "class": "guide" }, guides);
+    text(HEAD.turn, tcx, gEnd + 4 + fs.small, "desc", fs.small, "middle");
+
+    // ---- legend, a list of swatches
+    var ly = gEnd + 4 + fs.small + 34, lx = L, cols = narrow ? 2 : (wide ? 5 : 3), colW = (R - L) / cols;
+    LEGEND.forEach(function (item, i) {
+      var s = 12, sy = ly - 10;
+      if (item[0] === "stipple" || item[0] === "tint") el("rect", { x: lx, y: sy, width: s, height: s, "class": "seg " + item[0] }, ink);
+      else if (item[0] === "none") el("rect", { x: lx, y: sy, width: s, height: s, "class": "seg-none" }, ink);
+      else if (item[0] === "turn") el("circle", { cx: lx + s / 2, cy: sy + s / 2, r: s / 2, "class": "turn" }, ink);
+      else { el("rect", { x: lx, y: sy, width: s, height: s, "class": "thread-ground" }, ink);
+        for (var j = 0; j < 4; j++) el("line", { x1: lx, y1: sy + 1.5 + j * 3, x2: lx + s, y2: sy + 1.5 + j * 3, "class": "thread" }, ink); }
+      text(item[1], lx + s + 8, ly, "desc", fs.small);
+      lx += colW;
+      if ((i + 1) % cols === 0) { lx = L; ly += 22; }
+    });
+    if (lx !== L) ly += 22;
 
     // ---- caption and credit
-    var cy = ry + 22;
-    cy = lines(wrap(CAPTION, fs.body, P), L, cy, LH, "caption", fs.body);
-    cy = lines(wrap(CREDIT, fs.small, P), L, cy + LH + 4, Math.round(fs.small * 1.35), "credit", fs.small);
-    var H = Math.ceil(cy + 22);
+    var cyy = ly + 18;
+    cyy = lines(wrap(CAPTION, fs.body, R - L), L, cyy, LH, "caption", fs.body);
+    cyy = lines(wrap(CREDIT, fs.small, R - L), L, cyy + LH + 2, SLH, "credit", fs.small);
+    var H = Math.ceil(cyy + 22);
 
     scene.setAttribute("viewBox", "0 0 " + W + " " + H);
     scene.setAttribute("width", W);
