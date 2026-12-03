@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&display=swap">
 <style>
   /* The place and navigation family. One ink on white, a pale tint, hatching for the lag.
      Line weights: 0.5 structure, 0.75 form, 1.1 emphasis. The drawing is laid out in code at the
@@ -28,7 +28,7 @@
     --tint: #f6c6b8;
     --tint-faint: rgba(246, 198, 184, 0.2);
     --focus: #1f3fd6;
-    --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
@@ -90,7 +90,7 @@
   .seg.synergy { fill: var(--tint); fill-opacity: .8; }
   .seg.maturity { fill: url(#hatch); }
   .seg-none { fill: var(--paper); stroke: var(--ink); stroke-width: .6; stroke-dasharray: 1 3; stroke-linecap: round; }
-  .turn { fill: url(#hatch); stroke: var(--ink); stroke-width: .75; }
+  .turn { fill: var(--ink); stroke: var(--ink); stroke-width: .75; }
   .turn-open { fill: var(--paper); stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3; stroke-linecap: round; }
   .joint { stroke: var(--ink); stroke-width: .75; }
   .trail { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; opacity: .7; }
@@ -126,7 +126,7 @@
       <p>The technology arrives first. The institutions built around the old scarcity follow decades later, carrying the arrangements of the era before.</p>
     </div>
     <div class="meta">
-      <span class="v">v0.3.0</span>
+      <span class="v">v0.4.0</span>
       <button type="button" class="t" id="theme">Dark</button>
     </div>
   </header>
@@ -141,8 +141,8 @@
 
   <div class="about">
     <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, to sit under the Perez paragraph in How public institutions learn to change.</p>
-    <p>The rows are Carlota Perez's great surges from Technological Revolutions and Financial Capital (2002), on a true time scale, each moving through installation (irruption, frenzy), a turning point, and deployment (synergy, maturity). She marks the crises, not the edges of the phases, so the boundaries here are approximate. The sixth row and the four eras along the top are ours, not hers.</p>
-    <p>v0.3.0. Earlier versions are kept at <a href="v0.2.0/">v0.2.0</a>, Perez's table as bars without time, and <a href="v0.1.0/">v0.1.0</a>, the eras cascading over a thickening band.</p>
+    <p>The rows are Carlota Perez's great surges from Technological Revolutions and Financial Capital (2002), on a true time scale, each moving through installation (irruption, frenzy), a turning point, and deployment (synergy, maturity). She marks the crises, not the edges of the phases, so the boundaries here are approximate. The sixth row is ours, not hers.</p>
+    <p>v0.4.0. Earlier versions are kept at <a href="v0.3.0/">v0.3.0</a>, with our four eras above the chart, <a href="v0.2.0/">v0.2.0</a>, Perez's table as bars without time, and <a href="v0.1.0/">v0.1.0</a>, the eras cascading over a thickening band.</p>
   </div>
 </div>
 
@@ -152,15 +152,6 @@
 
   // ---- copy. Swap labels here. Sentence case, British spelling, no colons or em dashes.
 
-  // Our four eras, along the top. Each is strong while it is the newest and carries on after.
-  var ERAS = [
-    { name: "Literacy", from: 1450, to: 1771, abundant: "Knowledge becomes abundant" },
-    { name: "Industrial", from: 1771, to: 1971, abundant: "Physical power becomes abundant",
-      note: "Protections for workers took the best part of a century" },
-    { name: "Digital", from: 1971, to: 2022, abundant: "Information becomes abundant" },
-    { name: "Intelligence", from: 2022, to: null, abundant: "Certain forms of cognitive labour become abundant" }
-  ];
-
   // Perez's great surges. Big-bang years, crises and core countries from her own table.
   // The boundaries between phases are drawn approximately; she marks the events, not the edges.
   // phases: irruption from start, frenzy from f, turning point tp[0] to tp[1], synergy to s, maturity to end.
@@ -168,38 +159,38 @@
   var SURGES = [
     { n: "1st", name: "The industrial revolution", where: "Britain",
       start: 1771, f: 1785, tp: [1797, 1801], s: 1815, end: 1829,
-      notes: [[1793, "Canal mania", 2], [1797, "Panic 1797", 1]] },
+      notes: [[1797, "Panic 1797", 1]] },
     { n: "2nd", name: "Steam and railways", where: "Britain, spreading to Europe and the USA",
       start: 1829, f: 1836, tp: [1847, 1850], s: 1857, end: 1873,
-      notes: [[1836, "Railway mania", 2], [1847, "Panic 1847", 1], [1866, "1866", 2]] },
+      notes: [[1847, "Panic 1847", 1]] },
     { n: "3rd", name: "Steel, electricity and heavy engineering", where: "USA and Germany overtaking Britain",
       start: 1875, f: 1884, tp: [1890, 1895], s: 1907, end: 1920,
-      notes: [[1876, "The long depression", 2], [1890, "Baring crisis 1890", 1], [1903, "Rich man's panic 1903", 2]] },
+      notes: [[1890, "Baring crisis 1890", 1]] },
     { n: "4th", name: "Oil, the automobile and mass production", where: "USA, spreading to Europe",
       start: 1908, f: 1920, tp: [1929, 1945], s: 1960, end: 1974,
-      notes: [[1920, "US stock mania", 2], [1929, "1929 crash", 1], [1937, "1930s and the war", 1], [1974, "Oil crises", 2]] },
+      notes: [[1929, "1929 crash", 1], [1937, "1930s and the war", 1]] },
     { n: "5th", name: "Information and telecommunications", where: "USA, spreading to Europe and Asia",
       start: 1971, f: 1987, tp: [2000, 2010], s: null, end: null,
-      notes: [[1987, "1987", 2], [1997, "Asia 1997", 2], [2000, "NASDAQ 2000", 1], [2008, "2008", 1], [2014, "Deployment yet to come?", 1]] },
-    { n: "6th?", name: "Intelligence", where: "Our reading, not Perez's", ours: true,
+      notes: [[2000, "2000", 1], [2008, "2008", 1]] },
+    { n: "6th?", name: "Intelligence", where: "", ours: true,
       start: 2022, f: null, tp: null, s: null, end: null, now: 2026,
       notes: [[2023, "Institutions not yet started", 1]] }
   ];
 
   // What each era's institutions hand on, joining the band at about the time they settle
   var THREADS = [
-    { year: 1450, n: 1, label: "Authority over knowledge" },
-    { year: 1880, n: 3, label: "Division of labour, specialisation, management hierarchy, intellectuals and mechanicals" },
-    { year: 1995, n: 2, label: "The digital filing cabinet" }
+    { year: 1771, n: 1, label: "Authority over knowledge", from: true },
+    { year: 1880, n: 3, label: "Division of labour and management hierarchy" },
+    { year: 1995, n: 2, label: "Digital filing cabinet" }
   ];
   var BAND = "Arrangements carried forward";
   var LEGEND = [
     { head: "Installation", sub: "technology spreads", items: [["irruption", "Irruption"], ["frenzy", "Frenzy"]] },
-    { head: "Turning point", sub: "often a crash", items: [["turn", "Turning point"]] },
+    { head: "Turning point", sub: "", items: [["turn", ""]] },
     { head: "Deployment", sub: "institutions catch up", items: [["synergy", "Synergy"], ["maturity", "Maturity"]] }
   ];
-  var CAPTION = "The eras overlap. What changes is what becomes abundant, and what remains scarce.";
-  var CREDIT = "Surges, dates and phases after Carlota Perez, Technological Revolutions and Financial Capital (2002), with 2008 from her later work. Phase boundaries are approximate. The four eras along the top and the sixth surge are our reading, not hers.";
+  var CAPTION = "";
+  var CREDIT = "After Carlota Perez (2002). Phase boundaries approximate. The sixth surge is ours.";
 
   // ---- svg helpers
   var NS = "http://www.w3.org/2000/svg";
@@ -257,23 +248,22 @@
     var back = el("g", {}), mid = el("g", {}), front = el("g", {});
 
     // ---- time. A short broken stretch for the 15th century, then a true scale from 1760.
-    var zone = narrow ? 40 : 64, X0 = L + zone + 18, X1 = R - 6, Y0 = 1760, Y1 = 2040;
+    var X0 = L, X1 = R - 6, Y0 = 1765, Y1 = 2040;
     function x(yr) {
-      if (yr < 1700) return L + 6;
       return X0 + (yr - Y0) / (Y1 - Y0) * (X1 - X0);
     }
 
     // ---- legend across the top, grouped as Perez groups the phases
     var y = 24, lx = L;
     LEGEND.forEach(function (g) {
-      var gw = Math.max(width(g.head, fs.body) + 8 + width(g.sub, fs.small), g.items.length * (narrow ? 82 : 100));
+      var gw = Math.max(width(g.head, fs.body) + (g.sub ? 8 + width(g.sub, fs.small) : 0), g.items[0][1] ? g.items.length * (narrow ? 82 : 100) : 24);
       if (lx > L && lx + gw > R) { lx = L; y += 48; }
       text(g.head, lx, y, "abundant", fs.body);
-      text(g.sub, lx + width(g.head, fs.body) + 8, y, "desc", fs.small);
+      if (g.sub) text(g.sub, lx + width(g.head, fs.body) + 8, y, "desc", fs.small);
       var ix = lx;
       g.items.forEach(function (it) {
-        swatch(it[0], ix, y + 10, 18, 10, front);
-        text(it[1], ix + 24, y + 19, "desc", fs.small);
+        swatch(it[0], ix, y + 9, 22, 12, front);
+        if (it[1]) text(it[1], ix + 28, y + 19, "desc", fs.small);
         ix += narrow ? 82 : 100;
       });
       lx += gw + (narrow ? 14 : 28);
@@ -285,38 +275,10 @@
       el("rect", { x: sx, y: sy, width: w, height: h, "class": "seg " + kind }, parent);
     }
 
-    // ---- our four eras, a staircase along the top
-    var eraTop = y;
-    ERAS.forEach(function (e, k) {
-      var x0 = e.from < 1700 ? L : x(e.from);
-      var x1 = e.to ? (e.to < 1700 ? L + zone : x(e.to)) : X1;
-      var last = k === ERAS.length - 1 || x0 + Math.max(width(e.abundant, fs.body), e.note ? width(e.note, fs.small) : 0) > R;
-      var tx = last ? R : x0;
-      var name = e.name.toUpperCase();
-      if (last) {
-        text(e.abundant, tx, y + 12 + LH, "abundant halo", fs.body, "end");
-        text(name, tx, y + 12, "cap halo", fs.cap, "end");
-      } else {
-        text(name, tx, y + 12, "cap halo", fs.cap);
-        text(e.abundant, tx, y + 12 + LH, "abundant halo", fs.body);
-      }
-      var ly = y + 12 + LH + 10;
-      if (e.note) { text(e.note, tx, ly + fs.small - 4, "desc halo", fs.small, last ? "end" : "start"); ly += SLH + 6; }
-      el("line", { x1: x0, y1: ly, x2: x1, y2: ly, "class": "era" }, mid);
-      el("line", { x1: x0, y1: ly - 4, x2: x0, y2: ly + 4, "class": "era" }, mid);
-      if (e.to) el("line", { x1: x1, y1: ly, x2: X1, y2: ly, "class": "era-after" }, mid);
-      else el("path", { d: "M" + X1 + " " + ly + " l-7 -3.5 v7 Z", "class": "arrow" }, mid);
-      y = ly + 18;
-    });
-
     // ---- the scale
     y += 8;
     var axisY = y;
     el("line", { x1: X0, y1: axisY, x2: X1, y2: axisY, "class": "axis" }, front);
-    el("line", { x1: L, y1: axisY, x2: L + zone, y2: axisY, "class": "axis" }, front);
-    // the break between the 15th century and the scale
-    el("path", { d: "M" + (L + zone + 4) + " " + (axisY + 4) + " l4 -8 M" + (L + zone + 9) + " " + (axisY + 4) + " l4 -8", "class": "axis" }, front);
-    text("1450s", L + 6, axisY - 6, "when", fs.small);
     var ticks = narrow ? [1800, 1900, 2000] : [1800, 1850, 1900, 1950, 2000];
     ticks.forEach(function (t) {
       el("line", { x1: x(t), y1: axisY - 4, x2: x(t), y2: axisY, "class": "axis" }, front);
@@ -338,11 +300,11 @@
         text(s.n, tx, y + 4, "num halo", fs.n);
         text(lab, tx + width(s.n, fs.n) + 8, y + 4, "abundant halo", fs.body);
       }
-      if (level > 1 || !narrow) {
+      if (false) {
         var wy = y + 4 + SLH;
         text(s.where, tx, wy, "desc halo", fs.small, right ? "end" : "start");
       }
-      var bt = y + (narrow ? 12 : 4 + SLH + 8), BH = narrow ? 14 : (wide ? 24 : 18), cy = bt + BH / 2;
+      var bt = y + (narrow ? 18 : 24), BH = narrow ? 24 : (wide ? 44 : 34), cy = bt + BH / 2;
 
       function seg(a, b, kind) { if (b > a) el("rect", { x: x(a), y: bt, width: x(b) - x(a), height: BH, "class": "seg " + kind }, mid); }
       function none(a, b) { if (b > a) el("rect", { x: x(a), y: bt, width: x(b) - x(a), height: BH, "class": "seg-none" }, mid); }
@@ -361,7 +323,7 @@
         } else none(s.tp[1], Y1);
         // the turning point, a circle sized by how long it took, up to a limit
         var tcx = (x(s.tp[0]) + x(s.tp[1])) / 2;
-        var r = Math.max(BH / 2 + 2, Math.min(narrow ? 12 : (wide ? 22 : 17), (x(s.tp[1]) - x(s.tp[0])) / 2 + 3));
+        var r = Math.max(BH / 2 + 1, Math.min(BH / 2 + 7, (x(s.tp[1]) - x(s.tp[0])) / 2 + 2));
         el("line", { x1: x(s.tp[0]), y1: cy, x2: x(s.tp[1]), y2: cy, "class": "joint" }, mid);
         el("circle", { cx: tcx, cy: cy, r: r, fill: "var(--paper)" }, mid);
         el("circle", { cx: tcx, cy: cy, r: r, "class": s.s ? "turn" : "turn-open" }, mid);
@@ -393,12 +355,12 @@
     text(BAND.toUpperCase(), L, y + 8, "cap halo", fs.cap);
     var idx = 0, joins = [];
     THREADS.forEach(function (t) {
-      var jx = t.year < 1700 ? L + 6 : x(t.year);
+      var jx = x(t.year);
       for (var j = 0; j < t.n; j++) {
         var ty = bandBase - (idx + (t.n - 1 - j)) * gap, xd = jx + j * gap, r = 8;
         // each era's own threads come down from where its institutions settle
-        var from = t.year < 1700 ? ty : y + 14;
-        if (t.year < 1700) el("line", { x1: xd, y1: ty, x2: X1 - 7, y2: ty, "class": "thread" }, mid);
+        var from = t.from ? ty : y + 14;
+        if (t.from) el("line", { x1: xd, y1: ty, x2: X1 - 7, y2: ty, "class": "thread" }, mid);
         else el("path", { d: "M" + xd + " " + from + " V" + (ty - r) + " Q" + xd + " " + ty + " " + (xd + r) + " " + ty + " H" + (X1 - 7), "class": "thread" }, mid);
       }
       joins.push({ x: jx, label: t.label });
@@ -416,8 +378,8 @@
 
     // ---- caption and credit
     var cyy = ry + 20;
-    cyy = lines(wrap(CAPTION, fs.body, R - L), L, cyy, LH, "caption", fs.body);
-    cyy = lines(wrap(CREDIT, fs.small, Math.min(R - L, 760)), L, cyy + LH + 2, SLH, "credit", fs.small);
+    if (CAPTION) cyy = lines(wrap(CAPTION, fs.body, R - L), L, cyy, LH, "caption", fs.body) + LH + 2;
+    cyy = lines(wrap(CREDIT, fs.small, Math.min(R - L, 760)), L, cyy, SLH, "credit", fs.small);
     var H = Math.ceil(cyy + 22);
 
     scene.setAttribute("viewBox", "0 0 " + W + " " + H);
