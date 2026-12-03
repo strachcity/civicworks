@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Each era makes something abundant</title>
+<meta name="description" content="Four overlapping eras, each making something scarce abundant, each inheriting the arrangements of the one before, and each with institutions adjusting decades after the technology. A companion to How public institutions learn to change on CIVICWORKS.">
+<meta property="og:title" content="Each era makes something abundant">
+<meta property="og:description" content="The technology arrives first. The institutions follow decades later.">
+<meta property="og:image" content="https://experiments.civicworks.co/eras/eras-wide.png">
+<meta property="og:url" content="https://experiments.civicworks.co/eras/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&display=swap">
+<style>
+  /* The place and navigation family. One ink on white, a pale tint, hatching for the lag.
+     Line weights: 0.5 structure, 0.75 form, 1.1 emphasis. The drawing is laid out in code at the
+     width it is shown at, so the type stays the same size from a phone to a wide screen. */
+  :root {
+    --paper: #ffffff;
+    --ink: #d63c23;
+    --ink-text: #a92c17;
+    --muted: #93402f;
+    --tint: #f6c6b8;
+    --tint-faint: rgba(246, 198, 184, 0.2);
+    --focus: #1f3fd6;
+    --font: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+      --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.3); --focus: #9db4ff;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+    --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.3); --focus: #9db4ff;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink-text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1080px; margin: 0 auto;
+    padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+  }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 32px; }
+  h1 { font-size: 20px; font-weight: 400; letter-spacing: -.005em; line-height: 1.2; margin: 0; }
+  header p { font-size: 13px; color: var(--muted); margin: 6px 0 0; max-width: 46ch; }
+  .meta { display: flex; gap: 12px; align-items: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  button.t {
+    font: inherit; font-size: 12.5px; font-weight: 400; letter-spacing: normal; text-transform: none;
+    color: var(--ink-text); background: transparent; border: 0; border-radius: 999px;
+    padding: 6px 12px; min-height: 36px; cursor: pointer;
+  }
+  button.t:hover { background: var(--tint-faint); }
+  button.t:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  #stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .about { margin-top: 40px; max-width: 62ch; font-size: 12.5px; color: var(--muted); }
+  .about p { margin: 0 0 8px; }
+  .about a { color: var(--ink-text); }
+  @media (max-width: 599px) {
+    .page { padding-left: 16px; padding-right: 16px; }
+    h1 { font-size: 17px; }
+    .meta .v { display: none; }
+  }
+
+  /* drawing */
+  .axis { stroke: var(--ink); stroke-width: .75; fill: none; }
+  .guide { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 2 3; fill: none; opacity: .45; }
+  .era { stroke: var(--ink); stroke-width: 1.1; fill: none; }
+  .era-after { stroke: var(--ink); stroke-width: .5; fill: none; }
+  .seg { stroke: var(--ink); stroke-width: .6; }
+  .seg.irruption { fill: url(#stipple); }
+  .seg.frenzy { fill: url(#dense); }
+  .seg.synergy { fill: var(--tint); fill-opacity: .8; }
+  .seg.maturity { fill: url(#hatch); }
+  .seg-none { fill: var(--paper); stroke: var(--ink); stroke-width: .6; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .turn { fill: var(--ink); stroke: var(--ink); stroke-width: .75; }
+  .turn-open { fill: var(--paper); stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .joint { stroke: var(--ink); stroke-width: .75; }
+  .trail { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; opacity: .7; }
+  .now { stroke: var(--ink); stroke-width: 1.1; }
+  .tick { stroke: var(--ink); stroke-width: .5; }
+  .thread { fill: none; stroke: var(--ink); stroke-width: .75; stroke-linecap: round; }
+  .leader { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; fill: none; }
+  .pin { fill: var(--paper); stroke: var(--ink); stroke-width: .75; }
+  .arrow { fill: var(--ink); }
+  .num { font-family: var(--font); font-weight: 300; fill: var(--ink-text); }
+  .cap { font-family: var(--font); font-weight: 500; letter-spacing: .14em; fill: var(--ink-text); }
+  .when { font-family: var(--font); font-weight: 400; fill: var(--muted); }
+  .abundant { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
+  .desc { font-family: var(--font); font-weight: 400; fill: var(--muted); }
+  .credit { font-family: var(--font); font-weight: 400; fill: var(--muted); }
+  .caption { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
+  /* text sits on a knock-out of paper where a thread or leader passes behind it */
+  .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+
+  .capture header, .capture .about { display: none; }
+  .capture .page { padding: 0; max-width: none; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Each era makes something abundant</h1>
+      <p>The technology arrives first. The institutions built around the old scarcity follow decades later, carrying the arrangements of the era before.</p>
+    </div>
+    <div class="meta">
+      <span class="v">v0.4.0</span>
+      <button type="button" class="t" id="theme">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="stage" role="img" aria-labelledby="fig-title" aria-describedby="desc">
+      <span class="sr-only" id="fig-title">Each era makes something abundant</span>
+      <p class="sr-only" id="desc">Four overlapping eras (literacy, industrial, digital, intelligence), each making something abundant. A band underneath carries organising principles forward from one era to the next. In each era, institutions adjust decades after the technology arrives, and in the intelligence era they haven't started yet.</p>
+      <svg id="scene" aria-hidden="true"></svg>
+    </div>
+  </main>
+
+  <div class="about">
+    <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, to sit under the Perez paragraph in How public institutions learn to change.</p>
+    <p>The rows are Carlota Perez's great surges from Technological Revolutions and Financial Capital (2002), on a true time scale, each moving through installation (irruption, frenzy), a turning point, and deployment (synergy, maturity). She marks the crises, not the edges of the phases, so the boundaries here are approximate. The sixth row is ours, not hers.</p>
+    <p>v0.4.0. Earlier versions are kept at <a href="../v0.3.0/">v0.3.0</a>, with our four eras above the chart, <a href="../v0.2.0/">v0.2.0</a>, Perez's table as bars without time, and <a href="../v0.1.0/">v0.1.0</a>, the eras cascading over a thickening band.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- copy. Swap labels here. Sentence case, British spelling, no colons or em dashes.
+
+  // Perez's great surges. Big-bang years, crises and core countries from her own table.
+  // The boundaries between phases are drawn approximately; she marks the events, not the edges.
+  // phases: irruption from start, frenzy from f, turning point tp[0] to tp[1], synergy to s, maturity to end.
+  // p is the note's priority; 2 only shows when there is room.
+  var SURGES = [
+    { n: "1st", name: "The industrial revolution", where: "Britain",
+      start: 1771, f: 1785, tp: [1797, 1801], s: 1815, end: 1829,
+      notes: [[1797, "Panic 1797", 1]] },
+    { n: "2nd", name: "Steam and railways", where: "Britain, spreading to Europe and the USA",
+      start: 1829, f: 1836, tp: [1847, 1850], s: 1857, end: 1873,
+      notes: [[1847, "Panic 1847", 1]] },
+    { n: "3rd", name: "Steel, electricity and heavy engineering", where: "USA and Germany overtaking Britain",
+      start: 1875, f: 1884, tp: [1890, 1895], s: 1907, end: 1920,
+      notes: [[1890, "Baring crisis 1890", 1]] },
+    { n: "4th", name: "Oil, the automobile and mass production", where: "USA, spreading to Europe",
+      start: 1908, f: 1920, tp: [1929, 1945], s: 1960, end: 1974,
+      notes: [[1929, "1929 crash", 1], [1937, "1930s and the war", 1]] },
+    { n: "5th", name: "Information and telecommunications", where: "USA, spreading to Europe and Asia",
+      start: 1971, f: 1987, tp: [2000, 2010], s: null, end: null,
+      notes: [[2000, "2000", 1], [2008, "2008", 1]] },
+    { n: "6th?", name: "Intelligence", where: "", ours: true,
+      start: 2022, f: null, tp: null, s: null, end: null, now: 2026,
+      notes: [[2023, "Institutions not yet started", 1]] }
+  ];
+
+  // What each era's institutions hand on, joining the band at about the time they settle
+  var THREADS = [
+    { year: 1771, n: 1, label: "Authority over knowledge", from: true },
+    { year: 1880, n: 3, label: "Division of labour and management hierarchy" },
+    { year: 1995, n: 2, label: "Digital filing cabinet" }
+  ];
+  var BAND = "Arrangements carried forward";
+  var LEGEND = [
+    { head: "Installation", sub: "technology spreads", items: [["irruption", "Irruption"], ["frenzy", "Frenzy"]] },
+    { head: "Turning point", sub: "", items: [["turn", ""]] },
+    { head: "Deployment", sub: "institutions catch up", items: [["synergy", "Synergy"], ["maturity", "Maturity"]] }
+  ];
+  var CAPTION = "";
+  var CREDIT = "After Carlota Perez (2002). Phase boundaries approximate. The sixth surge is ours.";
+
+  // ---- svg helpers
+  var NS = "http://www.w3.org/2000/svg";
+  var scene = document.getElementById("scene");
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || scene).appendChild(n);
+    return n;
+  }
+  function text(str, x, y, cls, size, anchor) {
+    var t = el("text", { x: x.toFixed(1), y: y.toFixed(1), "class": cls, "font-size": size, "text-anchor": anchor || "start" });
+    t.textContent = str;
+    return t;
+  }
+  var measure = document.createElement("canvas").getContext("2d");
+  function width(str, size, weight, spacing) {
+    measure.font = (weight || 400) + " " + size + "px " + getComputedStyle(document.body).fontFamily;
+    return measure.measureText(str).width + (spacing ? spacing * size * str.length : 0);
+  }
+  function wrap(str, size, max) {
+    var words = str.split(" "), lines = [], line = "";
+    words.forEach(function (w) {
+      var next = line ? line + " " + w : w;
+      if (line && width(next, size) > max) { lines.push(line); line = w; } else line = next;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function lines(arr, x, y, lh, cls, size, anchor) {
+    arr.forEach(function (s, i) { text(s, x, y + i * lh, cls, size, anchor); });
+    return y + (arr.length - 1) * lh;
+  }
+
+  function draw() {
+    var stage = document.getElementById("stage");
+    var W = Math.round(Math.max(340, Math.min(1032, stage.clientWidth)));
+    var narrow = W < 560, wide = W >= 900;
+    var level = wide ? 2 : 1;                           // which notes have room
+    var L = narrow ? 4 : 20, R = W - (narrow ? 4 : 20);
+    var fs = { cap: narrow ? 10.5 : 11.5, body: narrow ? 12 : 13, small: narrow ? 10.5 : (wide ? 12 : 11), n: narrow ? 15 : 18 };
+    var LH = Math.round(fs.body * 1.35), SLH = Math.round(fs.small * 1.3);
+    scene.innerHTML = "";
+
+    var defs = el("defs", {});
+    function pattern(id, w, rot, build) {
+      var p = el("pattern", { id: id, width: w, height: w, patternUnits: "userSpaceOnUse", patternTransform: rot ? "rotate(" + rot + ")" : "" }, defs);
+      build(p);
+    }
+    pattern("hatch", 3, -45, function (p) { el("line", { x1: 0, y1: 0, x2: 0, y2: 3, stroke: "var(--ink)", "stroke-width": .5, opacity: .8 }, p); });
+    pattern("stipple", 4, 0, function (p) { el("circle", { cx: 1, cy: 1, r: .55, fill: "var(--ink)" }, p); el("circle", { cx: 3, cy: 3, r: .55, fill: "var(--ink)" }, p); });
+    pattern("dense", 2.4, 0, function (p) { el("circle", { cx: .6, cy: .6, r: .55, fill: "var(--ink)" }, p); el("circle", { cx: 1.8, cy: 1.8, r: .55, fill: "var(--ink)" }, p); });
+    pattern("lines", 3, 0, function (p) { el("line", { x1: 0, y1: 1.5, x2: 3, y2: 1.5, stroke: "var(--ink)", "stroke-width": .5 }, p); });
+
+    var back = el("g", {}), mid = el("g", {}), front = el("g", {});
+
+    // ---- time. A short broken stretch for the 15th century, then a true scale from 1760.
+    var X0 = L, X1 = R - 6, Y0 = 1765, Y1 = 2040;
+    function x(yr) {
+      return X0 + (yr - Y0) / (Y1 - Y0) * (X1 - X0);
+    }
+
+    // ---- legend across the top, grouped as Perez groups the phases
+    var y = 24, lx = L;
+    LEGEND.forEach(function (g) {
+      var gw = Math.max(width(g.head, fs.body) + (g.sub ? 8 + width(g.sub, fs.small) : 0), g.items[0][1] ? g.items.length * (narrow ? 82 : 100) : 24);
+      if (lx > L && lx + gw > R) { lx = L; y += 48; }
+      text(g.head, lx, y, "abundant", fs.body);
+      if (g.sub) text(g.sub, lx + width(g.head, fs.body) + 8, y, "desc", fs.small);
+      var ix = lx;
+      g.items.forEach(function (it) {
+        swatch(it[0], ix, y + 9, 22, 12, front);
+        if (it[1]) text(it[1], ix + 28, y + 19, "desc", fs.small);
+        ix += narrow ? 82 : 100;
+      });
+      lx += gw + (narrow ? 14 : 28);
+    });
+    y += 54;
+
+    function swatch(kind, sx, sy, w, h, parent) {
+      if (kind === "turn") { el("circle", { cx: sx + h / 2, cy: sy + h / 2, r: h / 2 + 1, "class": "turn" }, parent); return; }
+      el("rect", { x: sx, y: sy, width: w, height: h, "class": "seg " + kind }, parent);
+    }
+
+    // ---- the scale
+    y += 8;
+    var axisY = y;
+    el("line", { x1: X0, y1: axisY, x2: X1, y2: axisY, "class": "axis" }, front);
+    var ticks = narrow ? [1800, 1900, 2000] : [1800, 1850, 1900, 1950, 2000];
+    ticks.forEach(function (t) {
+      el("line", { x1: x(t), y1: axisY - 4, x2: x(t), y2: axisY, "class": "axis" }, front);
+      text(String(t), x(t), axisY - 8, "when", fs.small, "middle");
+    });
+    y = axisY + 26;
+
+    // ---- the surges, one row each, on the true scale
+    var rowsTop = y;
+    SURGES.forEach(function (s) {
+      // label above the bar, from where the surge starts, or ending at the right edge if it can't fit
+      var lab = s.name, labW = width(s.n, fs.n) + 8 + width(lab, fs.body);
+      var lx0 = x(s.start), right = lx0 + labW > R;
+      var tx = right ? R : lx0;
+      if (right) {
+        text(lab, tx, y + 4, "abundant halo", fs.body, "end");
+        text(s.n, tx - width(lab, fs.body) - 8, y + 4, "num halo", fs.n, "end");
+      } else {
+        text(s.n, tx, y + 4, "num halo", fs.n);
+        text(lab, tx + width(s.n, fs.n) + 8, y + 4, "abundant halo", fs.body);
+      }
+      if (false) {
+        var wy = y + 4 + SLH;
+        text(s.where, tx, wy, "desc halo", fs.small, right ? "end" : "start");
+      }
+      var bt = y + (narrow ? 18 : 24), BH = narrow ? 24 : (wide ? 44 : 34), cy = bt + BH / 2;
+
+      function seg(a, b, kind) { if (b > a) el("rect", { x: x(a), y: bt, width: x(b) - x(a), height: BH, "class": "seg " + kind }, mid); }
+      function none(a, b) { if (b > a) el("rect", { x: x(a), y: bt, width: x(b) - x(a), height: BH, "class": "seg-none" }, mid); }
+      if (s.ours) {
+        seg(s.start, s.now, "irruption");
+        none(s.now, Y1);
+        el("line", { x1: x(s.now), y1: bt - 5, x2: x(s.now), y2: bt + BH + 5, "class": "now" }, front);
+      } else {
+        seg(s.start, s.f, "irruption");
+        seg(s.f, s.tp[0], "frenzy");
+        if (s.s) {
+          seg(s.tp[1], s.s, "synergy");
+          seg(s.s, s.end, "maturity");
+          // after maturity the surge carries on, faintly, under the next
+          el("line", { x1: x(s.end), y1: cy, x2: X1, y2: cy, "class": "trail" }, back);
+        } else none(s.tp[1], Y1);
+        // the turning point, a circle sized by how long it took, up to a limit
+        var tcx = (x(s.tp[0]) + x(s.tp[1])) / 2;
+        var r = Math.max(BH / 2 + 1, Math.min(BH / 2 + 7, (x(s.tp[1]) - x(s.tp[0])) / 2 + 2));
+        el("line", { x1: x(s.tp[0]), y1: cy, x2: x(s.tp[1]), y2: cy, "class": "joint" }, mid);
+        el("circle", { cx: tcx, cy: cy, r: r, fill: "var(--paper)" }, mid);
+        el("circle", { cx: tcx, cy: cy, r: r, "class": s.s ? "turn" : "turn-open" }, mid);
+      }
+
+      // crises and notes below the bar, each on a short leader, stacked where they would collide
+      var nTop = bt + BH + (narrow ? 8 : 10), lanes = [], bottom = bt + BH;
+      s.notes.filter(function (n) { return n[2] <= level; }).forEach(function (n) {
+        var nx = x(n[0]), w = width(n[1], fs.small), anchor = nx + w > R ? "end" : "start";
+        var a = anchor === "end" ? nx - w : nx, b = anchor === "end" ? nx : nx + w;
+        var lane = 0;
+        while (lanes[lane] != null && lanes[lane] > a - 6) lane++;
+        lanes[lane] = b;
+        var ny = nTop + 6 + lane * SLH + fs.small;
+        el("line", { x1: nx, y1: bt + BH + 2, x2: nx, y2: ny - fs.small + 1, "class": "tick" }, back);
+        text(n[1], anchor === "end" ? nx - 3 : nx + 3, ny, "desc halo", fs.small, anchor);
+        bottom = Math.max(bottom, ny);
+      });
+      y = bottom + (narrow ? 22 : 26);
+    });
+    var rowsBottom = y - 10;
+
+    // guides down from the scale, behind everything
+    ticks.forEach(function (t) { el("line", { x1: x(t), y1: axisY, x2: x(t), y2: rowsBottom, "class": "guide" }, back); });
+
+    // ---- the band underneath, carrying arrangements forward and thickening as it goes
+    var gap = 2.6, total = THREADS.reduce(function (a, t) { return a + t.n; }, 0);
+    var bandBase = y + 24 + (total - 1) * gap;
+    text(BAND.toUpperCase(), L, y + 8, "cap halo", fs.cap);
+    var idx = 0, joins = [];
+    THREADS.forEach(function (t) {
+      var jx = x(t.year);
+      for (var j = 0; j < t.n; j++) {
+        var ty = bandBase - (idx + (t.n - 1 - j)) * gap, xd = jx + j * gap, r = 8;
+        // each era's own threads come down from where its institutions settle
+        var from = t.from ? ty : y + 14;
+        if (t.from) el("line", { x1: xd, y1: ty, x2: X1 - 7, y2: ty, "class": "thread" }, mid);
+        else el("path", { d: "M" + xd + " " + from + " V" + (ty - r) + " Q" + xd + " " + ty + " " + (xd + r) + " " + ty + " H" + (X1 - 7), "class": "thread" }, mid);
+      }
+      joins.push({ x: jx, label: t.label });
+      idx += t.n;
+    });
+    el("path", { d: "M" + X1 + " " + (bandBase - (total - 1) * gap / 2) + " l-7 -" + ((total - 1) * gap / 2 + 4) + " v" + ((total - 1) * gap + 8) + " Z", "class": "arrow" }, mid);
+    var ry = bandBase + 26;
+    joins.slice().reverse().forEach(function (j) {
+      var avail = R - j.x - 6, ls = wrap(j.label, fs.small, Math.min(avail, wide ? 380 : 260));
+      el("line", { x1: j.x, y1: bandBase + 4, x2: j.x, y2: ry - fs.small + 2, "class": "leader" }, back);
+      el("circle", { cx: j.x, cy: bandBase + 4, r: 2, "class": "pin" }, front);
+      var end = lines(ls, j.x + 6, ry, SLH, "desc halo", fs.small);
+      ry = end + SLH + 8;
+    });
+
+    // ---- caption and credit
+    var cyy = ry + 20;
+    if (CAPTION) cyy = lines(wrap(CAPTION, fs.body, R - L), L, cyy, LH, "caption", fs.body) + LH + 2;
+    cyy = lines(wrap(CREDIT, fs.small, Math.min(R - L, 760)), L, cyy, SLH, "credit", fs.small);
+    var H = Math.ceil(cyy + 22);
+
+    scene.setAttribute("viewBox", "0 0 " + W + " " + H);
+    scene.setAttribute("width", W);
+    scene.setAttribute("height", H);
+  }
+
+  // ---- theme
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function syncTheme() { themeBtn.textContent = isDark() ? "Light" : "Dark"; }
+  themeBtn.addEventListener("click", function () { root.dataset.theme = isDark() ? "light" : "dark"; syncTheme(); });
+  syncTheme();
+
+  // ?capture drops the page furniture so the drawing can be exported as an essay image
+  if (/[?&]capture/.test(location.search)) root.classList.add("capture");
+  var raf;
+  window.addEventListener("resize", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); });
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

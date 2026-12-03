@@ -1,5 +1,2 @@
-eras.png, eras-wide.png
-A sideways bar chart of Carlota Perez's five great surges since 1771, on a time scale running to today: the industrial revolution, steam and railways, steel and electricity, oil and mass production, and information and telecommunications. Each bar moves from technology spreading, through a turning point marked by a crash (1797, 1847, 1890, 1929, and 2000 and 2008), to institutions catching up. The fifth surge's institutions are still to come. A sixth bar, intelligence, has only just begun and its institutions haven't started. Underneath, a band carries organising principles forward from one surge to the next and grows thicker as it goes.
-
-eras-mobile.png
-The same chart laid out for a phone.
+eras.png
+Six thick bars on a time scale from the 1770s to today, one for each of Carlota Perez's great surges: the industrial revolution, steam and railways, steel and electricity, oil and mass production, information technology, and a sixth, intelligence, which is ours. Each bar starts with technology spreading, passes a turning point marked by a crash (1797, 1847, 1893, the 1930s, 2008), then turns to institutions catching up. For information technology the institutions are still to come. For intelligence the technology has only just started spreading.

@@ -1,20 +1,14 @@
 // Exports the essay images from the live page, so the images and the page share one drawing.
 //   NODE_PATH=$(npm root -g) node capture.js [outdir]
-// Needs Playwright with Chromium. The page lays the drawing out at the width it is shown at, so
-// each image is drawn at its own width and scaled up, rather than one drawing shrunk:
-//   eras.png         the essay image, laid out at 600 (Substack body width), 1456 px wide
-//   eras-wide.png    the larger version, laid out at 1000 with what each era reorganised, 2000 px wide
-//   eras-mobile.png  laid out at 390 for a phone, 1456 px wide
-// Each also comes as an editable SVG with real text and its colours written in.
+// Needs Playwright with Chromium. Writes eras.png, the 16:9 sheet at 1920 x 1080, and eras.svg,
+// an editable copy with real text and its colours written in.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const out = process.argv[2] || __dirname;
 const page = 'file://' + path.join(__dirname, 'index.html');
 const SHOTS = [
-  { file: 'eras.png', w: 600, scale: 1456 / 600 },
-  { file: 'eras-wide.png', w: 1000, scale: 2 },
-  { file: 'eras-mobile.png', w: 390, scale: 1456 / 390 },
+  { file: 'eras.png', w: 1200, scale: 1.6 },
 ];
 (async () => {
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
