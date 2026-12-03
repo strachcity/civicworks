@@ -8,7 +8,7 @@ const path = require('path');
 const out = process.argv[2] || __dirname;
 const page = 'file://' + path.join(__dirname, 'index.html');
 const SHOTS = [
-  { file: 'eras.png', w: 1200, scale: 1.6 },
+  { file: 'eras.png', w: 860, scale: 1920 / 860 },
 ];
 (async () => {
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
