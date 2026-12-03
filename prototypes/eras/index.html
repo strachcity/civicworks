@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Great surges, after Carlota Perez</title>
-<meta name="description" content="Carlota Perez's great surges as thick bars through time: technology spreads, a crash marks the turning point, institutions catch up. A companion to How public institutions learn to change on CIVICWORKS.">
+<meta name="description" content="Carlota Perez's table of great surges, redrawn like for like. A companion to How public institutions learn to change on CIVICWORKS.">
 <meta property="og:title" content="Great surges, after Carlota Perez">
-<meta property="og:description" content="The technology arrives first. The institutions follow decades later.">
+<meta property="og:description" content="Five technological revolutions, from installation through the turning point to deployment.">
 <meta property="og:image" content="https://experiments.civicworks.co/eras/eras.png">
 <meta property="og:url" content="https://experiments.civicworks.co/eras/">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,340 +15,262 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
 <style>
-  /* The place and navigation family. One ink on white, a pale tint, hatching for the lag.
-     Line weights: 0.5 structure, 0.75 form, 1.1 emphasis. The drawing is laid out in code at the
-     width it is shown at, so the type stays the same size from a phone to a wide screen. */
+  /*
+    Carlota Perez's table of great surges, as plain HTML.
+
+    Editing:
+    - Every label is text in the markup below. Change the words there.
+    - The sheet is 1200 x 675 (16:9). Each row is 1176 wide; everything in a row is placed with
+      left and top in px from the row's top left corner.
+    - Column edges, in px from the left of a row:
+        surge 0, revolution 62, irruption 322, frenzy 524, turning point 752 (centre),
+        synergy 780, maturity 976, end 1176.
+    - .c centres an item on its left value, .r right-aligns it to its left value.
+    - An arrow is <i class="arr" style="left; top; --h: length"></i>. It points down; add .up to point up.
+  */
   :root {
     --paper: #ffffff;
     --ink: #d63c23;
     --ink-text: #a92c17;
     --muted: #93402f;
     --tint: #f6c6b8;
-    --tint-faint: rgba(246, 198, 184, 0.2);
-    --focus: #1f3fd6;
     --font: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
-    color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
-      --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.3); --focus: #9db4ff;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
-    --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.3); --focus: #9db4ff;
-    color-scheme: dark;
-  }
-
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink-text);
-    font-family: var(--font);
-    font-size: 14px;
-    line-height: 1.45;
-    -webkit-font-smoothing: antialiased;
-  }
-  .page {
-    max-width: 1080px; margin: 0 auto;
-    padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
-  }
-  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 32px; }
-  h1 { font-size: 20px; font-weight: 400; letter-spacing: -.005em; line-height: 1.2; margin: 0; }
-  header p { font-size: 13px; color: var(--muted); margin: 6px 0 0; max-width: 46ch; }
-  .meta { display: flex; gap: 12px; align-items: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-  button.t {
-    font: inherit; font-size: 12.5px; font-weight: 400; letter-spacing: normal; text-transform: none;
-    color: var(--ink-text); background: transparent; border: 0; border-radius: 999px;
-    padding: 6px 12px; min-height: 36px; cursor: pointer;
-  }
-  button.t:hover { background: var(--tint-faint); }
-  button.t:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-  #stage svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .about { margin-top: 40px; max-width: 62ch; font-size: 12.5px; color: var(--muted); }
-  .about p { margin: 0 0 8px; }
-  .about a { color: var(--ink-text); }
-  @media (max-width: 599px) {
-    .page { padding-left: 16px; padding-right: 16px; }
-    h1 { font-size: 17px; }
-    .meta .v { display: none; }
-  }
+  body { margin: 0; background: var(--paper); color: var(--ink-text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .page { padding: 24px; }
+  .page > header { max-width: 1200px; margin: 0 auto 24px; }
+  .page > header h1 { font-size: 20px; font-weight: 400; margin: 0; }
+  .page > header p { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .fit { max-width: 1200px; margin: 0 auto; }
+  .capture .page { padding: 0; }
+  .capture .page > header { display: none; }
 
-  /* drawing: Perez's table, like for like, in one ink */
-  .tx { font-family: var(--font); fill: var(--ink-text); font-weight: 400; }
-  .tx.b, .b { font-weight: 700; }
-  .yr { font-family: var(--font); fill: var(--ink-text); font-weight: 700; }
-  .head { font-family: var(--font); fill: var(--ink-text); font-weight: 400; letter-spacing: .04em; }
-  .sub { font-family: var(--font); fill: var(--ink-text); font-weight: 400; letter-spacing: .02em; }
-  .ord { font-family: var(--font); fill: var(--ink-text); font-weight: 400; }
-  .in { font-family: var(--font); fill: var(--paper); font-weight: 700; }
-  .q { font-family: var(--font); fill: var(--ink-text); font-weight: 700; }
-  .burst-tx { font-family: var(--font); fill: var(--ink-text); font-weight: 700; }
-  .inst { fill: var(--tint); fill-opacity: .45; }
-  .dep { fill: var(--tint); fill-opacity: .2; }
-  .rowrule { stroke: var(--ink); stroke-width: .75; }
-  .now-rule { fill: var(--ink); }
-  .div { stroke: var(--ink); stroke-width: .75; stroke-dasharray: 2 3; }
-  .tp-fill { fill: var(--tint); fill-opacity: .7; }
-  .tp { fill: url(#hatch); stroke: var(--ink); stroke-width: .75; }
-  .tp.big { fill: var(--ink); }
-  .tp-open { fill: none; stroke: var(--ink); stroke-width: .75; stroke-dasharray: 2 3; }
-  .burst { fill: var(--tint); stroke: var(--ink); stroke-width: .75; stroke-linejoin: miter; }
-  .arr { stroke: var(--ink); stroke-width: .75; }
-  .arrhead { fill: var(--ink); }
-  .sixth { fill: var(--tint); stroke: var(--ink); stroke-width: .75; }
-  .cap { font-family: var(--font); font-weight: 500; letter-spacing: .14em; fill: var(--ink-text); }
-  .cap.small { fill: var(--muted); }
-  .when { font-family: var(--font); font-weight: 400; fill: var(--muted); }
-  .abundant { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
-  .desc { font-family: var(--font); font-weight: 400; fill: var(--muted); }
-  .credit { font-family: var(--font); font-weight: 400; fill: var(--muted); }
-  .caption { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
-  /* text sits on a knock-out of paper where a thread or leader passes behind it */
-  .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+  /* the sheet */
+  .sheet { position: relative; width: 1200px; height: 675px; background: var(--paper); transform-origin: 0 0; overflow: hidden; }
+  .sheet * { position: absolute; margin: 0; white-space: nowrap; line-height: 1.15; }
+  .sheet br, .sheet sup, .sheet span { position: static; }
+  .c { transform: translateX(-50%); text-align: center; }
+  .r { transform: translateX(-100%); text-align: right; }
 
-  .capture header, .capture .about { display: none; }
-  .capture .page { padding: 0; max-width: none; }
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
+  /* type */
+  .head { font-size: 21px; letter-spacing: .04em; }
+  .sub { font-size: 16px; letter-spacing: .03em; }
+  .b { font-weight: 700; }
+  .t { font-size: 13.5px; }
+  .y { font-size: 19px; font-weight: 700; }
+  .name { font-size: 14.5px; }
+  .name b { position: static; font-weight: 700; }
+  .ord { font-size: 32px; font-weight: 400; }
+  .ord sup { font-size: 15px; vertical-align: 14px; margin-left: 2px; }
+  .credit { font-size: 13px; color: var(--muted); }
+
+  /* rows */
+  .row { left: 12px; width: 1176px; height: 86px; border-top: .75px solid var(--ink); }
+  .row .inst { left: 322px; width: 430px; top: 3px; bottom: 3px;
+    background-color: rgba(246, 198, 184, .45);
+    background-image: radial-gradient(rgba(214, 60, 35, .45) .5px, transparent .6px);
+    background-size: 6px 6px; }
+  .row .dep { left: 752px; right: 0; top: 3px; bottom: 3px; background: rgba(246, 198, 184, .22); }
+  .rule-now { left: 12px; width: 1176px; height: 7px; background: var(--ink); }
+  .end { left: 12px; width: 1176px; border-top: .75px solid var(--ink); }
+  .div { width: 0; border-left: .75px dashed var(--ink); }
+
+  /* turning points */
+  .tp { border-radius: 50%; transform: translate(-50%, -50%); border: .75px solid var(--ink);
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 .6px, transparent .6px 4px), var(--tint); }
+  .tp.solid { background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 15.5px; }
+  .tp.open { background: var(--paper); border: 1.1px dashed var(--ink); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
+
+  /* arrows */
+  .arr { width: 0; height: var(--h, 30px); border-left: 1px solid var(--ink); }
+  .arr::after { content: ""; position: absolute; left: -5px; bottom: -1px; border: 4.5px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
+  .arr.up::after { bottom: auto; top: -1px; border-top: 0; border-bottom: 8px solid var(--ink); }
+
+  /* the burst */
+  .burst { width: 250px; height: 96px; transform: translate(-50%, -50%); }
+  .burst svg { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+  .burst svg * { position: static; }
+  .burst b { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 21px; }
+
+  .sixth { border: .75px solid var(--ink); background: var(--tint); display: flex; align-items: baseline; gap: 14px; padding: 4px 12px 0; }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div>
-      <h1>Great surges, after Carlota Perez</h1>
-      <p>Carlota Perez's table of great surges, from Technological Revolutions and Financial Capital (2002) and the slides she presents it with, redrawn like for like in the CIVICWORKS ink. Nothing is added.</p>
-    </div>
-    <div class="meta">
-      <span class="v">v0.7.0</span>
-      <button type="button" class="t" id="theme">Dark</button>
-    </div>
+    <h1>Great surges, after Carlota Perez</h1>
+    <p>Redrawn like for like from her table of technological revolutions, for How public institutions learn to change.</p>
   </header>
 
-  <main>
-    <div id="stage" role="img" aria-labelledby="fig-title" aria-describedby="desc">
-      <span class="sr-only" id="fig-title">Great surges, after Carlota Perez</span>
-      <p class="sr-only" id="desc">Carlota Perez's table of great surges. Five rows, each a technological revolution and its core country: the Industrial Revolution (Britain, 1771), the Age of Steam and railways (1829), the Age of Steel, Electricity and Heavy Engineering (1875), the Age of Oil, Automobiles and Mass Production (1908), and the Age of Information and Telecommunications (1971). Each moves through installation (irruption, frenzy), a turning point, and deployment (synergy, maturity), with the manias, panics and crises marked: canal mania and the panic of 1797, railway mania and the panic of 1847, Baring 1890, the 1929 crash and the 1930s and the war, the oil crises, Asia 1997 and NASDAQ 2000. The fifth surge sits at its turning point, marked with a question mark and 'Are we here?'. A sixth is asked as bio-nano.</p>
-      <svg id="scene" aria-hidden="true"></svg>
-    </div>
-  </main>
+  <div class="fit" id="fit">
+  <div class="sheet" id="sheet" role="img" aria-label="Carlota Perez's table of great surges. Five technological revolutions, from the Industrial Revolution in 1771 to the Age of Information and Telecommunications in 1971, each moving through installation (irruption, frenzy), a turning point, and deployment (synergy, maturity), with the manias, panics and crises that mark them. The fifth sits at its turning point, asking 'Are we here?'. A sixth is asked as bio-nano.">
 
-  <div class="about">
-    <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, to sit under the Perez paragraph in How public institutions learn to change.</p>
-    <p>Carlota Perez's great surges from Technological Revolutions and Financial Capital (2002), on a time scale. Each bar is technology spreading (her installation period), a turning point usually marked by a crash, then institutions catching up (deployment). She marks the crises, not the edges of the phases, so the boundaries are approximate. The sixth row is ours, not hers.</p>
-    <p>v0.7.0. Earlier versions are kept at <a href="v0.6.0/">v0.6.0</a>, the surges as illustrated wedges, <a href="v0.5.0/">v0.5.0</a>, the same story as plain thick bars, <a href="v0.4.0/">v0.4.0</a>, with crises and the band of arrangements, <a href="v0.3.0/">v0.3.0</a>, with our four eras above the chart, <a href="v0.2.0/">v0.2.0</a>, Perez's table as bars without time, and <a href="v0.1.0/">v0.1.0</a>, the eras cascading over a thickening band.</p>
+    <!-- header -->
+    <div class="head c" style="left:549px; top:12px">INSTALLATION</div>
+    <div class="head c" style="left:976px; top:12px">DEPLOYMENT</div>
+    <div class="t b c" style="left:764px; top:6px">Turning<br>Point</div>
+    <i class="arr" style="left:764px; top:42px; --h:18px"></i>
+    <div class="t b" style="left:12px; top:44px">GREAT<br>SURGE</div>
+    <div class="name b" style="left:74px; top:42px">Technological revolution<br>Core Country</div>
+    <div class="sub c" style="left:435px; top:56px">IRRUPTION</div>
+    <div class="sub c" style="left:636px; top:56px">FRENZY</div>
+    <div class="sub c" style="left:890px; top:56px">SYNERGY</div>
+    <div class="sub c" style="left:1088px; top:56px">MATURITY</div>
+
+    <!-- phase dividers, the full height of the table -->
+    <div class="div" style="left:334px; top:82px; height:486px"></div>
+    <div class="div" style="left:536px; top:82px; height:486px"></div>
+    <div class="div" style="left:988px; top:82px; height:486px"></div>
+    <div class="div" style="left:1188px; top:82px; height:486px"></div>
+
+    <!-- 1st -->
+    <div class="row" style="top:88px">
+      <div class="inst"></div><div class="dep"></div>
+      <div class="ord" style="left:0; top:22px">1<sup>st</sup></div>
+      <div class="name" style="left:62px; top:12px"><b>The Industrial<br>Revolution</b><br>Britain</div>
+      <div class="y r" style="left:312px; top:32px">1771</div>
+      <div class="t c" style="left:573px; top:18px">Canal<br>Mania</div>
+      <div class="y c" style="left:573px; top:58px">1793</div>
+      <div class="t c" style="left:648px; top:4px">Panic</div>
+      <div class="y c" style="left:648px; top:20px">1797</div>
+      <i class="arr" style="left:676px; top:24px; --h:30px"></i>
+      <div class="tp" style="left:752px; top:43px; width:80px; height:80px"></div>
+      <div class="y r" style="left:962px; top:58px">1810</div>
+      <i class="arr" style="left:945px; top:22px; --h:30px"></i>
+      <div class="y" style="left:982px; top:22px">1819</div>
+      <i class="arr" style="left:1031px; top:46px; --h:28px"></i>
+      <div class="y" style="left:1098px; top:12px">1825</div>
+      <i class="arr" style="left:1123px; top:38px; --h:32px"></i>
+    </div>
+
+    <!-- 2nd -->
+    <div class="row" style="top:184px">
+      <div class="inst"></div><div class="dep"></div>
+      <div class="ord" style="left:0; top:22px">2<sup>nd</sup></div>
+      <div class="name" style="left:62px; top:6px"><b>Age of Steam</b><br>and railways<br>Britain (spreading<br>to continent and USA)</div>
+      <div class="y r" style="left:312px; top:32px">1829</div>
+      <div class="y r" style="left:512px; top:10px">1836</div>
+      <i class="arr" style="left:521px; top:34px; --h:44px"></i>
+      <div class="t" style="left:556px; top:4px">Railway<br>mania</div>
+      <div class="t c" style="left:648px; top:6px">Panic</div>
+      <div class="y c" style="left:648px; top:22px">1847</div>
+      <i class="arr" style="left:681px; top:24px; --h:38px"></i>
+      <div class="t" style="left:573px; top:64px">Revolutions 1848</div>
+      <div class="tp" style="left:752px; top:43px; width:80px; height:80px"></div>
+      <div class="y c" style="left:976px; top:6px">1857</div>
+      <i class="arr" style="left:976px; top:30px; --h:48px"></i>
+      <div class="y" style="left:1031px; top:10px">1866</div>
+      <i class="arr" style="left:1067px; top:36px; --h:28px"></i>
+      <div class="y" style="left:1112px; top:10px">1873</div>
+      <i class="arr" style="left:1173px; top:32px; --h:48px"></i>
+    </div>
+
+    <!-- 3rd -->
+    <div class="row" style="top:280px">
+      <div class="inst"></div><div class="dep"></div>
+      <div class="ord" style="left:0; top:22px">3<sup>rd</sup></div>
+      <div class="name" style="left:62px; top:6px"><b>Age of Steel, Electricity<br>and Heavy Engineering</b><br>USA and Germany<br>overtaking Britain</div>
+      <div class="y r" style="left:312px; top:32px">1875</div>
+      <div class="t c" style="left:445px; top:24px">The “Great<br>Depression”</div>
+      <div class="y c" style="left:606px; top:2px">1890</div>
+      <div class="t c" style="left:606px; top:26px">Argentina<br>(Baring)</div>
+      <div class="t" style="left:650px; top:42px">USA</div>
+      <div class="y" style="left:650px; top:58px">1893</div>
+      <i class="arr" style="left:702px; top:44px; --h:26px"></i>
+      <div class="tp" style="left:752px; top:43px; width:80px; height:80px"></div>
+      <div class="y c" style="left:878px; top:2px">1903</div>
+      <div class="t c" style="left:878px; top:26px">US<br>‘Rich man’s panic’</div>
+      <div class="y c" style="left:976px; top:6px">1907</div>
+      <i class="arr" style="left:976px; top:30px; --h:48px"></i>
+      <div class="y r" style="left:1170px; top:12px">1920*</div>
+      <i class="arr" style="left:1173px; top:36px; --h:44px"></i>
+    </div>
+
+    <!-- 4th -->
+    <div class="row" style="top:376px">
+      <div class="inst"></div><div class="dep"></div>
+      <div class="ord" style="left:0; top:22px">4<sup>th</sup></div>
+      <div class="name" style="left:62px; top:12px"><b>Age of Oil, Automobiles<br>and Mass Production</b><br>USA (spreading to Europe)</div>
+      <div class="y r" style="left:312px; top:32px">1908</div>
+      <div class="y c" style="left:505px; top:6px">1920*</div>
+      <i class="arr" style="left:505px; top:32px; --h:36px"></i>
+      <div class="y c" style="left:653px; top:6px">1929</div>
+      <i class="arr" style="left:684px; top:30px; --h:36px"></i>
+      <div class="t c" style="left:600px; top:44px">US stock<br>mania</div>
+      <div class="tp solid" style="left:752px; top:46px; width:106px; height:106px"><span>1930s<br>And WWII</span></div>
+      <div class="y c" style="left:976px; top:6px">1960</div>
+      <i class="arr" style="left:976px; top:30px; --h:48px"></i>
+      <div class="y r" style="left:1170px; top:12px">1974*</div>
+      <i class="arr" style="left:1173px; top:36px; --h:44px"></i>
+      <div class="t r" style="left:1166px; top:62px">“Oil Crises”</div>
+    </div>
+
+    <!-- the bold rule that sets the present surge apart -->
+    <div class="rule-now" style="top:470px"></div>
+
+    <!-- 5th -->
+    <div class="row" style="top:482px">
+      <div class="inst"></div><div class="dep"></div>
+      <div class="ord" style="left:0; top:22px">5<sup>th</sup></div>
+      <div class="name" style="left:62px; top:6px"><b>Age of Information<br>and Telecommunications</b><br>USA (spreading<br>to Europe and Asia)</div>
+      <div class="y r" style="left:312px; top:32px">1971</div>
+      <div class="y c" style="left:420px; top:6px">1974*</div>
+      <i class="arr" style="left:356px; top:16px; --h:42px"></i>
+      <div class="t c" style="left:420px; top:62px">“Oil Crises”</div>
+      <div class="y c" style="left:524px; top:2px">1987</div>
+      <i class="arr" style="left:524px; top:26px; --h:54px"></i>
+      <div class="y c" style="left:583px; top:16px">1989</div>
+      <div class="t c" style="left:583px; top:40px">Collapse<br>2nd World</div>
+      <div class="y" style="left:628px; top:0">1997</div>
+      <i class="arr" style="left:691px; top:6px; --h:22px"></i>
+      <div class="t" style="left:650px; top:24px">Asia</div>
+      <div class="y c" style="left:678px; top:42px">2000</div>
+      <div class="t c" style="left:678px; top:64px">NASDAQ</div>
+      <div class="tp open" style="left:752px; top:43px; width:70px; height:70px"><span>?</span></div>
+      <div class="burst" style="left:900px; top:43px">
+        <svg viewBox="0 0 250 96" preserveAspectRatio="none" aria-hidden="true">
+          <polygon fill="#f6c6b8" stroke="#d63c23" stroke-width=".75"
+            points="125,0 140,24 170,4 168,30 214,14 190,38 250,44 194,56 226,82 172,66 166,96 136,72 112,96 104,70 62,90 74,62 0,58 58,46 18,22 76,30 70,4 104,26"/>
+        </svg>
+        <b>Are we here?</b>
+      </div>
+    </div>
+    <div class="end" style="top:568px"></div>
+
+    <!-- under the table -->
+    <i class="arr up" style="left:334px; top:570px; --h:24px"></i>
+    <div class="t" style="left:342px; top:578px">Big-bang</div>
+    <i class="arr" style="left:757px; top:570px; --h:68px"></i>
+    <div class="t c" style="left:757px; top:642px">Crash</div>
+    <i class="arr up" style="left:778px; top:570px; --h:36px"></i>
+    <div class="t" style="left:786px; top:592px">Institutional recomposition</div>
+
+    <div class="sixth" style="left:12px; top:614px; width:272px; height:44px">
+      <span class="ord b" style="font-size:26px">6<sup style="font-size:13px; vertical-align:11px">th</sup></span>
+      <span class="b" style="font-size:24px">Bio – nano?</span>
+    </div>
+
+    <div class="credit r" style="left:1188px; top:646px">After Carlota Perez (2002).</div>
+  </div>
   </div>
 </div>
 
 <script>
-(function () {
-  "use strict";
-
-  // ---- Carlota Perez's table of great surges, redrawn like for like in the CIVICWORKS ink.
-  // Positions follow her slide. Text is hers; nothing is added.
-  var NS = "http://www.w3.org/2000/svg";
-  var scene = document.getElementById("scene");
-  function el(name, attrs, parent) {
-    var n = document.createElementNS(NS, name);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    (parent || scene).appendChild(n);
-    return n;
-  }
-  function t(str, x, y, size, cls, anchor, parent) {
-    var n = el("text", { x: x, y: y, "font-size": size, "class": cls || "tx", "text-anchor": anchor || "start" }, parent);
-    n.textContent = str;
-    return n;
-  }
-  function tl(arr, x, y, size, lh, cls, anchor, parent) { arr.forEach(function (s, i) { t(s, x, y + i * lh, size, cls, anchor, parent); }); }
-  function down(x, y1, y2, parent) {
-    el("line", { x1: x, y1: y1, x2: x, y2: y2 - 4, "class": "arr" }, parent);
-    el("path", { d: "M" + (x - 3) + " " + (y2 - 5) + " L" + x + " " + y2 + " L" + (x + 3) + " " + (y2 - 5) + " Z", "class": "arrhead" }, parent);
-  }
-  function up(x, y1, y2, parent) {
-    el("line", { x1: x, y1: y1, x2: x, y2: y2 + 4, "class": "arr" }, parent);
-    el("path", { d: "M" + (x - 3) + " " + (y2 + 5) + " L" + x + " " + y2 + " L" + (x + 3) + " " + (y2 + 5) + " Z", "class": "arrhead" }, parent);
-  }
-
-  var W = 860, H = 484;
-  function draw() {
-    scene.innerHTML = "";
-    var defs = el("defs", {});
-    var sp = el("pattern", { id: "stipple", width: 4, height: 4, patternUnits: "userSpaceOnUse" }, defs);
-    el("circle", { cx: 1, cy: 1, r: .45, fill: "var(--ink)" }, sp);
-    el("circle", { cx: 3, cy: 3, r: .45, fill: "var(--ink)" }, sp);
-    var ht = el("pattern", { id: "hatch", width: 3, height: 3, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, defs);
-    el("line", { x1: 0, y1: 0, x2: 0, y2: 3, stroke: "var(--ink)", "stroke-width": .5, opacity: .8 }, ht);
-
-    var g = el("g", { transform: "translate(8 6)" });
-    var back = el("g", {}, g), mid = el("g", {}, g), front = el("g", {}, g);
-
-    // columns
-    var cI = 232, cF = 377, cT = 522, cD = 562, cM = 702, cE = 846, TPX = 541;
-    var ROWS = [48, 116, 184, 252, 330], RH = 62, bottom = ROWS[4] + RH;
-
-    // header
-    t("INSTALLATION", (cI + cT) / 2, 14, 15, "head", "middle", front);
-    t("DEPLOYMENT", (cD + cE) / 2, 14, 15, "head", "middle", front);
-    t("Turning", TPX, 8, 9.5, "tx b", "middle", front);
-    t("Point", TPX, 19, 9.5, "tx b", "middle", front);
-    down(TPX, 22, 36, front);
-    t("GREAT", 0, 24, 9.5, "tx b", "start", front);
-    t("SURGE", 0, 35, 9.5, "tx b", "start", front);
-    t("Technological revolution", 48, 22, 11, "tx b", "start", front);
-    t("Core Country", 48, 36, 11, "tx b", "start", front);
-    t("IRRUPTION", (cI + cF) / 2, 38, 11.5, "sub", "middle", front);
-    t("FRENZY", (cF + cT) / 2, 38, 11.5, "sub", "middle", front);
-    t("SYNERGY", (cD + cM) / 2, 38, 11.5, "sub", "middle", front);
-    t("MATURITY", (cM + cE) / 2, 38, 11.5, "sub", "middle", front);
-
-    // rows: a rule above, installation shaded with stipple, deployment with a pale tint
-    ROWS.forEach(function (y) {
-      el("rect", { x: cI, y: y + 2, width: TPX - cI, height: RH - 4, "class": "inst" }, back);
-      el("rect", { x: cI, y: y + 2, width: TPX - cI, height: RH - 4, fill: "url(#stipple)", opacity: .55 }, back);
-      el("rect", { x: TPX, y: y + 2, width: cE - TPX, height: RH - 4, "class": "dep" }, back);
-      el("line", { x1: 0, y1: y, x2: cE, y2: y, "class": "rowrule" }, back);
-    });
-    el("line", { x1: 0, y1: bottom, x2: cE, y2: bottom, "class": "rowrule" }, back);
-    // the bold rule that sets the present surge apart
-    el("rect", { x: 0, y: ROWS[4] - 9, width: cE, height: 5, "class": "now-rule" }, back);
-    // phase dividers
-    [cI, cF, cM, cE].forEach(function (x) { el("line", { x1: x, y1: 44, x2: x, y2: bottom, "class": "div" }, back); });
-
-    function circle(y, r, open) {
-      el("circle", { cx: TPX, cy: y + RH / 2, r: r, fill: "var(--paper)" }, mid);
-      el("circle", { cx: TPX, cy: y + RH / 2, r: r, "class": "tp-fill" }, mid);
-      el("circle", { cx: TPX, cy: y + RH / 2, r: r, "class": open ? "tp-open" : "tp" }, mid);
+  // Scale the 1200 x 675 sheet to fit the window. Nothing is drawn here.
+  (function () {
+    var fit = document.getElementById("fit"), sheet = document.getElementById("sheet");
+    if (/[?&]capture/.test(location.search)) { document.documentElement.classList.add("capture"); return; }
+    function size() {
+      var s = Math.min(1, fit.clientWidth / 1200);
+      sheet.style.transform = "scale(" + s + ")";
+      fit.style.height = (675 * s) + "px";
     }
-    function ord(n, sup, y) {
-      var a = t(n, 2, y + 34, 22, "ord", "start", front);
-      t(sup, 2 + (n.length * 12.5), y + 24, 11, "ord", "start", front);
-    }
-    function name(lines, country, y) {
-      tl(lines, 48, y + 15, 10.5, 12.5, "tx b", "start", front);
-      tl(country, 48, y + 15 + lines.length * 12.5, 10, 12, "tx", "start", front);
-    }
-    function yr(s, x, y, anchor) { t(s, x, y, 14, "yr", anchor || "start", front); }
-
-    // 1st
-    var y = ROWS[0];
-    ord("1", "st", y); name(["The Industrial", "Revolution"], ["Britain"], y);
-    yr("1771", cI - 6, y + 40, "end");
-    tl(["Canal", "Mania"], 412, y + 26, 10, 12, "tx", "middle");
-    yr("1793", 412, y + 56, "middle");
-    t("Panic", 466, y + 14, 10, "tx", "middle", front); yr("1797", 466, y + 29, "middle"); down(486, y + 18, y + 42, front);
-    circle(y, 29);
-    yr("1810", cM - 10, y + 57, "end"); down(cM - 22, y + 24, y + 46, front);
-    yr("1819", cM + 4, y + 30); down(cM + 40, y + 34, y + 54, front);
-    yr("1825", 790, y + 22); down(808, y + 28, y + 52, front);
-
-    // 2nd
-    y = ROWS[1];
-    ord("2", "nd", y); name(["Age of Steam"], ["and railways", "Britain (spreading", "to continent and USA)"], y);
-    yr("1829", cI - 6, y + 40, "end");
-    yr("1836", cF - 6, y + 20, "end"); down(cF - 2, y + 24, y + 58, front);
-    tl(["Railway", "mania"], 400, y + 16, 10, 12, "tx", "start");
-    t("Panic", 466, y + 14, 10, "tx", "middle", front); yr("1847", 466, y + 29, "middle"); down(490, y + 18, y + 46, front);
-    t("Revolutions 1848", 412, y + 57, 10, "tx", "start", front);
-    circle(y, 29);
-    yr("1857", cM, y + 18, "middle"); down(cM, y + 24, y + 58, front);
-    yr("1866", 742, y + 20); down(768, y + 26, y + 48, front);
-    yr("1873", 800, y + 20); down(cE - 2, y + 24, y + 58, front);
-
-    // 3rd
-    y = ROWS[2];
-    ord("3", "rd", y); name(["Age of Steel, Electricity", "and Heavy Engineering"], ["USA and Germany", "overtaking Britain"], y);
-    yr("1875", cI - 6, y + 40, "end");
-    tl(["The “Great", "Depression”"], 320, y + 28, 10, 12, "tx", "middle");
-    yr("1890", 445, y + 15, "middle");
-    tl(["Argentina", "(Baring)"], 445, y + 30, 10, 12, "tx", "middle");
-    t("USA", 474, y + 43, 10, "tx", "start", front); yr("1893", 474, y + 58); down(512, y + 34, y + 52, front);
-    circle(y, 29);
-    yr("1903", 632, y + 15, "middle");
-    tl(["US", "‘Rich man’s panic’"], 632, y + 32, 10, 12, "tx", "middle");
-    yr("1907", cM, y + 18, "middle"); down(cM, y + 24, y + 58, front);
-    yr("1920*", cE - 4, y + 22, "end"); down(cE - 2, y + 26, y + 58, front);
-
-    // 4th
-    y = ROWS[3];
-    ord("4", "th", y); name(["Age of Oil, Automobiles", "and Mass Production"], ["USA (spreading to Europe)"], y);
-    yr("1908", cI - 6, y + 40, "end");
-    yr("1920*", cF - 14, y + 18, "middle"); down(cF - 14, y + 24, y + 50, front);
-    yr("1929", 470, y + 18, "middle"); down(492, y + 22, y + 48, front);
-    tl(["US stock", "mania"], 432, y + 46, 10, 12, "tx", "middle");
-    el("circle", { cx: TPX, cy: y + RH / 2 + 2, r: 38, "class": "tp big" }, mid);
-    t("1930s", TPX, y + 31, 11, "in", "middle", front);
-    t("And WWII", TPX, y + 45, 11, "in", "middle", front);
-    yr("1960", cM, y + 18, "middle"); down(cM, y + 24, y + 58, front);
-    yr("1974*", cE - 4, y + 22, "end"); down(cE - 2, y + 26, y + 58, front);
-    t("“Oil Crises”", cE - 6, y + 56, 10, "tx", "end", front);
-
-    // 5th
-    y = ROWS[4];
-    ord("5", "th", y); name(["Age of Information", "and Telecommunications"], ["USA (spreading", "to Europe and Asia)"], y);
-    yr("1971", cI - 6, y + 40, "end");
-    yr("1974*", 300, y + 20, "middle"); down(256, y + 14, y + 44, front);
-    t("“Oil Crises”", 300, y + 56, 10, "tx", "middle", front);
-    yr("1987", cF, y + 16, "middle"); down(cF, y + 22, y + 58, front);
-    yr("1989", 418, y + 26, "middle");
-    tl(["Collapse", "2nd World"], 418, y + 41, 10, 12, "tx", "middle");
-    yr("1997", 452, y + 15); down(496, y + 6, y + 22, front);
-    t("Asia", 466, y + 28, 10, "tx", "start", front);
-    yr("2000", 486, y + 46, "middle");
-    t("NASDAQ", 488, y + 58, 10, "tx", "middle", front);
-    el("circle", { cx: TPX, cy: y + RH / 2, r: 24, "class": "tp-open" }, mid);
-    t("?", TPX, y + RH / 2 + 8, 22, "q", "middle", front);
-    // the burst, "Are we here?"
-    var cx = 648, cyb = y + RH / 2, pts = [];
-    for (var i = 0; i < 26; i++) {
-      var a = i / 26 * Math.PI * 2, rr = i % 2 ? 1 : .62;
-      pts.push((cx + Math.cos(a) * 82 * rr).toFixed(1) + "," + (cyb + Math.sin(a) * 31 * rr).toFixed(1));
-    }
-    el("polygon", { points: pts.join(" "), "class": "burst" }, mid);
-    t("Are we here?", cx, cyb + 6, 15, "burst-tx", "middle", front);
-
-    // under the table
-    up(cI, bottom + 22, bottom + 2, front);
-    t("Big-bang", cI + 6, bottom + 22, 10, "tx", "start", front);
-    down(cT - 4, bottom + 2, bottom + 46, front);
-    t("Crash", cT - 4, bottom + 57, 10, "tx", "middle", front);
-    up(cT + 10, bottom + 30, bottom + 2, front);
-    t("Institutional recomposition", cT + 16, bottom + 30, 10, "tx", "start", front);
-
-    // the sixth
-    el("rect", { x: 0, y: bottom + 30, width: 196, height: 30, "class": "sixth" }, mid);
-    t("6", 8, bottom + 52, 20, "ord b", "start", front);
-    t("th", 20, bottom + 42, 10, "ord b", "start", front);
-    t("Bio – nano?", 42, bottom + 52, 18, "tx b", "start", front);
-
-    t("After Carlota Perez (2002).", cE, bottom + 57, 9.5, "credit", "end", front);
-
-    scene.setAttribute("viewBox", "0 0 " + W + " " + H);
-    scene.setAttribute("width", W);
-    scene.setAttribute("height", H);
-  }
-
-  // ---- theme
-  var root = document.documentElement, themeBtn = document.getElementById("theme");
-  function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
-  function syncTheme() { themeBtn.textContent = isDark() ? "Light" : "Dark"; }
-  themeBtn.addEventListener("click", function () { root.dataset.theme = isDark() ? "light" : "dark"; syncTheme(); });
-  syncTheme();
-
-  // ?capture drops the page furniture so the drawing can be exported as an essay image
-  if (/[?&]capture/.test(location.search)) root.classList.add("capture");
-  var raf;
-  
-  draw();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-})();
+    window.addEventListener("resize", size);
+    size();
+  })();
 </script>
 </body>
 </html>
