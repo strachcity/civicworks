@@ -79,22 +79,25 @@
     .meta .v { display: none; }
   }
 
-  /* drawing */
-  .axis { stroke: var(--ink); stroke-width: 1.2; fill: none; }
-  .guide { stroke: var(--ink); stroke-width: .75; stroke-dasharray: 2 4; fill: none; opacity: .4; }
-  .bar { stroke: var(--ink); stroke-width: 1.2; }
-  .bar.install { fill: url(#stipple); }
-  .bar.deploy { fill: var(--tint); }
-  .bar.none { fill: var(--paper); stroke-dasharray: 2 4; stroke-linecap: round; }
-  .turn { fill: var(--ink); }
-  .turn-open { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 2 4; stroke-linecap: round; }
-  .crash { font-family: var(--font); font-weight: 700; fill: var(--paper); }
-  .crash-open { font-family: var(--font); font-weight: 700; fill: var(--ink-text); }
-  .label { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
-  .label.strong { font-weight: 500; }
+  /* drawing, in the place and probes hand: 0.5 structure, 0.75 form, 1.1 emphasis */
+  .axis { stroke: var(--ink); stroke-width: .75; fill: none; }
+  .rule { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; fill: none; opacity: .55; }
+  .wedge { fill: url(#sparse); stroke: var(--ink); stroke-width: .75; stroke-linejoin: round; }
+  .wedge-none { fill: none; stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .band { fill: var(--tint); fill-opacity: .55; stroke: var(--ink); stroke-width: .75; }
+  .band-none { fill: none; stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .stratum { stroke: var(--ink); stroke-width: .5; }
+  .ring { fill: var(--paper); stroke: var(--ink); stroke-width: .75; }
+  .ring-open { fill: var(--paper); stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3; stroke-linecap: round; }
+  .dot { fill: var(--ink); }
+  .dot-open { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
+  .now { stroke: var(--ink); stroke-width: 1.1; }
+  .leader { stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; fill: none; }
+  .pin { fill: var(--paper); stroke: var(--ink); stroke-width: .75; }
   .num { font-family: var(--font); font-weight: 300; fill: var(--ink-text); }
   .year { font-family: var(--font); font-weight: 400; fill: var(--muted); }
   .cap { font-family: var(--font); font-weight: 500; letter-spacing: .14em; fill: var(--ink-text); }
+  .cap.small { fill: var(--muted); }
   .when { font-family: var(--font); font-weight: 400; fill: var(--muted); }
   .abundant { font-family: var(--font); font-weight: 400; fill: var(--ink-text); }
   .desc { font-family: var(--font); font-weight: 400; fill: var(--muted); }
@@ -119,7 +122,7 @@
       <p>Carlota Perez's great surges, and the decades between a technology spreading and institutions catching up.</p>
     </div>
     <div class="meta">
-      <span class="v">v0.5.0</span>
+      <span class="v">v0.6.0</span>
       <button type="button" class="t" id="theme">Dark</button>
     </div>
   </header>
@@ -127,7 +130,7 @@
   <main>
     <div id="stage" role="img" aria-labelledby="fig-title" aria-describedby="desc">
       <span class="sr-only" id="fig-title">Technology first, institutions later</span>
-      <p class="sr-only" id="desc">Six thick bars on a time scale from the 1770s to today, one for each of Carlota Perez's great surges: the industrial revolution, steam and railways, steel and electricity, oil and mass production, information technology, and a sixth, intelligence, which is ours. Each bar starts with technology spreading, passes a turning point marked by a crash (1797, 1847, 1893, the 1930s, 2008), then turns to institutions catching up. For information technology the institutions are still to come. For intelligence the technology has only just started spreading.</p>
+      <p class="sr-only" id="desc">Six surges on a time scale from the 1770s to today, one for each of Carlota Perez's great surges: the industrial revolution, steam and railways, steel and electricity, oil and mass production, information technology, and a sixth, intelligence, which is ours. Each is drawn as a wedge that swells as the technology spreads, a ring with a solid dot at the crash that turns it (1797, 1847, 1893, the 1930s, 2008), then a settled band as institutions catch up. For information technology the band is only an outline, not yet built. Intelligence has barely begun.</p>
       <svg id="scene" aria-hidden="true"></svg>
     </div>
   </main>
@@ -135,7 +138,7 @@
   <div class="about">
     <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, to sit under the Perez paragraph in How public institutions learn to change.</p>
     <p>Carlota Perez's great surges from Technological Revolutions and Financial Capital (2002), on a time scale. Each bar is technology spreading (her installation period), a turning point usually marked by a crash, then institutions catching up (deployment). She marks the crises, not the edges of the phases, so the boundaries are approximate. The sixth row is ours, not hers.</p>
-    <p>v0.5.0. Earlier versions are kept at <a href="v0.4.0/">v0.4.0</a>, with crises and the band of arrangements, <a href="v0.3.0/">v0.3.0</a>, with our four eras above the chart, <a href="v0.2.0/">v0.2.0</a>, Perez's table as bars without time, and <a href="v0.1.0/">v0.1.0</a>, the eras cascading over a thickening band.</p>
+    <p>v0.6.0. Earlier versions are kept at <a href="v0.5.0/">v0.5.0</a>, the same story as plain thick bars, <a href="v0.4.0/">v0.4.0</a>, with crises and the band of arrangements, <a href="v0.3.0/">v0.3.0</a>, with our four eras above the chart, <a href="v0.2.0/">v0.2.0</a>, Perez's table as bars without time, and <a href="v0.1.0/">v0.1.0</a>, the eras cascading over a thickening band.</p>
   </div>
 </div>
 
@@ -177,68 +180,100 @@
     return measure.measureText(str).width;
   }
 
-  // A fixed 16:9 sheet. It scales as a whole, so the type is set large enough to read at Substack width.
+  // A fixed 16:9 sheet, drawn in the house hand: hairline structure, thin outlines, texture for fills,
+  // and one solid mark in each row, the crash.
   var W = 1200, H = 675;
   function draw() {
     scene.innerHTML = "";
     var defs = el("defs", {});
-    var p = el("pattern", { id: "stipple", width: 6, height: 6, patternUnits: "userSpaceOnUse" }, defs);
-    el("circle", { cx: 1.5, cy: 1.5, r: 1, fill: "var(--ink)" }, p);
-    el("circle", { cx: 4.5, cy: 4.5, r: 1, fill: "var(--ink)" }, p);
+    function pat(id, w, build) { var p = el("pattern", { id: id, width: w, height: w, patternUnits: "userSpaceOnUse" }, defs); build(p); }
+    pat("sparse", 7, function (p) { el("circle", { cx: 1.5, cy: 1.5, r: .8, fill: "var(--ink)" }, p); el("circle", { cx: 5, cy: 5, r: .8, fill: "var(--ink)" }, p); });
+    pat("dense", 3.2, function (p) { el("circle", { cx: .8, cy: .8, r: .7, fill: "var(--ink)" }, p); el("circle", { cx: 2.4, cy: 2.4, r: .7, fill: "var(--ink)" }, p); });
 
-    var L = 48, R = W - 48, Y0 = 1765, Y1 = 2035;
+    var L = 60, R = W - 60, Y0 = 1765, Y1 = 2035;
     function x(yr) { return L + (yr - Y0) / (Y1 - Y0) * (R - L); }
-    var back = el("g", {}), front = el("g", {});
+    var back = el("g", {}), mid = el("g", {}), front = el("g", {});
 
-    // legend
-    var lx = L, ly = 56;
-    LEGEND.forEach(function (it) {
-      var sw = 34, sh = 20;
-      if (it[0] === "turn") el("circle", { cx: lx + sh / 2 + 2, cy: ly - 7, r: sh / 2 + 2, "class": "turn" }, front), sw = sh + 4;
-      else el("rect", { x: lx, y: ly - 17, width: sw, height: sh, "class": "bar " + it[0] }, front);
-      text(it[1], lx + sw + 10, ly, "label", 21);
-      lx += sw + 10 + width(it[1], 21) + 40;
-    });
+    var HW = 21, BAND = 24;                 // half height of a wedge at its fullest, height of the band
+    function wedge(x0, xt, cy, cls, parent) {
+      return el("path", { d: "M" + x0 + " " + (cy - 1.5) + " L" + xt + " " + (cy - HW) + " V" + (cy + HW) + " L" + x0 + " " + (cy + 1.5) + " Z", "class": cls }, parent);
+    }
+    function half(x0, xt, xx) { return 1.5 + (HW - 1.5) * (xx - x0) / (xt - x0); }
+    function frenzy(x0, xt, cy, parent) {
+      var xf = x0 + .58 * (xt - x0), hf = half(x0, xt, xf);
+      el("path", { d: "M" + xf + " " + (cy - hf) + " L" + xt + " " + (cy - HW) + " V" + (cy + HW) + " L" + xf + " " + (cy + hf) + " Z", fill: "url(#dense)" }, parent);
+    }
+    function band(a, b, cy, done, parent) {
+      if (b <= a) return;
+      el("rect", { x: a, y: cy - BAND / 2, width: b - a, height: BAND, "class": done ? "band" : "band-none" }, parent);
+      if (done) [-6, 0, 6].forEach(function (o) { el("line", { x1: a, y1: cy + o, x2: b, y2: cy + o, "class": "stratum" }, parent); });
+    }
+    function crash(cx, cy, open, parent) {
+      el("circle", { cx: cx, cy: cy, r: HW + 2, "class": open ? "ring-open" : "ring" }, parent);
+      el("circle", { cx: cx, cy: cy, r: 6, "class": open ? "dot-open" : "dot" }, parent);
+    }
 
-    // scale
-    var ay = 118;
+    // ---- legend, a row of small drawn swatches
+    var lx = L, ly = 52;
+    function key(label, drawIt, w) {
+      drawIt(lx, ly - 6);
+      text(label.toUpperCase(), lx + w + 12, ly, "cap", 13.5);
+      lx += w + 12 + width(label.toUpperCase(), 13.5, 500) + label.length * 13.5 * .14 + 44;
+    }
+    key("Technology spreads", function (a, cy) { var sv = HW; HW = 9; wedge(a, a + 40, cy, "wedge", front); frenzy(a, a + 40, cy, front); HW = sv; }, 40);
+    key("Turning point, often a crash", function (a, cy) { el("circle", { cx: a + 10, cy: cy, r: 10, "class": "ring" }, front); el("circle", { cx: a + 10, cy: cy, r: 3.5, "class": "dot" }, front); }, 20);
+    key("Institutions catch up", function (a, cy) { var sv = BAND; BAND = 12; band(a, a + 40, cy, true, front); BAND = sv; }, 40);
+    key("Not yet", function (a, cy) { el("rect", { x: a, y: cy - 6, width: 40, height: 12, "class": "band-none" }, front); }, 40);
+
+    // ---- the scale, a hairline with dotted rules down through the sheet
+    var ay = 112;
     el("line", { x1: L, y1: ay, x2: R, y2: ay, "class": "axis" }, front);
     [1800, 1850, 1900, 1950, 2000].forEach(function (t) {
-      el("line", { x1: x(t), y1: ay - 6, x2: x(t), y2: ay, "class": "axis" }, front);
-      el("line", { x1: x(t), y1: ay, x2: x(t), y2: 618, "class": "guide" }, back);
-      text(String(t), x(t), ay - 14, "year", 19, "middle");
+      el("line", { x1: x(t), y1: ay - 5, x2: x(t), y2: ay, "class": "axis" }, front);
+      el("line", { x1: x(t), y1: ay + 8, x2: x(t), y2: 612, "class": "rule" }, back);
+      text(String(t), x(t), ay - 13, "year", 15, "middle");
     });
 
-    // one thick bar per surge
-    var BH = 46, pitch = 78, top = 150;
+    // ---- the surges
+    var pitch = 79, top = 168;
     SURGES.forEach(function (s, i) {
-      var y = top + i * pitch, cy = y + BH / 2;
-      var x0 = x(s.start);
-      function bar(a, b, kind) { if (b > a) el("rect", { x: a, y: y, width: b - a, height: BH, "class": "bar " + kind }, front); }
+      var cy = top + i * pitch, x0 = x(s.start), endX;
       if (s.now) {
-        bar(x0, x(s.now), "install");
-        bar(x(s.now), R, "none");
+        // ours: barely begun, the rest of the wedge only an outline
+        var xt = R;
+        wedge(x0, xt, cy, "wedge-none", mid);
+        var xn = x(s.now), hn = half(x0, xt, xn);
+        el("path", { d: "M" + x0 + " " + (cy - 1.5) + " L" + xn + " " + (cy - hn) + " V" + (cy + hn) + " L" + x0 + " " + (cy + 1.5) + " Z", "class": "wedge" }, mid);
+        el("line", { x1: xn, y1: cy - HW - 8, x2: xn, y2: cy + HW + 8, "class": "now" }, front);
+        text("NOW", xn, cy + HW + 24, "cap small", 12, "middle", front);
+        endX = x0;
       } else {
-        var xt = x(s.tp), xe = s.end ? x(s.end) : R;
-        bar(x0, xt, "install");
-        bar(xt, xe, s.open ? "none" : "deploy");
-        el("circle", { cx: xt, cy: cy, r: BH / 2 + 7, "class": s.open ? "turn-open" : "turn" }, front);
-        text(s.crash, xt, cy + 6, s.open ? "crash-open" : "crash", 17, "middle", front);
+        var t = x(s.tp), e = s.end ? x(s.end) : R;
+        band(t, e, cy, !s.open, back);
+        wedge(x0, t, cy, "wedge", mid);
+        frenzy(x0, t, cy, mid);
+        crash(t, cy, s.open, front);
+        text(s.crash, t, cy + HW + 21, "year", 14, "middle", front);
+        endX = s.end ? e : null;
       }
-      // the name sits in the open space beside the bar: after it, or before it near the right edge
-      var size = 23;
-      var after = s.end ? x(s.end) + 20 : null;
-      if (after && after + width(s.n, size, 300) + 10 + width(s.name, size) < R) {
-        text(s.n, after, cy + 8, "num", size, "start", front);
-        text(s.name, after + width(s.n, size, 300) + 10, cy + 8, "label strong", size, "start", front);
+
+      // the name on a short leader with an open pin, after the surge or before it near the right edge
+      var name = s.name.toUpperCase(), nw = width(name, 15, 500) + name.length * 15 * .14, numW = width(s.n, 30, 300);
+      var after = endX != null && !s.now && endX + 26 + numW + 12 + nw < R;
+      var px = after ? endX : x0, dir = after ? 1 : -1;
+      var lx0 = px + dir * 10, lx1 = px + dir * 26;
+      el("line", { x1: lx0, y1: cy, x2: lx1, y2: cy, "class": "leader" }, front);
+      el("circle", { cx: px + dir * (after ? 4 : 4), cy: cy, r: 3, "class": "pin" }, front);
+      if (after) {
+        text(s.n, lx1 + 6, cy + 10, "num", 30, "start", front);
+        text(name, lx1 + 6 + numW + 12, cy + 5, "cap", 15, "start", front);
       } else {
-        var endX = x0 - 18;
-        text(s.name, endX, cy + 8, "label strong", size, "end", front);
-        text(s.n, endX - width(s.name, size) - 10, cy + 8, "num", size, "end", front);
+        text(name, lx1 - 6, cy + 5, "cap", 15, "end", front);
+        text(s.n, lx1 - 6 - nw - 12, cy + 10, "num", 30, "end", front);
       }
     });
 
-    text(CREDIT, L, H - 26, "credit", 17);
+    text(CREDIT, L, H - 30, "credit", 14);
 
     scene.setAttribute("viewBox", "0 0 " + W + " " + H);
     scene.setAttribute("width", W);
