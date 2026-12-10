@@ -38,7 +38,7 @@
   <header><h1>Service stages</h1><button type="button" id="theme">Dark</button></header>
   <svg id="scene" viewBox="0 0 1456 640" role="img" aria-labelledby="t d">
     <title id="t">Service stages</title>
-    <desc id="d">A service drawn as five stages in a row, application, queue, review, queue and decision. The stages are solid hatched blocks. The queues are dotted trays holding rows of identical cases waiting. Between each, a short polished handover, which is where transformation has mostly gone.</desc>
+    <desc id="d">A service drawn as five stages in a row, application, queue, review, queue and decision. The stages are solid hatched blocks. The queues are dotted trays holding rows of identical cases waiting. Between each, a short polished handover.</desc>
   </svg>
 </div>
 <script>
@@ -96,13 +96,6 @@
     el("rect", { x: a, y: my - 8, width: b - a, height: 16, rx: 8, "class": "form tint emph" });
     pills.push([(a + b) / 2, my]);
   }
-
-  // one leader, to the second handover
-  var hx = pills[1][0], hy = pills[1][1] + 8;
-  el("path", { d: "M" + hx + " " + hy + " L" + (hx - 70) + " 520", "class": "dot" });
-  el("circle", { cx: hx, cy: hy, r: 3.6, "class": "form paper" });
-  text("TRANSFORMATION", hx - 80, 526, "cap", "end");
-  text("Polished handovers between the same stages", hx - 80, 550, "desc", "end");
 
   // ---- light and dark
   var root = document.documentElement, btn = document.getElementById("theme");
