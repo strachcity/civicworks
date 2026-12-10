@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service stages</title>
+<meta name="description" content="A service seen as identical cases moving through stages. Application, queue, review, queue, decision. Transformation has mostly polished the handovers. A drawing for What's our next theory of government? on CIVICWORKS.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+<style>
+  /* Drawn like the probes illustrations: one ink, tint, hatching and stipple, line weights 0.5,
+     0.75 and 1.1, small spaced capitals. A still at the essay's size, 1456 x 640. */
+  :root { --paper: #ffffff; --ink: #d63c23; --ink-text: #a92c17; --muted: #93402f; --tint: #f6c6b8; --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --tint: #4e241c; color-scheme: dark; } }
+  :root[data-theme="dark"] { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --tint: #4e241c; color-scheme: dark; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink-text); font-family: var(--font); }
+  .page { max-width: 1180px; margin: 0 auto; padding: 24px 16px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { font-size: 20px; font-weight: 400; margin: 0; }
+  button { font: inherit; font-size: 12.5px; color: var(--ink-text); background: none; border: 0; padding: 6px 10px; cursor: pointer; border-radius: 999px; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  svg { display: block; width: 100%; height: auto; margin-top: 20px; }
+  .form { fill: none; stroke: var(--ink); stroke-width: .75; stroke-linejoin: round; }
+  .thin { fill: none; stroke: var(--ink); stroke-width: .5; }
+  .dot { fill: none; stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3.5; stroke-linecap: round; }
+  .emph { stroke-width: 1.1; }
+  .paper { fill: var(--paper); } .tint { fill: var(--tint); } .hatch { fill: url(#st-hatch); } .stipple { fill: url(#st-stipple); }
+  .cap { font-family: var(--font); font-weight: 500; font-size: 15px; letter-spacing: 2.1px; fill: var(--ink-text); }
+  .desc { font-family: var(--font); font-size: 15px; fill: var(--muted); }
+  .capture header { display: none; } .capture .page { max-width: none; padding: 0; } .capture svg { margin: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>Service stages</h1><button type="button" id="theme">Dark</button></header>
+  <svg id="scene" viewBox="0 0 1456 640" role="img" aria-labelledby="t d">
+    <title id="t">Service stages</title>
+    <desc id="d">A service drawn as five stages in a row, application, queue, review, queue and decision. The stages are solid hatched blocks. The queues are dotted trays holding rows of identical cases waiting. Between each, a short polished handover, which is where transformation has mostly gone.</desc>
+  </svg>
+</div>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("scene");
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  function poly(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ") + " Z"; }
+  function text(s, x, y, c, a) { var t = el("text", { x: x, y: y, "class": c, "text-anchor": a || "middle" }); t.textContent = s; return t; }
+
+  var d = el("defs", {});
+  var h = el("pattern", { id: "st-hatch", width: 3.2, height: 3.2, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, d);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 3.2, style: "stroke:var(--ink)", "stroke-width": .5, opacity: .8 }, h);
+  var s = el("pattern", { id: "st-stipple", width: 4.5, height: 4.5, patternUnits: "userSpaceOnUse" }, d);
+  el("circle", { cx: 1.1, cy: 1.1, r: .6, style: "fill:var(--ink)" }, s);
+  el("circle", { cx: 3.4, cy: 3.4, r: .6, style: "fill:var(--ink)" }, s);
+
+  var DX = 34, DY = -20, Y = 300, H = 120;   // the depth of each block, its top and its height
+  var ITEMS = [["Application", "stage", 150], ["Queue", "queue", 206], ["Review", "stage", 150], ["Queue", "queue", 206], ["Decision", "stage", 150]];
+  var GAP = 76, total = ITEMS.reduce(function (s, i) { return s + i[2]; }, 0) + GAP * (ITEMS.length - 1);
+  var x = (1456 - total - DX) / 2, xs = [];
+
+  // a block with a little depth: top, side and front
+  function block(x, w, front, top) {
+    el("path", { d: poly([[x, Y], [x + w, Y], [x + w + DX, Y + DY], [x + DX, Y + DY]]), "class": "form " + top });
+    el("path", { d: poly([[x + w, Y], [x + w + DX, Y + DY], [x + w + DX, Y + H + DY], [x + w, Y + H]]), "class": "form hatch" });
+    el("rect", { x: x, y: Y, width: w, height: H, "class": "form " + front });
+  }
+  // one case, the same as every other
+  function kase(cx, cy) {
+    var w = 22, dx = 8, dy = -5;
+    el("path", { d: poly([[cx, cy], [cx + w, cy], [cx + w + dx, cy + dy], [cx + dx, cy + dy]]), "class": "form paper" });
+    el("path", { d: poly([[cx + w, cy], [cx + w + dx, cy + dy], [cx + w + dx, cy + w + dy], [cx + w, cy + w]]), "class": "form hatch" });
+    el("rect", { x: cx, y: cy, width: w, height: w, "class": "form paper" });
+  }
+
+  ITEMS.forEach(function (it) {
+    xs.push(x);
+    if (it[1] === "stage") block(x, it[2], "paper", "tint");
+    else {
+      // a tray, open at the top, full of cases waiting
+      el("path", { d: poly([[x, Y + 40], [x + it[2], Y + 40], [x + it[2] + DX, Y + 40 + DY], [x + DX, Y + 40 + DY]]), "class": "stipple" });
+      for (var r = 1; r >= 0; r--) for (var c = 0; c < 5; c++) kase(x + 14 + c * 37 + r * 14, Y + 76 - r * 16);
+      el("path", { d: poly([[x, Y + 40], [x + it[2], Y + 40], [x + it[2], Y + H], [x, Y + H]]), "class": "dot" });
+      el("path", { d: poly([[x + it[2], Y + 40], [x + it[2] + DX, Y + 40 + DY], [x + it[2] + DX, Y + H + DY], [x + it[2], Y + H]]), "class": "dot" });
+    }
+    text(it[0].toUpperCase(), x + it[2] / 2 + DX / 2, Y - 46, "cap");
+    x += it[2] + GAP;
+  });
+
+  // the handovers, polished
+  var pills = [];
+  for (var i = 0; i < ITEMS.length - 1; i++) {
+    var a = xs[i] + ITEMS[i][2] + DX + 8, b = xs[i + 1] - 8, my = Y + H / 2 + 6;
+    el("rect", { x: a, y: my - 8, width: b - a, height: 16, rx: 8, "class": "form tint emph" });
+    pills.push([(a + b) / 2, my]);
+  }
+
+  // one leader, to the second handover
+  var hx = pills[1][0], hy = pills[1][1] + 8;
+  el("path", { d: "M" + hx + " " + hy + " L" + (hx - 70) + " 520", "class": "dot" });
+  el("circle", { cx: hx, cy: hy, r: 3.6, "class": "form paper" });
+  text("TRANSFORMATION", hx - 80, 526, "cap", "end");
+  text("Polished handovers between the same stages", hx - 80, 550, "desc", "end");
+
+  // ---- light and dark
+  var root = document.documentElement, btn = document.getElementById("theme");
+  function dark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+  function label() { btn.textContent = dark() ? "Light" : "Dark"; }
+  try { var sv = localStorage.getItem("nav-theme"); if (sv) root.setAttribute("data-theme", sv); } catch (e) {}
+  var q = /[?&]theme=(light|dark)/.exec(location.search); if (q) root.setAttribute("data-theme", q[1]);
+  label();
+  btn.addEventListener("click", function () { var n = dark() ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("nav-theme", n); } catch (e) {} label(); });
+  if (/[?&]capture/.test(location.search)) root.classList.add("capture");
+})();
+</script>
+</body>
+</html>
