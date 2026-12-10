@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Above and below the line</title>
+<meta name="description" content="Design has got good at the materials above the line. Those below it we've largely left alone. A working drawing for What's our next theory of government? on CIVICWORKS.">
+<meta property="og:title" content="Above and below the line">
+<meta property="og:description" content="Design has got good at the materials above the line. Those below it we've largely left alone.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+  /* Same family as experiments.civicworks.co/navigation. One drawing, small type at the corners,
+     one ink on paper, light and dark. Line weights 0.5 structure, 0.75 form, 1.1 emphasis. */
+  :root {
+    --paper: #ffffff; --ink: #d63c23; --ink-text: #a92c17; --muted: #93402f;
+    --tint: #f6c6b8; --tint-faint: rgba(246, 198, 184, 0.28); --focus: #1f3fd6;
+    --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+      --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.35); --focus: #9db4ff; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+    --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.35); --focus: #9db4ff; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink-text); font-family: var(--font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .screen { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+  .stage { position: absolute; inset: 96px 24px 76px; }
+  .stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .form { fill: none; stroke: var(--ink); stroke-width: .75; stroke-linejoin: round; stroke-linecap: round; }
+  .thin { fill: none; stroke: var(--ink); stroke-width: .5; stroke-linecap: round; }
+  .dot { fill: none; stroke: var(--ink); stroke-width: .75; stroke-dasharray: 1 3.5; stroke-linecap: round; }
+  .dash { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 6 5; stroke-linecap: round; }
+  .emph { stroke-width: 1.1; }
+  .paper { fill: var(--paper); } .tint { fill: var(--tint); } .faint { fill: var(--tint-faint); }
+  .hatch { fill: url(#hatch); } .stipple { fill: url(#stipple); } .solid { fill: var(--ink); }
+  .cap { font-family: var(--font); font-weight: 500; font-size: 13px; letter-spacing: .14em; fill: var(--ink-text); }
+  .word { font-family: var(--font); font-size: 22px; fill: var(--ink-text); }
+  .word.muted, .desc { fill: var(--muted); }
+  .desc { font-family: var(--font); font-size: 15px; }
+  .title { position: absolute; top: max(24px, env(safe-area-inset-top, 0px)); left: max(24px, env(safe-area-inset-left, 0px)); max-width: 380px; }
+  .title h1 { font-size: 20px; font-weight: 400; letter-spacing: -.005em; line-height: 1.2; margin: 0; }
+  .title p { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .meta { position: absolute; top: max(20px, env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); display: flex; gap: 12px; align-items: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ctrl { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom, 0px)); display: flex; gap: 2px; align-items: center; }
+  button.t { font: inherit; font-size: 12.5px; letter-spacing: normal; text-transform: none; color: var(--ink-text); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; white-space: nowrap; }
+  button.t:hover { background: var(--tint-faint); }
+  button.t[aria-pressed="true"] { box-shadow: inset 0 0 0 .75px var(--ink); }
+  button.t:focus-visible, .about summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .about { position: absolute; right: max(24px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); text-align: right; }
+  .about summary { list-style: none; cursor: pointer; font-size: 12.5px; padding: 8px 4px; min-height: 36px; }
+  .about summary::-webkit-details-marker { display: none; }
+  .about .panel { position: absolute; right: 0; bottom: 44px; width: min(340px, calc(100vw - 48px)); text-align: left; background: var(--paper); border: .75px solid var(--ink); padding: 14px 16px; font-size: 12.5px; color: var(--muted); }
+  .about .panel p { margin: 0 0 8px; } .about .panel p:last-child { margin: 0; }
+  .about a { color: var(--ink-text); }
+  @media (max-width: 719px) {
+    .title { left: 16px; max-width: 230px; } .title h1 { font-size: 17px; } .title p { font-size: 12px; }
+    .stage { inset: 120px 8px 90px; } .ctrl { left: 8px; transform: none; }
+  }
+  /* ?capture drops the furniture so the drawing can be screenshotted for the essay */
+  .capture .title, .capture .meta, .capture .ctrl, .capture .about { display: none; }
+  .capture .stage { inset: 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="stage" role="img" aria-labelledby="fig-t" aria-describedby="fig-d">
+    <span class="sr-only" id="fig-t">Above and below the line</span>
+    <p class="sr-only" id="fig-d">A single line across the page. Above it, information, interfaces, journeys, data, rules and components. Below it, faint and dotted, judgement, risk, decision rights, operations, organisational structure and culture.</p>
+    <svg id="scene" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  </div>
+  <header class="title">
+    <h1>Above and below the line</h1>
+    <p>Design has got good at the materials above the line. Those below it we've largely left alone.</p>
+  </header>
+  <div class="meta"><span class="v">v0.1.0</span><button type="button" class="t" id="theme">Dark</button></div>
+  
+  <details class="about">
+    <summary>About</summary>
+    <div class="panel">
+      <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, for What's our next theory of government?</p>
+      <p>The last fifteen years were mostly above the line. The next are below it.</p>
+      <p>v0.1.0</p>
+    </div>
+  </details>
+</main>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("scene");
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function el(name, attrs, parent) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; }
+  function line(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + (+p[0]).toFixed(1) + " " + (+p[1]).toFixed(1); }).join(" "); }
+  function text(str, x, y, cls, anchor, parent) { var t = el("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "start" }, parent); t.textContent = str; return t; }
+  function clear() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var d = el("defs", {});
+    var h = el("pattern", { id: "hatch", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, d);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 4, style: "stroke:var(--ink)", "stroke-width": .5, opacity: .75 }, h);
+    var s = el("pattern", { id: "stipple", width: 5, height: 5, patternUnits: "userSpaceOnUse" }, d);
+    el("circle", { cx: 1.2, cy: 1.2, r: .65, style: "fill:var(--ink)" }, s);
+    el("circle", { cx: 3.7, cy: 3.7, r: .65, style: "fill:var(--ink)" }, s);
+  }
+  function leader(x1, y1, x2, y2, parent) {
+    el("path", { d: line([[x1, y1], [x2, y2]]), "class": "dot" }, parent);
+    el("circle", { cx: x2, cy: y2, r: 3.6, "class": "form paper" }, parent);
+  }
+  function person(x, y, s, g) {
+    s = s || 1; var bw = 11 * s, bh = 34 * s;
+    el("path", { d: "M" + (x - bw / 2) + " " + y + " L" + (x - bw / 2) + " " + (y - bh + bw / 2) + " A " + bw / 2 + " " + bw / 2 + " 0 0 1 " + (x + bw / 2) + " " + (y - bh + bw / 2) + " L" + (x + bw / 2) + " " + y + " Z", "class": "form paper" }, g);
+    el("circle", { cx: x, cy: y - bh - 7.5 * s, r: 6 * s, "class": "form paper" }, g);
+  }
+  function arrow(x1, y1, x2, y2, cls, parent) {
+    el("path", { d: line([[x1, y1], [x2 - 8, y2]]), "class": cls || "form" }, parent);
+    el("path", { d: "M" + x2 + " " + y2 + " l-9 -4.5 l0 9 Z", "class": "solid" }, parent);
+  }
+
+
+  var ABOVE = ["Information", "Interfaces", "Journeys", "Data", "Rules", "Components"];
+  var BELOW = ["Judgement", "Risk", "Decision rights", "Operations", "Organisational structure", "Culture"];
+  function draw() {
+    clear();
+    var L = 120, R = 1300, Y = 380, cols = 3, cw = (R - 420) / cols;
+    el("path", { d: line([[L, Y], [R, Y]]), "class": "form", "stroke-width": 1.4 });
+    text("TRANSACTIONS", L, Y - 40, "cap"); text("The last fifteen years", L, Y - 16, "desc");
+    text("DECISIONS", L, Y + 46, "cap"); text("The next ten to fifteen years", L, Y + 70, "desc");
+    ABOVE.forEach(function (w, i) { text(w, 420 + (i % cols) * cw, Y - 92 + Math.floor(i / cols) * 46, "word"); });
+    BELOW.forEach(function (w, i) {
+      var x = 420 + (i % cols) * cw, y = Y + 70 + Math.floor(i / cols) * 46;
+      var t = text(w, x, y, "word muted");
+      var bw = t.getComputedTextLength ? t.getComputedTextLength() : 120;
+      el("path", { d: line([[x, y + 8], [x + bw, y + 8]]), "class": "dot" });
+    });
+    var y = 690;
+    text("Above the line, what design has got good at", L, y, "desc");
+    el("path", { d: line([[L + 440, y - 5], [L + 470, y - 5]]), "class": "dot" }); text("Below it, largely left alone", L + 482, y, "desc");
+  }
+  function redraw() { draw(); }
+  function start() { draw(); }
+
+
+  // ---- theme toggle, remembered per viewer where storage allows
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  function isDark() { var t = root.getAttribute("data-theme"); if (t) return t === "dark"; return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
+  function labelTheme() { themeBtn.textContent = isDark() ? "Light" : "Dark"; themeBtn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); }
+  try { var saved = localStorage.getItem("nav-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  var qt = /[?&]theme=(light|dark)/.exec(location.search); if (qt) root.setAttribute("data-theme", qt[1]);
+  labelTheme();
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark"; root.setAttribute("data-theme", next);
+    try { localStorage.setItem("nav-theme", next); } catch (e) {}
+    labelTheme();
+  });
+  if (/[?&]capture/.test(location.search)) root.classList.add("capture");
+  start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+})();
+</script>
+</body>
+</html>
