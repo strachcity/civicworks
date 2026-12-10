@@ -11,10 +11,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
 <style>
-  /* One ink, tint and stipple, line weight 1.1, small spaced capitals. A still at 1456 x 640. */
-  :root { --paper: #ffffff; --ink: #d63c23; --ink-text: #a92c17; --muted: #93402f; --tint: rgba(246, 198, 184, 0.35); --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; color-scheme: light; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --tint: rgba(110, 48, 36, 0.4); color-scheme: dark; } }
-  :root[data-theme="dark"] { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --tint: rgba(110, 48, 36, 0.4); color-scheme: dark; }
+  /* Drawn like a scientific plate: solid pale disks with fine crisp outlines, a deeper tint for the
+     subject, a lighter disc set inside for form, hatching only where shapes meet, numbered columns
+     between dashed rules, short leaders to small labels. One ink. A header at 1456 x 816. */
+  :root {
+    --paper: #ffffff; --ink: #e2412b; --ink-text: #c5341f; --muted: #b0553f;
+    --disk: #fbe1d8; --disk-hi: #fdf0eb; --deep: #f6b3a1; --deep-hi: #f9cbbd;
+    --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --disk: #2a1611; --disk-hi: #331b15; --deep: #6a2c20; --deep-hi: #7b372a; color-scheme: dark; } }
+  :root[data-theme="dark"] { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --disk: #2a1611; --disk-hi: #331b15; --deep: #6a2c20; --deep-hi: #7b372a; color-scheme: dark; }
   html, body { margin: 0; background: var(--paper); color: var(--ink-text); font-family: var(--font); }
   .page { max-width: 1180px; margin: 0 auto; padding: 24px 16px; }
   header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
@@ -22,50 +28,85 @@
   button { font: inherit; font-size: 12.5px; color: var(--ink-text); background: none; border: 0; padding: 6px 10px; cursor: pointer; border-radius: 999px; }
   button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   svg { display: block; width: 100%; height: auto; margin-top: 20px; }
-  .bau { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 14 6 2 6; stroke-linecap: round; }
-  .newco { fill: var(--tint); stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 6 5; stroke-linecap: round; }
-  .stipple { fill: url(#nc-stipple); }
-  .cap { font-family: var(--font); font-weight: 500; letter-spacing: 2.4px; fill: var(--ink-text); }
-  .desc { font-family: var(--font); font-size: 17px; fill: var(--muted); }
+  .rule { stroke: var(--ink); stroke-width: .6; fill: none; }
+  .col { stroke: var(--ink); stroke-width: .8; stroke-dasharray: 6 5; fill: none; }
+  .bar { fill: var(--ink); }
+  .disk { fill: var(--disk); }
+  .disk-edge { fill: none; stroke: var(--ink); stroke-width: .8; stroke-dasharray: 5 4; }
+  .disk-hi { fill: var(--disk-hi); }
+  .deep { fill: var(--deep); stroke: var(--ink); stroke-width: .9; }
+  .deep-hi { fill: var(--deep-hi); }
+  .hatch { fill: url(#nc-hatch); }
+  .lead { stroke: var(--ink); stroke-width: .6; fill: none; }
+  .pin { fill: var(--ink); }
+  .num { font-family: var(--font); font-weight: 400; font-size: 22px; fill: var(--ink-text); }
+  .head { font-family: var(--font); font-weight: 500; font-size: 15px; letter-spacing: 2.6px; fill: var(--ink-text); }
+  .lbl { font-family: var(--font); font-weight: 500; font-size: 12px; letter-spacing: 1.8px; fill: var(--ink-text); }
+  .txt { font-family: var(--font); font-size: 15px; fill: var(--muted); }
   .capture header { display: none; } .capture .page { max-width: none; padding: 0; } .capture svg { margin: 0; }
 </style>
 </head>
 <body>
 <div class="page">
   <header><h1>NewCo</h1><button type="button" id="theme">Dark</button></header>
-  <svg viewBox="0 0 1456 640" role="img" aria-labelledby="t d">
+  <svg viewBox="0 0 1456 816" role="img" aria-labelledby="t d">
     <title id="t">NewCo</title>
-    <desc id="d">Three stages side by side. First, a small NewCo circle sits on the edge of a large circle, business as usual. Second, NewCo has grown inside business as usual. Third, NewCo is the whole circle.</desc>
+    <desc id="d">Three numbered stages side by side. First, a small NewCo disc sits across the edge of a large disc, business as usual, the overlap hatched. Second, NewCo has grown inside business as usual. Third, NewCo is the whole disc.</desc>
     <defs>
-      <pattern id="nc-stipple" width="5" height="5" patternUnits="userSpaceOnUse">
-        <circle cx="1.2" cy="1.2" r=".65" style="fill:var(--ink)"/><circle cx="3.7" cy="3.7" r=".65" style="fill:var(--ink)"/>
+      <pattern id="nc-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--ink)" stroke-width=".6"/>
       </pattern>
+      <clipPath id="bau1"><circle cx="300" cy="400" r="168"/></clipPath>
     </defs>
 
-    <!-- 1. NewCo alongside business as usual -->
-    <circle class="bau" cx="250" cy="270" r="196"/>
-    <circle class="newco" cx="418" cy="430" r="58"/>
-    <circle class="stipple" cx="418" cy="430" r="58" opacity=".5"/>
-    <text class="cap" font-size="16" x="250" y="176" text-anchor="middle">BUSINESS</text>
-    <text class="cap" font-size="16" x="250" y="200" text-anchor="middle">AS USUAL</text>
-    <text class="cap" font-size="13" x="418" y="434" text-anchor="middle">NEWCO</text>
-    <text class="desc" x="70" y="560">New ways of working and organisation</text>
+    <!-- the plate: a fine frame, a rule under the heads, dashed rules between the columns -->
+    <rect class="rule" x="32" y="32" width="1392" height="752"/>
+    <line class="rule" x1="72" y1="122" x2="1384" y2="122"/>
+    <line class="col" x1="520" y1="96" x2="520" y2="744"/>
+    <line class="col" x1="936" y1="96" x2="936" y2="744"/>
 
-    <!-- 2. NewCo grown inside business as usual -->
-    <circle class="bau" cx="740" cy="262" r="196"/>
-    <circle class="newco" cx="800" cy="330" r="114"/>
-    <circle class="stipple" cx="800" cy="330" r="114" opacity=".5"/>
-    <text class="cap" font-size="16" x="740" y="146" text-anchor="middle">BUSINESS</text>
-    <text class="cap" font-size="16" x="740" y="170" text-anchor="middle">AS USUAL</text>
-    <text class="cap" font-size="13" x="818" y="380" text-anchor="middle">NEWCO</text>
-    <text class="desc" x="560" y="560">Initial teams onboarding into the</text>
-    <text class="desc" x="560" y="584">NewCo ways of working</text>
+    <!-- 1 -->
+    <rect class="bar" x="72" y="88" width="3" height="22"/>
+    <text class="head" x="86" y="105">STAGE ONE</text>
+    <text class="num" x="72" y="170">1</text>
+    <circle class="disk" cx="300" cy="400" r="168"/>
+    <circle class="disk-hi" cx="262" cy="356" r="96"/>
+    <circle class="disk-edge" cx="300" cy="400" r="168"/>
+    <circle class="deep" cx="430" cy="520" r="54"/>
+    <circle class="deep-hi" cx="418" cy="506" r="28"/>
+    <circle class="hatch" cx="430" cy="520" r="54" clip-path="url(#bau1)"/>
+    <circle cx="430" cy="520" r="54" fill="none" style="stroke:var(--ink)" stroke-width=".9"/>
+    <line class="lead" x1="196" y1="268" x2="128" y2="214"/><circle class="pin" cx="196" cy="268" r="2"/>
+    <text class="lbl" x="92" y="196">BUSINESS AS USUAL</text>
+    <line class="lead" x1="472" y1="552" x2="490" y2="610"/><circle class="pin" cx="472" cy="552" r="2"/>
+    <text class="lbl" x="490" y="628" text-anchor="end">NEWCO</text>
+    <text class="txt" x="72" y="676">New ways of working and organisation</text>
 
-    <!-- 3. NewCo is the whole -->
-    <circle class="newco" cx="1226" cy="262" r="196"/>
-    <circle class="stipple" cx="1226" cy="262" r="196" opacity=".5"/>
-    <text class="cap" font-size="20" x="1226" y="270" text-anchor="middle">NEWCO</text>
-    <text class="desc" x="1046" y="560">Migration plan written and agreed</text>
+    <!-- 2 -->
+    <rect class="bar" x="560" y="88" width="3" height="22"/>
+    <text class="head" x="574" y="105">STAGE TWO</text>
+    <text class="num" x="560" y="170">2</text>
+    <circle class="disk" cx="728" cy="400" r="168"/>
+    <circle class="disk-hi" cx="680" cy="340" r="80"/>
+    <circle class="disk-edge" cx="728" cy="400" r="168"/>
+    <circle class="deep" cx="780" cy="458" r="100"/>
+    <circle class="deep-hi" cx="758" cy="430" r="52"/>
+    <line class="lead" x1="624" y1="268" x2="590" y2="214"/><circle class="pin" cx="624" cy="268" r="2"/>
+    <text class="lbl" x="580" y="196">BUSINESS AS USUAL</text>
+    <line class="lead" x1="852" y1="528" x2="892" y2="610"/><circle class="pin" cx="852" cy="528" r="2"/>
+    <text class="lbl" x="900" y="628" text-anchor="end">NEWCO</text>
+    <text class="txt" x="560" y="676">Initial teams onboarding into the</text>
+    <text class="txt" x="560" y="698">NewCo ways of working</text>
+
+    <!-- 3 -->
+    <rect class="bar" x="976" y="88" width="3" height="22"/>
+    <text class="head" x="990" y="105">STAGE THREE</text>
+    <text class="num" x="976" y="170">3</text>
+    <circle class="deep" cx="1156" cy="400" r="168"/>
+    <circle class="deep-hi" cx="1112" cy="346" r="88"/>
+    <line class="lead" x1="1274" y1="520" x2="1330" y2="610"/><circle class="pin" cx="1274" cy="520" r="2"/>
+    <text class="lbl" x="1384" y="628" text-anchor="end">NEWCO</text>
+    <text class="txt" x="976" y="676">Migration plan written and agreed</text>
   </svg>
 </div>
 <script>
