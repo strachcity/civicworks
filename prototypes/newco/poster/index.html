@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewCo</title>
+<meta name="description" content="Three stages. NewCo, a soft form, starts on the edge of the institution's existing structure, grows through it, and becomes the whole.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+<style>
+  /* Business as usual is the radial construction: the institution's existing structure. NewCo is
+     the soft form. Three stages, the same construction in each, the form growing through it. 1456 x 816. */
+  :root { --paper: #ffffff; --ink: #d63c23; --ink-text: #a92c17; --muted: #93402f; --tint: rgba(246, 198, 184, 0.42); --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --tint: rgba(110, 48, 36, 0.55); color-scheme: dark; } }
+  :root[data-theme="dark"] { --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f; --tint: rgba(110, 48, 36, 0.55); color-scheme: dark; }
+  html, body { margin: 0; background: var(--paper); font-family: var(--font); }
+  .page { max-width: 1180px; margin: 0 auto; padding: 24px 16px; text-align: right; }
+  button { font: inherit; font-size: 12.5px; color: var(--ink-text); background: none; border: 0; padding: 6px 10px; cursor: pointer; border-radius: 999px; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  svg { display: block; width: 100%; height: auto; margin-top: 12px; }
+  .s { fill: none; stroke: var(--ink); stroke-width: .45; }
+  .s2 { fill: none; stroke: var(--ink); stroke-width: .75; }
+  .d { fill: none; stroke: var(--ink); stroke-width: .5; stroke-dasharray: 1 3; stroke-linecap: round; opacity: .8; }
+  .x { fill: none; stroke: var(--ink); stroke-width: .45; stroke-dasharray: 5 4; }
+  .dot { fill: var(--ink); }
+  .open { fill: var(--paper); stroke: var(--ink); stroke-width: .6; }
+  .form { fill: var(--tint); }
+  .edge { fill: none; stroke: var(--ink); stroke-width: .75; }
+  .lead { fill: none; stroke: var(--ink); stroke-width: .6; }
+  .num { font-family: var(--font); font-size: 20px; fill: var(--ink-text); }
+  .lbl { font-family: var(--font); font-weight: 500; font-size: 12px; letter-spacing: 1.8px; fill: var(--ink-text); }
+  .txt { font-family: var(--font); font-size: 15px; fill: var(--muted); }
+  .capture .page { max-width: none; padding: 0; } .capture button { display: none; } .capture svg { margin: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <button type="button" id="theme">Dark</button>
+  <svg id="scene" viewBox="0 0 1456 816" role="img" aria-label="Three stages side by side. Business as usual is drawn as a radial construction of rings, spokes and a star. In the first, NewCo, a soft tinted form, sits on its lower right edge. In the second, NewCo has grown inside it and the construction beneath has faded. In the third, NewCo fills the circle and only a faint trace of the construction is left."></svg>
+</div>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("scene"), RAD = Math.PI / 180;
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  function line(pts, close) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + (close ? " Z" : ""); }
+  function smooth(p) {
+    var n = p.length, d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+    for (var i = 0; i < n; i++) {
+      var a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n];
+      d += " C " + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + " " + (b[1] + (c[1] - a[1]) / 6).toFixed(1) + " " + (c[0] - (e[0] - b[0]) / 6).toFixed(1) + " " + (c[1] - (e[1] - b[1]) / 6).toFixed(1) + " " + c[0].toFixed(1) + " " + c[1].toFixed(1);
+    }
+    return d + " Z";
+  }
+  function text(s, x, y, c, a) { var t = el("text", { x: x, y: y, "class": c, "text-anchor": a || "start" }); t.textContent = s; return t; }
+
+  // ---- NewCo's form, as traced for the radial drawing, in units of the disc's radius, centred on its own middle
+  var SRC = [[395, 140], [470, 100], [560, 100], [640, 110], [700, 150], [760, 200], [800, 270], [790, 330], [770, 370], [770, 420], [800, 470], [840, 540], [830, 620], [760, 660], [640, 655], [520, 630], [440, 580], [425, 500], [445, 430], [460, 370], [440, 300], [400, 230], [390, 180]];
+  var mx = SRC.reduce(function (s, p) { return s + p[0]; }, 0) / SRC.length, my = SRC.reduce(function (s, p) { return s + p[1]; }, 0) / SRC.length;
+  // the radial drawing's outer ring was 365 source pixels, so this keeps the form's size against the disc
+  var FORM = SRC.map(function (p) { return [(p[0] - mx) / 365, (p[1] - my) / 365]; });
+  var FORM_OFF = [(mx - 637) / 365, (my - 358) / 365];   // where it sat in the radial drawing, from the centre
+
+  // ---- the construction, in a disc of radius R at (cx, cy). Returns nothing; draws into g.
+  function construction(g, cx, cy, R) {
+    var k = R / 402;
+    function pt(r, deg) { return [cx + r * k * Math.cos(deg * RAD), cy + r * k * Math.sin(deg * RAD)]; }
+    function ring(r, cls) { el("circle", { cx: cx, cy: cy, r: r * k, "class": cls }, g); }
+    function polygon(r, n, off, cls) { var p = []; for (var i = 0; i < n; i++) p.push(pt(r, off + i * 360 / n)); el("path", { d: line(p, true), "class": cls }, g); }
+    var i;
+    ring(402, "d"); ring(390, "s"); ring(378, "x");
+    var star = [];
+    for (i = 0; i < 16; i++) { star.push(pt(384, (i + .5) * 22.5 - 90)); star.push(pt(300, (i + 1) * 22.5 - 90)); }
+    el("path", { d: line(star, true), "class": "s" }, g);
+    polygon(384, 16, 11.25 - 90, "x");
+    ring(304, "s"); ring(294, "d"); polygon(300, 8, -90, "s");
+    ring(222, "s"); ring(212, "d"); polygon(218, 8, -67.5, "x");
+    ring(146, "d"); ring(138, "x");
+    ring(72, "s"); ring(50, "d"); ring(42, "d");
+    var web = [];
+    for (i = 0; i < 16; i++) web.push(pt(i % 2 ? 146 : 222, i * 22.5 - 90));
+    el("path", { d: line(web, true), "class": "d" }, g);
+    for (i = 0; i < 16; i++) el("path", { d: line([pt(72, i * 22.5), pt(390, i * 22.5)]), "class": "d" }, g);
+    [0, 45, 90, 135].forEach(function (a) { el("path", { d: line([pt(390, a), pt(390, a + 180)]), "class": "s" }, g); });
+    el("path", { d: line([pt(390, 225), pt(390, 45)]), "class": "s2" }, g);
+    el("path", { d: line([pt(0, 0), pt(384, -33.75)]), "class": "x" }, g);
+    el("path", { d: line([pt(384, -112.5), pt(384, 67.5)]), "class": "s" }, g);
+    el("path", { d: line([pt(384, 157.5), pt(384, -22.5)]), "class": "s" }, g);
+    var dr = Math.max(.55, k * 1.2);
+    for (i = 0; i < 8; i++) {
+      var a = i * 45 - 90;
+      [[384, "dot", 3.2], [300, "dot", 3.2], [222, "open", 3.6], [146, "dot", 2.6], [92, "open", 3.2]].forEach(function (r) {
+        var p = pt(r[0], a); el("circle", { cx: p[0], cy: p[1], r: r[2] * dr, "class": r[1] }, g);
+      });
+      var q = pt(260, a + 22.5); el("circle", { cx: q[0], cy: q[1], r: 3.2 * dr, "class": i % 2 ? "dot" : "open" }, g);
+    }
+    [[446, 170], [740, 110], [762, 360], [710, 538], [535, 608]].forEach(function (p) {
+      el("circle", { cx: cx + (p[0] - 637) * 1.1 * k, cy: cy + (p[1] - 358) * 1.1 * k, r: 5.5 * dr, "class": "dot" }, g);
+    });
+    el("circle", { cx: cx, cy: cy, r: 3 * dr, "class": "dot" }, g);
+  }
+
+  // NewCo at a given size (in units of R) with its centre at (x, y): the form, its edge and two contours
+  function newcoPath(x, y, size, R, f) {
+    f = f || 1;
+    return smooth(FORM.map(function (p) { return [x + p[0] * R * size * f, y + p[1] * R * size * f]; }));
+  }
+  function newco(x, y, size, R) {
+    el("path", { d: newcoPath(x, y, size, R), "class": "form" });
+    el("path", { d: newcoPath(x, y, size, R, .9), "class": "s" });
+    el("path", { d: newcoPath(x, y, size, R, .74), "class": "d" });
+  }
+
+  // ---- the three stages, NewCo where it sat in the original diagram
+  var R = 190, Y = 384, XS = [262, 728, 1194], defs = el("defs", {});
+  var STAGES = [
+    // on the lower right edge, about a third of the size
+    { at: [.74, .70], size: .3, caption: "New ways of working and organisation" },
+    // grown inside, lower right, just over half
+    { at: [.22, .2], size: .56, caption: "Initial teams onboarding into the NewCo ways of working" },
+    // the whole: the form as it sits in the radial drawing
+    { at: [FORM_OFF[0], FORM_OFF[1] * .6], size: 1.16, caption: "Migration plan written and agreed" }
+  ];
+
+  STAGES.forEach(function (st, i) {
+    var cx = XS[i], nx = cx + st.at[0] * R, ny = Y + st.at[1] * R;
+    // a mask that keeps the construction where NewCo isn't, and one for where it is
+    var m = el("mask", { id: "out" + i, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1456, height: 816 }, defs);
+    el("rect", { width: 1456, height: 816, fill: "#fff" }, m);
+    el("path", { d: newcoPath(nx, ny, st.size, R), fill: "#000" }, m);
+    var mi = el("mask", { id: "in" + i, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1456, height: 816 }, defs);
+    el("path", { d: newcoPath(nx, ny, st.size, R), fill: "#fff" }, mi);
+
+    if (i < 2) {
+      // stage 1 and 2: the construction stands outside NewCo and fades back under it
+      construction(el("g", { mask: "url(#out" + i + ")" }), cx, Y, R);
+      newco(nx, ny, st.size, R);
+      construction(el("g", { mask: "url(#in" + i + ")", opacity: .28 }), cx, Y, R);
+    } else {
+      // stage 3: NewCo is the whole; only a faint trace of the construction is left
+      construction(el("g", { opacity: .2 }), cx, Y, R);
+      newco(nx, ny, st.size, R);
+    }
+
+    text(String(i + 1), cx - R, Y - R - 14, "num");
+    // the caption, wrapped to the disc's width
+    var words = st.caption.split(" "), ln = "", lines = [];
+    words.forEach(function (w) { var t = ln ? ln + " " + w : w; if (t.length > 34) { lines.push(ln); ln = w; } else ln = t; });
+    lines.push(ln);
+    lines.forEach(function (l, n) { text(l, cx - R, Y + R + 64 + n * 21, "txt"); });
+  });
+
+  // the two names, once, on the first stage
+  var cx0 = XS[0];
+  var bp = [cx0 + R * .97 * Math.cos(-112 * RAD), Y + R * .97 * Math.sin(-112 * RAD)];
+  el("path", { d: line([bp, [cx0 - R * .52, Y - R - 10]]), "class": "lead" });
+  el("circle", { cx: bp[0], cy: bp[1], r: 2, "class": "dot" });
+  text("BUSINESS AS USUAL", cx0 - R * .72, Y - R - 16, "lbl");
+  var n0x = cx0 + .74 * R + R * .3 * .5, n0y = Y + .70 * R - R * .3 * .35;
+  el("path", { d: line([[n0x, n0y], [n0x + 40, n0y - 34]]), "class": "lead" });
+  el("circle", { cx: n0x, cy: n0y, r: 2, "class": "dot" });
+  text("NEWCO", n0x + 44, n0y - 40, "lbl");
+
+  // ---- light and dark
+  var root = document.documentElement, btn = document.getElementById("theme");
+  function dark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+  function label() { btn.textContent = dark() ? "Light" : "Dark"; }
+  try { var sv = localStorage.getItem("nav-theme"); if (sv) root.setAttribute("data-theme", sv); } catch (e) {}
+  var qt = /[?&]theme=(light|dark)/.exec(location.search); if (qt) root.setAttribute("data-theme", qt[1]);
+  label();
+  btn.addEventListener("click", function () { var n = dark() ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("nav-theme", n); } catch (e) {} label(); });
+  if (/[?&]capture/.test(location.search)) root.classList.add("capture");
+})();
+</script>
+</body>
+</html>
