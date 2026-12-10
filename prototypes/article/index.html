@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasting the organisational treacle · CIVICWORKS</title>
+<meta name="description" content="Layout study: the treacle essay as a single-article page.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+  /* Layout study after the Ostrom vision paper: one long article, a sticky contents rail,
+     one inverted band for the core idea. Drawn in the CIVICWORKS ink, not Ostrom's. */
+  :root {
+    --paper: #ffffff;
+    --ink: #d63c23;
+    --ink-text: #a92c17;
+    --tint: #fbe9e4;
+    --text: #1d1d1b;
+    --muted: #6b6762;
+    --rule: #ecd9d3;
+    --focus: #1f3fd6;
+    --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --measure: 640px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--text);
+    font-family: var(--font); font-size: 17px; line-height: 1.65; font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink-text); text-underline-offset: 3px; text-decoration-thickness: .75px; }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  .label { font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+  /* Top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+    padding: 14px max(20px, env(safe-area-inset-left)); background: rgba(255,255,255,.92);
+    backdrop-filter: blur(6px); border-bottom: .5px solid var(--rule);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; letter-spacing: .14em; color: var(--ink-text); text-decoration: none; }
+  .brand svg { width: 14px; height: 14px; }
+  .tag { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-text); border: .75px solid var(--ink); padding: 4px 8px; }
+
+  /* Contents rail */
+  .rail { display: none; }
+  @media (min-width: 1180px) {
+    .rail { display: block; position: fixed; left: 32px; top: 140px; width: 170px; }
+    .rail ol { list-style: none; margin: 14px 0 0; padding: 0; border-left: .5px solid var(--rule); }
+    .rail a { display: block; padding: 5px 0 5px 14px; margin-left: -.5px; border-left: 1.25px solid transparent;
+      font-size: 12px; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
+    .rail a span { display: inline-block; width: 22px; font-variant-numeric: tabular-nums; }
+    .rail a:hover { color: var(--ink-text); }
+    .rail a.on { color: var(--ink-text); border-left-color: var(--ink); }
+  }
+
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 20px; }
+  .wide { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 96px 20px 72px; }
+  .hero .mark { width: 56px; height: 56px; margin: 0 auto 28px; display: block; }
+  .hero h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 300; line-height: 1.04; letter-spacing: -.02em; color: var(--ink-text); margin: 18px auto 22px; max-width: 13ch; }
+  .hero .sub { font-size: clamp(18px, 2.2vw, 22px); font-weight: 300; line-height: 1.4; color: var(--muted); margin: 0 auto; max-width: 34ch; }
+  blockquote.pull { text-align: left; margin: 56px auto 0; max-width: 560px; padding: 4px 0 4px 22px; border-left: 1.25px solid var(--ink);
+    font-size: clamp(20px, 2.6vw, 26px); font-weight: 300; line-height: 1.4; color: var(--text); }
+  hr.rule { border: 0; border-top: .5px solid var(--rule); max-width: 760px; margin: 0 auto; }
+
+  section.text { padding: 72px 0; }
+  section.text p { margin: 0 0 1.1em; }
+  section.text .label { display: block; margin-bottom: 18px; }
+
+  /* The band: the dark-mode palette the prototypes already use */
+  .band { --paper: #120d0c; --ink: #ff7457; --ink-text: #ff8a70; --tint: #2a1a16; --text: #efe7e4; --muted: #a89c97; --rule: #3a2925;
+    background: var(--paper); color: var(--text); padding: 96px 0 104px; }
+  .band h2 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 300; line-height: 1.1; letter-spacing: -.015em; color: var(--text); margin: 14px 0 28px; }
+  .band p { margin: 0 0 1.1em; }
+  .band strong { font-weight: 500; color: var(--ink-text); }
+  .defs { margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
+  .defs div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; font-size: 15px; line-height: 1.5; }
+  .defs dt { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-text); padding-top: 3px; }
+  .defs dt a { color: inherit; text-decoration: none; }
+  .defs dd { margin: 0; color: var(--muted); }
+  @media (max-width: 560px) { .defs div { grid-template-columns: 1fr; gap: 2px; } }
+  .band blockquote.pull { margin: 56px 0 0; color: var(--text); }
+
+  /* Diagram */
+  figure.ring { margin: 80px auto 0; max-width: 980px; padding: 0 20px; }
+  .stage { position: relative; aspect-ratio: 1000 / 760; border: .5px solid var(--rule); }
+  .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .core {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%;
+    background: var(--paper); border: 1.25px solid var(--ink); padding: 22px 18px 24px; text-align: center;
+  }
+  .core .label { color: var(--ink-text); display: block; margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .tags span { font-size: 12px; line-height: 1.2; padding: 5px 9px; border: .75px solid var(--ink); background: var(--tint); color: var(--text); transition: background .2s, color .2s; }
+  .tags span.solid { background: var(--ink); color: var(--paper); }
+  .verb { position: absolute; transform: translate(-50%, -50%); text-decoration: none; text-align: center; white-space: nowrap; }
+  .verb b { display: block; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-text); }
+  .verb i { display: block; font-style: normal; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .verb:hover b, .verb:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+  figcaption { display: grid; grid-template-columns: 1fr; gap: 6px; max-width: var(--measure); margin: 18px auto 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); padding-left: 14px; border-left: .5px solid var(--rule); }
+  @media (max-width: 760px) {
+    .stage { aspect-ratio: auto; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stage > svg { display: none; }
+    .core { position: static; transform: none; width: auto; grid-column: 1 / -1; order: 2; }
+    .verb { position: static; transform: none; padding: 10px 0; border-top: .5px solid var(--rule); text-align: left; order: 3; }
+  }
+
+  /* Overview list */
+  .overview h2, .practice h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 300; line-height: 1.12; letter-spacing: -.015em; color: var(--ink-text); margin: 14px 0 28px; }
+  .overview ol { list-style: none; margin: 0; padding: 0; }
+  .overview li a { display: grid; grid-template-columns: 34px 1fr; padding: 9px 0; color: var(--text); text-decoration: none; border-bottom: .5px solid var(--rule); }
+  .overview li a span { font-size: 12px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+  .overview li a:hover { color: var(--ink-text); }
+
+  /* Practices */
+  .practice { padding: 96px 0 40px; scroll-margin-top: 60px; }
+  .practice .num { font-size: clamp(72px, 10vw, 112px); font-weight: 300; line-height: 1; color: var(--rule); letter-spacing: -.03em; display: block; }
+  .practice .stand { font-size: 21px; font-weight: 300; line-height: 1.45; color: var(--muted); margin: -8px 0 32px; }
+  .practice p { margin: 0 0 1.1em; }
+  .practice figure { margin: 48px auto; max-width: 860px; padding: 0 20px; }
+  .practice figure img { display: block; width: 100%; height: auto; border: .5px solid var(--rule); }
+  .practice figure figcaption { margin-top: 14px; }
+  .asides { display: grid; gap: 0; margin: 40px 0 0; border-top: .5px solid var(--rule); }
+  .aside { padding: 20px 0; border-bottom: .5px solid var(--rule); }
+  .aside .label { display: block; margin-bottom: 8px; color: var(--ink-text); }
+  .aside p { font-size: 15.5px; line-height: 1.55; margin: 0; color: var(--text); }
+  .aside a.go { font-size: 14px; }
+  .practice blockquote.pull { margin: 40px 0; }
+
+  .coda { padding: 96px 0 72px; }
+  .coda h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 300; line-height: 1.12; color: var(--ink-text); margin: 14px 0 28px; }
+  .coda p { margin: 0 0 1.1em; }
+
+  footer { border-top: .5px solid var(--rule); padding: 32px 20px 48px; font-size: 13px; color: var(--muted); }
+  footer .wrap { padding: 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d63c23"/></svg>CIVICWORKS</a>
+  <span class="tag">Version 0.1.0</span>
+</header>
+
+<nav class="rail" aria-label="Contents">
+  <span class="label">Four practices</span>
+  <ol>
+    <li><a href="#probes"><span>01</span>Probes</a></li>
+    <li><a href="#navigation"><span>02</span>Navigation</a></li>
+    <li><a href="#architecture"><span>03</span>Architecture</a></li>
+    <li><a href="#stewardship"><span>04</span>Stewardship</a></li>
+    <li><a href="#coda"><span>&rarr;</span>Present or future?</a></li>
+  </ol>
+</nav>
+
+<main>
+  <div class="hero">
+    <!-- The poster motif at mark scale: a hatched circle in the one ink, one solid dot. -->
+    <svg class="mark" viewBox="0 0 56 56" aria-hidden="true">
+      <defs>
+        <pattern id="hm" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="4" stroke="#d63c23" stroke-width=".6"/>
+        </pattern>
+        <clipPath id="cm"><circle cx="28" cy="28" r="26"/></clipPath>
+      </defs>
+      <rect width="56" height="56" fill="url(#hm)" clip-path="url(#cm)" opacity=".55"/>
+      <circle cx="28" cy="28" r="26" fill="none" stroke="#d63c23" stroke-width="1.25"/>
+      <circle cx="38" cy="20" r="4.5" fill="#d63c23"/>
+    </svg>
+    <span class="label">CIVICWORKS · 29 October 2026</span>
+    <h1>Tasting the organisational treacle</h1>
+    <p class="sub">Expanding practices of experimentation in the public sector.</p>
+    <blockquote class="pull">What happens when we stop designing around institutions and start experimenting with them?</blockquote>
+  </div>
+
+  <hr class="rule">
+
+  <section class="text">
+    <div class="wrap">
+      <span class="label">This post is a prototype</span>
+      <p>This post is a prototype. It’s ten years of thinking about products, services, systems and transformation coming together through my work at CustomerFirst, where we’ve been thinking deeply about the role of experimentation in government – its value, what it reveals, what it is and (importantly) what it is not.</p>
+      <p>Put simply, this article is about the practice of putting something real into a system, however small, and discovering why things work as they do, revealing what might otherwise stay hidden in organisational charts, process maps and the carefully designed operating models we often hold so tightly.</p>
+      <p>Treat this essay as version 0.1.0 alongside an interactive prototype, synthesising my experiences of experimentation as a practice in the public sector. There’s probably a chapter to be written about each of the ideas explored here, but I’m all for sharing early and often, and wanted to get this thinking into the world while we’re still developing it through practice.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="core-h">
+    <div class="wrap">
+      <span class="label">The materials of an institution</span>
+      <h2 id="core-h">Working with what an institution is made of</h2>
+      <p>What looks like a question about a digital form suddenly draws you into the relationship between law, its interpretation and the operating practices built around it. You start to work with <strong>the materials of the institution itself</strong>, discovering how they had been arranged around the existing service and where you might rearrange them to make something different possible.</p>
+      <p>The essay follows those materials through four practices:</p>
+      <dl class="defs">
+        <div><dt><a href="#probes">Probes</a></dt><dd>reach into parts of the organisation we might otherwise struggle to see, and we get to see what gets stuck.</dd></div>
+        <div><dt><a href="#navigation">Navigation</a></dt><dd>moves between value, legitimacy and capacity, through layers that change at different speeds, and into depth.</dd></div>
+        <div><dt><a href="#architecture">Architecture</a></dt><dd>asks what an organisation is capable of doing differently because an experiment happened.</dd></div>
+        <div><dt><a href="#stewardship">Stewardship</a></dt><dd>holds the tension when the organisation responds, learning where there’s room to move and where something needs protecting.</dd></div>
+      </dl>
+      <blockquote class="pull">How an organisation responds to that pull tells us as much about its capacity to change as the experiment tells us about our idea.</blockquote>
+    </div>
+
+    <figure class="ring">
+      <div class="stage">
+        <svg viewBox="0 0 1000 760" aria-hidden="true">
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#ff7457" stroke-width=".5"/>
+            </pattern>
+            <clipPath id="disc"><circle cx="500" cy="380" r="318"/></clipPath>
+          </defs>
+          <rect width="1000" height="760" fill="url(#hatch)" clip-path="url(#disc)" opacity=".22"/>
+          <circle cx="500" cy="380" r="318" fill="none" stroke="#ff7457" stroke-width=".5" stroke-dasharray="3 5" opacity=".7"/>
+          <g stroke="#ff7457" stroke-width=".5" opacity=".7">
+            <line x1="500" y1="62"  x2="500" y2="200"/>
+            <line x1="818" y1="380" x2="730" y2="380"/>
+            <line x1="500" y1="698" x2="500" y2="560"/>
+            <line x1="182" y1="380" x2="270" y2="380"/>
+          </g>
+          <g fill="#120d0c" stroke="#ff7457" stroke-width=".75">
+            <circle cx="500" cy="62" r="5"/><circle cx="818" cy="380" r="5"/>
+            <circle cx="500" cy="698" r="5"/><circle cx="182" cy="380" r="5"/>
+          </g>
+        </svg>
+
+        <div class="core">
+          <span class="label">The materials of an institution</span>
+          <div class="tags" id="tags"></div>
+        </div>
+
+        <a class="verb" href="#probes"       style="left:50%;  top:3.6%"><b>Probe</b><i>01</i></a>
+        <a class="verb" href="#navigation"   style="left:91.5%;top:50%"><b>Navigate</b><i>02</i></a>
+        <a class="verb" href="#architecture" style="left:50%;  top:96.4%"><b>Arrange</b><i>03</i></a>
+        <a class="verb" href="#stewardship"  style="left:8.5%; top:50%"><b>Steward</b><i>04</i></a>
+      </div>
+      <figcaption>
+        <span>Four practices around the same materials. The materials are the ones in the navigation prototype; legislation and policy is filled because that’s where the DVLA experiment led.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="text overview">
+    <div class="wrap">
+      <span class="label">Overview</span>
+      <h2>Four practices</h2>
+      <ol>
+        <li><a href="#probes"><span>01</span>Experimentation as probes</a></li>
+        <li><a href="#navigation"><span>02</span>Experimentation as navigation</a></li>
+        <li><a href="#architecture"><span>03</span>Experimentation as architecture</a></li>
+        <li><a href="#stewardship"><span>04</span>Experimentation as stewardship</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="practice" id="probes">
+    <div class="wrap">
+      <span class="num">01</span>
+      <h2>Experimentation as probes</h2>
+      <p class="stand">Experiments are deliberate attempts to learn what happens when we try something different in real conditions.</p>
+      <p>We start with an idea of what might happen, decide what we’d need to see to learn from it, and try it at a scale where we can manage the uncertainty. Often that means making a small change to a live service.</p>
+      <p>To be clear, the purpose of this experiment was less to prove that letting customers return things digitally was a good idea, and more to probe the system to understand how everyone around it would behave when we tried to change something, and hopefully reveal the friction that has prevented this from happening before.</p>
+    </div>
+    <figure>
+      <img src="../probes/probe-g-reveal.png" width="1456" height="640" loading="lazy" alt="A large circle stands for the whole system, its near edge the visible service. A spotlight shines across it from an experiment, bringing five materials into view: interpretation, legislation, operations, decision rights and relationships. Everything outside the light is hatched and labelled dark matter.">
+      <figcaption>An experiment brings a small part of an institution into view, revealing the materials and relationships that shape the service we experience. Much remains outside the light, until we try something else.</figcaption>
+    </figure>
+    <div class="wrap">
+      <p>This is what makes experiments such good probes. They reach into parts of the organisation we might otherwise struggle to see, pulling, poking and prodding, and we get to see what gets stuck.</p>
+      <div class="asides">
+        <div class="aside"><span class="label">In the DVLA experiment</span><p>Although legislation required certain letters to be served in writing, that didn’t necessarily mean the replies had to be on paper too. Yet we’d been assuming they did.</p></div>
+        <div class="aside"><span class="label">Prototype</span><p><a class="go" href="../probes/">Experimentation as probes</a>, seven ways to draw it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="navigation">
+    <div class="wrap">
+      <span class="num">02</span>
+      <h2>Experimentation as navigation</h2>
+      <p class="stand">A kind of three-dimensional space, one an experiment lets you move through, learn from and occasionally bend.</p>
+      <p>Horizontally, you’re constantly moving between questions of value, legitimacy and capacity, learning how these different demands respond when you try something new. At the same time, you’re moving vertically through the layers of an institution, learning how the implications of a small experiment reach into larger contexts, each changing at its own pace.</p>
+    </div>
+    <figure>
+      <img src="../navigation/navigation-1-model.png" width="1456" height="971" loading="lazy" alt="A cone lying on its side, narrow at the left where citizen interaction sits and widening through four more ringed layers. Inside it, a triangle reaches out to three corners, value, legitimacy and capacity.">
+      <figcaption>An exploration of how experiments move between public value, legitimacy and capacity, through institutional layers operating at different speeds.</figcaption>
+    </figure>
+    <div class="wrap">
+      <blockquote class="pull">Fast gets all our attention, slow has all the power.</blockquote>
+      <p>The third dimension, and the one I find most interesting (and often underserved), is depth. Depth is about how far experimentation takes us into the interactions between the materials, relationships and decisions through which public value is created.</p>
+      <div class="asides">
+        <div class="aside"><span class="label">In the DVLA experiment</span><p>People used the digital route, which answered the first question well enough. Just getting permission to try it took weeks of privacy, policy and legal conversations, and that was the second. The third was the colleagues who’d handle each reply, and whether they had the room to.</p></div>
+        <div class="aside"><span class="label">Prototype</span><p><a class="go" href="../navigation/">Experimentation as navigation</a>, and <a class="go" href="../navigation/materials/">with materials</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="architecture">
+    <div class="wrap">
+      <span class="num">03</span>
+      <h2>Experimentation as architecture</h2>
+      <p class="stand">What is an organisation capable of doing differently because an experiment happened?</p>
+      <p>Once you’ve got an experiment off the ground, you never come back to quite the same place. You know a little more about which assumptions are negotiable, which decisions sit elsewhere and which relationships might help you move next time. Some of that can be written down, but much of it sits between people. If it’s going to outlast them, it has to be built into the organisation somewhere.</p>
+    </div>
+    <figure>
+      <img src="../place/place-diagram-single.png" width="1456" height="1380" loading="lazy" alt="An organisation drawn as five stacked layers: social infrastructure as people joined by lines, governance as a route through gates, operational infrastructure as a ring of modules, and culture as slow strata, above the place of work.">
+      <figcaption>The relationships, governance, infrastructure and cultures that shape everyday work meet in the places where people work, giving us somewhere tangible to look for what experimentation might leave behind.</figcaption>
+    </figure>
+    <div class="wrap">
+      <p>Almost none of it will ever appear on an organisational chart, but perhaps the most meaningful test is whether the next team can pick up where we left off, rather than having to find its own way through the same treacle.</p>
+      <div class="asides">
+        <div class="aside"><span class="label">In the DVLA experiment</span><p>Our digital-return experiment is an opportunity to establish a capability that could be used much more widely across the service, giving future teams something to build on.</p></div>
+        <div class="aside"><span class="label">Prototype</span><p><a class="go" href="../place/">An organisation is a place too</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="stewardship">
+    <div class="wrap">
+      <span class="num">04</span>
+      <h2>Experimentation as stewardship</h2>
+      <p class="stand">None of this happens without an organisation responding to what we’re trying to change.</p>
+      <p>Systems have many actors, each with their own responsibilities, interests and understanding of what matters. Change rarely moves in the direction we expect, and even the smallest experiment can encounter an extraordinary amount of resistance. It becomes our role as practitioners to hold that tension and care for those around us.</p>
+      <p>It’s worth considering that some of this friction can be healthy too. It can protect important principles of public administration, while other responses can grow around precedent, perceived risk or assumptions that have become difficult to question. The difficulty is that these can look remarkably similar when you’re trying to make something happen.</p>
+      <blockquote class="pull">Sometimes it means holding firm when the constraint itself is what needs to change.</blockquote>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="coda" id="coda">
+    <div class="wrap">
+      <span class="label">Coda</span>
+      <h2>Improving the present or modelling the future?</h2>
+      <p>If we begin with the public value we want to create, how might we organise the people, technology and processes needed to achieve it? And how much of that future organisation can we begin to model through the experiments we’re running today?</p>
+      <p>Much of this article has been an attempt to explore these practices. Not as a framework or a how-to, but as a way of looking at and holding transformational change, the kind that rewiring the state is going to need, and of getting to know the treacle well enough to start changing it.</p>
+      <p><a href="https://www.civicworks.co/p/tasting-the-organisational-treacle">Read the full essay on CIVICWORKS</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Layout study. Text abridged from the published essay.</span>
+    <a href="../">Experiments</a>
+  </div>
+</footer>
+
+<script>
+  // Materials, in the navigation prototype's wording. Legislation is the one solid fill.
+  const MATERIALS = [
+    "Legislation and policy", "Professional standards", "Contracts and agreements",
+    "Funding and incentives", "Time and review cycles", "Professional roles",
+    "Accountability and decision rights", "Evidence and information", "Trust and assurance",
+    "Digital channels", "Organisational capabilities", "Measurement and feedback",
+    "Information governance and consent"
+  ];
+  const tags = document.getElementById("tags");
+  MATERIALS.forEach((m, i) => {
+    const s = document.createElement("span");
+    s.textContent = m;
+    if (i === 0) s.className = "solid";
+    tags.appendChild(s);
+  });
+
+  // Contents rail follows the reader.
+  const links = [...document.querySelectorAll(".rail a")];
+  const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.remove("on"));
+      byId[e.target.id]?.classList.add("on");
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll(".practice, .coda").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
