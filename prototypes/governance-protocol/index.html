@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance protocol, after Ostrom · CIVICWORKS experiments</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+  /* Style study: the governance protocol diagram from the Ostrom vision paper
+     (ostrom.world/vision), redrawn in the CIVICWORKS ink on white. Labels are Ostrom's. */
+  :root {
+    --paper: #ffffff;
+    --ink: #d63c23;
+    --ink-text: #a92c17;
+    --tint: #fbe9e4;
+    --text: #1d1d1b;
+    --muted: #6b6762;
+    --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .page { min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; }
+  .stage { position: relative; width: min(100%, 1100px); aspect-ratio: 1000 / 780; }
+  .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .core {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 31%; background: var(--paper); border: 1.25px solid var(--ink);
+    padding: 3.2% 2.4% 3.6%; text-align: center;
+  }
+  .core h1 { margin: 0 0 9%; font-size: clamp(9px, 1.15vw, 12.5px); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-text); }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(4px, .55vw, 7px); }
+  .tags span {
+    font-size: clamp(9px, 1.2vw, 13.5px); line-height: 1.2; padding: .42em .8em;
+    border: .75px solid var(--ink); background: var(--tint); color: var(--text); white-space: nowrap;
+  }
+  .verb {
+    position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+    font-size: clamp(10px, 1.45vw, 16px); font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-text);
+  }
+  .credit { position: absolute; right: 0; bottom: 0; font-size: 11px; color: var(--muted); }
+  .credit a { color: inherit; }
+  @media (max-width: 640px) {
+    .stage { aspect-ratio: auto; display: flex; flex-direction: column; gap: 20px; }
+    .stage > svg { display: none; }
+    .core { position: static; transform: none; width: 100%; padding: 22px 16px; }
+    .verbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; }
+    .verb { position: static; transform: none; font-size: 11px; }
+    .credit { position: static; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <figure class="stage" id="stage" style="margin:0">
+    <svg viewBox="0 0 1000 780" aria-hidden="true">
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#d63c23" stroke-width=".5"/>
+        </pattern>
+        <clipPath id="disc"><circle cx="500" cy="390" r="300"/></clipPath>
+      </defs>
+      <rect width="1000" height="780" fill="url(#hatch)" clip-path="url(#disc)" opacity=".18"/>
+      <circle cx="500" cy="390" r="300" fill="none" stroke="#d63c23" stroke-width=".5" stroke-dasharray="3 5"/>
+      <g id="leaders" stroke="#d63c23" stroke-width=".5" stroke-dasharray="3 4" fill="none"></g>
+      <g id="nodes" fill="#ffffff" stroke="#d63c23" stroke-width=".75"></g>
+    </svg>
+
+    <div class="core" id="core">
+      <h1>Governance protocol</h1>
+      <div class="tags" id="tags"></div>
+    </div>
+
+    <div class="verbs" id="verbs"></div>
+
+    <figcaption class="credit">After the <a href="https://ostrom.world/vision/">Ostrom vision paper</a>.</figcaption>
+  </figure>
+</div>
+
+<script>
+  const PRIMITIVES = [
+    "Authority", "Evidence", "Rules", "Roles", "Tasks", "Conditions", "Approvals", "Effects",
+    "Recourse", "Commitments", "Provenance", "Cases", "Outcomes", "Patterns", "Structure",
+    "Mandates", "Actors", "Escalation", "Decision Lineage", "Assumptions", "Improvements",
+    "Versions", "Reliance Conditions"
+  ];
+  const VERBS = ["Design", "Operate", "Validate", "Explain", "Simulate", "Learn", "Connect"];
+
+  const W = 1000, H = 780, CX = 500, CY = 390, R = 300, LABEL_R = 362;
+  const NS = "http://www.w3.org/2000/svg";
+  const stage = document.getElementById("stage");
+  const core = document.getElementById("core");
+
+  const tags = document.getElementById("tags");
+  PRIMITIVES.forEach(p => { const s = document.createElement("span"); s.textContent = p; tags.appendChild(s); });
+
+  // Seven stations, evenly round the ring, clockwise from the top.
+  const stations = VERBS.map((v, i) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / VERBS.length;
+    return { v, a, ux: Math.cos(a), uy: Math.sin(a) };
+  });
+
+  const verbs = document.getElementById("verbs");
+  stations.forEach(s => {
+    const el = document.createElement("span");
+    el.className = "verb";
+    el.textContent = s.v;
+    el.style.left = (CX + s.ux * LABEL_R) / W * 100 + "%";
+    el.style.top = (CY + s.uy * LABEL_R) / H * 100 + "%";
+    verbs.appendChild(el);
+  });
+
+  // Leaders run from each station on the ring inward to the edge of the panel,
+  // so they stay right whatever size the panel ends up.
+  function draw() {
+    const st = stage.getBoundingClientRect(), c = core.getBoundingClientRect();
+    if (!st.width) return;
+    const k = W / st.width;
+    const hw = c.width * k / 2 + 2, hh = c.height * k / 2 + 2;
+    const leaders = document.getElementById("leaders"), nodes = document.getElementById("nodes");
+    leaders.innerHTML = ""; nodes.innerHTML = "";
+    stations.forEach(s => {
+      const t = Math.min(hw / Math.abs(s.ux || 1e-9), hh / Math.abs(s.uy || 1e-9));
+      const x0 = CX + s.ux * R, y0 = CY + s.uy * R;
+      const x1 = CX + s.ux * t, y1 = CY + s.uy * t;
+      const outX = CX + s.ux * (LABEL_R - 22), outY = CY + s.uy * (LABEL_R - 22);
+      if (t < R) {
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("x1", outX); l.setAttribute("y1", outY); l.setAttribute("x2", x1); l.setAttribute("y2", y1);
+        leaders.appendChild(l);
+      }
+      const n = document.createElementNS(NS, "circle");
+      n.setAttribute("cx", x0); n.setAttribute("cy", y0); n.setAttribute("r", 4);
+      nodes.appendChild(n);
+    });
+  }
+  new ResizeObserver(draw).observe(stage);
+  document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
