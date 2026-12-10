@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The filing cabinet with a front door</title>
+<meta name="description" content="A working drawing. An old government filing cabinet with a bright new front door fixed to it, people and software agents queueing at the door, and the drawers behind jamming and overflowing. A companion to What's our next theory of government? on CIVICWORKS.">
+<meta property="og:title" content="The filing cabinet with a front door">
+<meta property="og:description" content="Fifteen years of beautiful front doors on an institution that hasn't changed, just as demand starts to flood in.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+  /* Same family as experiments.civicworks.co/navigation. One drawing in the middle, small type at
+     the corners, one ink on paper, light and dark. Line weights 0.5 structure, 0.75 form, 1.1 emphasis.
+     Hatching and stipple instead of colour. */
+  :root {
+    --paper: #ffffff;
+    --ink: #d63c23;
+    --ink-text: #a92c17;
+    --muted: #93402f;
+    --tint: #f6c6b8;
+    --tint-faint: rgba(246, 198, 184, 0.28);
+    --focus: #1f3fd6;
+    --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+      --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.35); --focus: #9db4ff;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #120d0c; --ink: #ff7457; --ink-text: #ffa48f; --muted: #d88f7f;
+    --tint: #4e241c; --tint-faint: rgba(110, 48, 36, 0.35); --focus: #9db4ff;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink-text); font-family: var(--font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .screen { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+  .stage { position: absolute; inset: 72px 24px 76px; }
+  .stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+  /* drawing */
+  .form { fill: none; stroke: var(--ink); stroke-width: .75; stroke-linejoin: round; stroke-linecap: round; }
+  .thin { fill: none; stroke: var(--ink); stroke-width: .5; stroke-linecap: round; }
+  .dot { fill: none; stroke: var(--ink); stroke-width: .6; stroke-dasharray: 1 3.2; stroke-linecap: round; }
+  .emph { stroke-width: 1.1; }
+  .paper { fill: var(--paper); }
+  .tint { fill: var(--tint); }
+  .faint { fill: var(--tint-faint); }
+  .hatch { fill: url(#hatch); }
+  .stipple { fill: url(#stipple); }
+  .solid { fill: var(--ink); }
+  .cap { font-family: var(--font); font-weight: 500; font-size: 12px; letter-spacing: .14em; fill: var(--ink-text); }
+  .desc { font-family: var(--font); font-size: 13px; fill: var(--muted); }
+
+  /* corner furniture, as on the navigation page */
+  .title { position: absolute; top: max(24px, env(safe-area-inset-top, 0px)); left: max(24px, env(safe-area-inset-left, 0px)); max-width: 360px; }
+  .title h1 { font-size: 20px; font-weight: 400; letter-spacing: -.005em; line-height: 1.2; margin: 0; }
+  .title p { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .meta { position: absolute; top: max(20px, env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); display: flex; gap: 12px; align-items: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ctrl { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom, 0px)); display: flex; gap: 14px; align-items: center; font-size: 12.5px; white-space: nowrap; }
+  .ctrl label { display: flex; gap: 10px; align-items: center; }
+  .ctrl output { min-width: 82px; color: var(--muted); }
+  input[type="range"] { width: 200px; accent-color: var(--ink); }
+  button.t { font: inherit; font-size: 12.5px; letter-spacing: normal; text-transform: none; color: var(--ink-text); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+  button.t:hover { background: var(--tint-faint); }
+  button.t:focus-visible, input:focus-visible, .about summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .about { position: absolute; right: max(24px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); text-align: right; }
+  .about summary { list-style: none; cursor: pointer; font-size: 12.5px; padding: 8px 4px; min-height: 36px; }
+  .about summary::-webkit-details-marker { display: none; }
+  .about .panel { position: absolute; right: 0; bottom: 44px; width: min(340px, calc(100vw - 48px)); text-align: left; background: var(--paper); border: .75px solid var(--ink); padding: 14px 16px; font-size: 12.5px; color: var(--muted); }
+  .about .panel p { margin: 0 0 8px; }
+  .about .panel p:last-child { margin: 0; }
+  .about a { color: var(--ink-text); }
+  @media (max-width: 719px) {
+    .title { left: 16px; max-width: 230px; }
+    .title h1 { font-size: 17px; }
+    .title p { font-size: 12px; }
+    .stage { inset: 110px 8px 90px; }
+    .ctrl { left: 16px; transform: none; }
+    input[type="range"] { width: 120px; }
+    .ctrl output { display: none; }
+  }
+  /* ?capture drops the furniture so the drawing can be screenshotted for the essay */
+  .capture .title, .capture .meta, .capture .ctrl, .capture .about { display: none; }
+  .capture .stage { inset: 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="stage" role="img" aria-labelledby="fig-t" aria-describedby="fig-d">
+    <span class="sr-only" id="fig-t">The filing cabinet with a front door</span>
+    <p class="sr-only" id="fig-d">An old filing cabinet, hatched and worn, with a bright new front door bolted to its front. A queue of people and small software agents waits at the door. Behind it the cabinet's drawers are pulled out at odd angles, stuffed with papers that spill onto the floor. As demand rises the queue grows, more of it is agents, and the drawers jam further.</p>
+    <svg id="scene" viewBox="0 0 1400 820" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  </div>
+
+  <header class="title">
+    <h1>The filing cabinet with a front door</h1>
+    <p>Fifteen years of beautiful front doors on an institution that hasn't changed, just as demand starts to flood in.</p>
+  </header>
+
+  <div class="meta"><span class="v">v0.1.0</span><button type="button" class="t" id="theme">Dark</button></div>
+
+  <div class="ctrl">
+    <label for="demand">Demand <input type="range" id="demand" min="0" max="1" step="0.01" value="0.62"></label>
+    <output id="demand-word" for="demand">Rising</output>
+  </div>
+
+  <details class="about">
+    <summary>About</summary>
+    <div class="panel">
+      <p>A working drawing from <a href="https://www.civicworks.co/">CIVICWORKS</a>, for What's our next theory of government?</p>
+      <p>Move demand and the queue grows, more of it software agents, while the drawers behind the new door jam and overflow.</p>
+      <p>v0.1.0</p>
+    </div>
+  </details>
+</main>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("scene");
+  var G = 690;                       // the ground line
+  var D = { x: 66, y: -38 };         // the oblique depth of the cabinet, back and to the right
+
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(n);
+    return n;
+  }
+  function poly(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + " Z"; }
+  function line(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" "); }
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function text(str, x, y, cls, anchor, parent) { var t = el("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "start" }, parent); t.textContent = str; return t; }
+
+  function defs() {
+    var d = el("defs", {});
+    var h = el("pattern", { id: "hatch", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, d);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 4, style: "stroke:var(--ink)", "stroke-width": .5, opacity: .75 }, h);
+    var s = el("pattern", { id: "stipple", width: 5, height: 5, patternUnits: "userSpaceOnUse" }, d);
+    el("circle", { cx: 1.2, cy: 1.2, r: .6, style: "fill:var(--ink)" }, s);
+    el("circle", { cx: 3.7, cy: 3.7, r: .6, style: "fill:var(--ink)" }, s);
+  }
+
+  // a sheet of casework, a few lines of text on it
+  function sheet(x, y, rot, g, w, h) {
+    w = w || 24; h = h || 31;
+    var s = el("g", { transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + rot.toFixed(1) + ")" }, g);
+    el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, "class": "form paper" }, s);
+    for (var i = 0; i < 4; i++) el("path", { d: line([[-w / 2 + 4, -h / 2 + 6 + i * 5.5], [w / 2 - 4 - (i === 3 ? 7 : 0), -h / 2 + 6 + i * 5.5]]), "class": "thin" }, s);
+  }
+  // a person, upright
+  function person(x, y, s, g) {
+    s = s || 1;
+    var bw = 11 * s, bh = 38 * s;
+    el("path", { d: "M" + (x - bw / 2) + " " + y + " L" + (x - bw / 2) + " " + (y - bh + bw / 2) + " A " + bw / 2 + " " + bw / 2 + " 0 0 1 " + (x + bw / 2) + " " + (y - bh + bw / 2) + " L" + (x + bw / 2) + " " + y + " Z", "class": "form paper" }, g);
+    el("circle", { cx: x, cy: y - bh - 8 * s, r: 6.5 * s, "class": "form paper" }, g);
+  }
+  // a software agent: a small square hovering above its shadow, a dot inside, a dotted halo round it
+  function agent(x, y, g, t) {
+    var hy = y - 30 - 3 * Math.sin(t);
+    el("path", { d: line([[x - 7, y], [x + 7, y]]), "class": "thin" }, g);
+    el("circle", { cx: x, cy: hy, r: 13, "class": "dot" }, g);
+    el("rect", { x: x - 8, y: hy - 8, width: 16, height: 16, rx: 2.5, "class": "form paper" }, g);
+    el("circle", { cx: x, cy: hy, r: 3, "class": "solid" }, g);
+  }
+
+  function draw(d) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    defs();
+    var r = rng(7);
+
+    // the floor
+    el("path", { d: line([[40, G], [1360, G]]), "class": "thin" });
+
+    // ---- the cabinet, old and worn
+    var X0 = 730, X1 = 1010, Y0 = 150;
+    var cab = el("g", {});
+    el("path", { d: poly([[X0, Y0], [X1, Y0], [X1 + D.x, Y0 + D.y], [X0 + D.x, Y0 + D.y]]), "class": "form faint" }, cab);
+    el("path", { d: poly([[X1, Y0], [X1 + D.x, Y0 + D.y], [X1 + D.x, G + D.y], [X1, G]]), "class": "form hatch" }, cab);
+    el("rect", { x: X0, y: Y0, width: X1 - X0, height: G - Y0, "class": "form paper" }, cab);
+    el("rect", { x: X0, y: G - 16, width: X1 - X0, height: 16, "class": "form stipple" }, cab);
+    // a dent and some wear, so it reads as having been here a long time
+    el("path", { d: line([[X1 + 18, 300], [X1 + 30, 312], [X1 + 24, 330]]), "class": "thin" }, cab);
+    el("path", { d: line([[X0 + 18, Y0 + 6], [X0 + 60, Y0 + 6]]), "class": "dot" }, cab);
+
+    // drawers, each pulled out and tipped by how jammed it is
+    var N = 4, top = Y0 + 16, gap = 10, dh = (G - 16 - top - gap * (N - 1) - 12) / N;
+    var PULL = [.12 + .38 * d, .05 + .62 * d, .2 + .5 * d, .08 + .3 * d], TIP = [1.2, -2.2, 2.6, -1.1];
+    for (var i = 0; i < N; i++) {
+      var y0 = top + i * (dh + gap), x0 = X0 + 14, x1 = X1 - 14, y1 = y0 + dh;
+      var f = PULL[i], px = -D.x * f, py = -D.y * f, tip = TIP[i] * d;
+      // the dark opening behind the drawer
+      el("rect", { x: x0, y: y0, width: x1 - x0, height: dh, "class": "form hatch" }, cab);
+      // the drawer's sides, showing how far out it's come
+      el("path", { d: poly([[x0 + px, y0 + py], [x1 + px, y0 + py], [x1, y0], [x0, y0]]), "class": "form faint" }, cab);
+      el("path", { d: poly([[x1 + px, y0 + py], [x1 + px, y1 + py], [x1, y1], [x1, y0]]), "class": "form paper" }, cab);
+      // papers standing up in it, more of them the more demand there is
+      var n = Math.round(3 + 9 * d * (i % 2 ? 1 : .8));
+      for (var k = 0; k < n; k++) {
+        var sx = x0 + 24 + (x1 - x0 - 48) * (k + .5) / n + px * .5, lean = (r() - .5) * 22 * (.4 + d);
+        sheet(sx, y0 + py * .5 - 12 - r() * 10 * d, lean, cab, 22, 30);
+      }
+      // the drawer front, a label holder and a handle
+      var cx = (x0 + x1) / 2 + px, cy = (y0 + y1) / 2 + py;
+      var fr = el("g", { transform: "rotate(" + tip.toFixed(2) + " " + cx.toFixed(1) + " " + cy.toFixed(1) + ")" }, cab);
+      el("rect", { x: x0 + px, y: y0 + py, width: x1 - x0, height: dh, "class": "form paper" }, fr);
+      el("rect", { x: cx - 26, y: y0 + py + 16, width: 52, height: 17, "class": "form faint" }, fr);
+      el("path", { d: line([[cx - 16, y0 + py + 24.5], [cx + 12, y0 + py + 24.5]]), "class": "thin" }, fr);
+      el("rect", { x: cx - 34, y: y0 + py + 44, width: 68, height: 9, rx: 4.5, "class": "form paper emph" }, fr);
+      // a crumpled corner caught in the jam
+      if (d > .35 && i % 2 === 1) sheet(x1 + px - 6, y0 + py + dh * .55, 58 + 20 * d, cab, 20, 26);
+    }
+
+    // ---- the overflow: sheets falling and piling up against the cabinet
+    var falling = Math.round(1 + 9 * d), piled = Math.round(4 + 46 * d);
+    for (k = 0; k < falling; k++) sheet(X0 - 30 + r() * (X1 - X0 + 140), 360 + r() * (G - 420), (r() - .5) * 120, svg, 20, 26);
+    for (k = 0; k < piled; k++) {
+      var side = r() < .62 ? 1 : -1, spread = 30 + 140 * d * r();
+      var bx = side > 0 ? X1 + 6 + spread : X0 + 160 - spread * .6;
+      var stack = Math.max(0, 1 - Math.abs(spread) / (40 + 160 * d));
+      sheet(bx, G - 10 - r() * 46 * d * stack, (r() - .5) * 160, svg, 22, 28);
+    }
+
+    // ---- the front door, bright and new, bolted onto the old front
+    var DX0 = 650, DX1 = 800, DY0 = 404;
+    var door = el("g", {});
+    el("rect", { x: DX0 - 18, y: G - 10, width: DX1 - DX0 + 36, height: 10, "class": "form paper" }, door);   // the step
+    el("rect", { x: DX0 - 40, y: G, width: DX1 - DX0 + 80, height: 14, "class": "form stipple" }, door);      // the mat
+    el("rect", { x: DX0, y: DY0, width: DX1 - DX0, height: G - 10 - DY0, "class": "form paper emph" }, door); // the frame
+    el("rect", { x: DX0 + 10, y: DY0 + 10, width: DX1 - DX0 - 20, height: G - 20 - DY0, "class": "form tint" }, door);
+    el("circle", { cx: (DX0 + DX1) / 2, cy: DY0 + 62, r: 24, "class": "form paper" }, door);                  // the window
+    el("path", { d: line([[(DX0 + DX1) / 2, DY0 + 40], [(DX0 + DX1) / 2, DY0 + 84]]) + " " + line([[(DX0 + DX1) / 2 - 22, DY0 + 62], [(DX0 + DX1) / 2 + 22, DY0 + 62]]), "class": "thin" }, door);
+    el("rect", { x: DX0 + 26, y: DY0 + 112, width: DX1 - DX0 - 52, height: G - DY0 - 150, "class": "form" }, door); // a panel
+    el("circle", { cx: DX1 - 24, cy: DY0 + 150, r: 4.5, "class": "solid" }, door);                            // the handle
+    // the lamp, lit
+    el("path", { d: line([[DX0 - 4, DY0 + 18], [DX0 - 20, DY0 + 18], [DX0 - 20, DY0 + 30]]), "class": "form" }, door);
+    el("circle", { cx: DX0 - 20, cy: DY0 + 37, r: 6, "class": "form tint" }, door);
+    el("circle", { cx: DX0 - 20, cy: DY0 + 37, r: 15, "class": "dot" }, door);
+    // where it's bolted on
+    [[DX1 - 4, DY0 + 30], [DX1 - 4, G - 40]].forEach(function (b) { el("circle", { cx: b[0], cy: b[1], r: 2.4, "class": "form paper" }, door); });
+
+    // ---- the queue: people and software agents, longer and more automated as demand rises
+    var count = 8 + Math.round(34 * d), q = el("g", {}), rq = rng(11), slots = [];
+    var startX = DX0 - 60, step = 34, perRow = Math.floor((startX - 70) / step) + 1;
+    for (k = 0; k < count; k++) {
+      var row = Math.floor(k / perRow), col = k % perRow;
+      // the queue doubles back on itself as it fills, each row a little further back
+      var x = row % 2 === 0 ? startX - col * step : startX - (perRow - 1 - col) * step;
+      slots.push({ x: x + row * 34, y: G - row * 46, isAgent: rq() < (k < 6 ? .12 : .2 + .55 * d), k: k });
+    }
+    slots.sort(function (a, b) { return a.y - b.y; }).forEach(function (s) {
+      if (s.isAgent) agent(s.x, s.y, q, s.k * 1.7); else person(s.x, s.y, 1.05 + (s.k * 37 % 10) / 60, q);
+    });
+
+    // ---- labels, hung on leaders the way the navigation model labels its rings
+    function leader(x1, y1, x2, y2) {
+      el("path", { d: line([[x1, y1], [x2, y2]]), "class": "dot" });
+      el("circle", { cx: x2, cy: y2, r: 3.6, "class": "form paper" });
+    }
+    leader(560, 330, DX0 + 30, DY0 + 4);
+    text("A NEW FRONT DOOR", 548, 326, "cap", "end");
+    text("Fifteen years of making it beautiful", 548, 346, "desc", "end");
+    leader(1150, 132, X1 + D.x - 10, Y0 + D.y + 6);
+    text("THE SAME DRAWERS", 1162, 128, "cap");
+    text("Filed, queued and decided as before", 1162, 148, "desc");
+
+    // ---- legend
+    var lg = el("g", { transform: "translate(70 772)" });
+    person(8, 10, .62, lg); text("People", 26, 6, "desc", "start", lg);
+    agent(118, 26, lg, 0); text("Software agents", 140, 6, "desc", "start", lg);
+    sheet(290, -2, -8, lg, 16, 21); text("Casework", 306, 6, "desc", "start", lg);
+  }
+
+  var demand = document.getElementById("demand"), word = document.getElementById("demand-word");
+  function update() {
+    var d = +demand.value;
+    word.textContent = d < .3 ? "Today" : d < .7 ? "Rising" : "Flooding in";
+    draw(d);
+  }
+  demand.addEventListener("input", update);
+
+  // ---- theme toggle, remembered per viewer where storage allows
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  function isDark() { var t = root.getAttribute("data-theme"); if (t) return t === "dark"; return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
+  function labelTheme() { themeBtn.textContent = isDark() ? "Light" : "Dark"; themeBtn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); }
+  try { var saved = localStorage.getItem("nav-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  if (/[?&]theme=(light|dark)/.test(location.search)) root.setAttribute("data-theme", RegExp.$1);
+  labelTheme();
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("nav-theme", next); } catch (e) {}
+    labelTheme();
+  });
+  if (/[?&]capture/.test(location.search)) root.classList.add("capture");
+  var m = /[?&]demand=([0-9.]+)/.exec(location.search); if (m) demand.value = m[1];
+  update();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+})();
+</script>
+</body>
+</html>
